@@ -560,6 +560,24 @@ details.multi[open] .mopen svg{transform:rotate(180deg)}
 details.multi .mopen .mt:after{content:""}
 details.multi[open] .mopen .mt{display:none}
 details.multi[open] .mopen{padding:6px 8px;background:#fff}
+
+/* 시간대 접기 */
+.slotbar{display:flex;align-items:center;gap:6px;margin:6px 0 8px;flex-wrap:wrap}
+details.slot{border:1px solid var(--line);border-radius:16px;margin:8px 0;background:#fcfbf8;overflow:hidden}
+details.slot.now{border-color:#bfe0f8;background:#f6fbff}
+details.slot>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;padding:11px 14px}
+details.slot>summary::-webkit-details-marker{display:none}
+details.slot>summary:hover{background:#eef7fe}
+details.slot>summary b{font-size:14.5px;color:#0a6fb8}
+details.slot .mopen{margin-left:auto;display:inline-flex;align-items:center;gap:4px;flex:none;border:1.5px solid #bfe0f8;background:#fff;color:#0a6fb8;font-size:12px;font-weight:800;border-radius:999px;padding:5px 9px 5px 12px}
+details.slot .mopen svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+details.slot[open] .mopen svg{transform:rotate(180deg)}
+details.slot[open] .mopen .mt{display:none}
+details.slot[open] .mopen{padding:5px 7px}
+details.slot>.srow{padding-left:14px;padding-right:14px}
+.mbtn.quit{background:#fff;color:#8b877f;box-shadow:inset 0 0 0 1.5px var(--line);width:34px;height:34px}
+.mbtn.quit svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mbtn.quit:hover{color:#d4202a;box-shadow:inset 0 0 0 1.5px #f0b8b5}
 </style>
 </head>
 <body>
@@ -1156,7 +1174,7 @@ function rTeach(){
  const memoHtml=memos.length?'<div class="card row" style="background:linear-gradient(180deg,#faf8ff,#f2eefd);border-color:#dcd4f6;gap:12px;padding:12px 16px"><span class="ico" style="background:#fff;color:var(--purple)">'+svg('pen')+'</span><div style="flex:1"><b>수업 중 메모 '+memos.length+'건 ('+memoKids.length+'명)</b><div class="sub">더 남길 게 없으면 최종 전송을 눌러 주세요 메모는 이미 저장돼 있어요</div></div><button class="btn purple" id="finalAll">'+svg('send')+'최종 전송</button></div>':'';
  const slots=[...new Set(kids.map(k=>(k.start||'').slice(0,2)+'시'))];
  const listHtml='<div class="card" id="list"><div class="row" style="margin-bottom:2px"><b style="font-size:16px">오늘 수업 수강생</b><span class="sub">'+kids.length+'명</span><span style="flex:1"></span><span class="sub" style="font-size:12px">연필 메모 / 마이크 바로 보고</span></div>'+
-  (slots.length?slots.map(sl=>'<h3>'+(sl==='시'?'시간 미정':sl+' 시간대')+'</h3>'+kids.filter(k=>((k.start||'').slice(0,2)+'시')===sl).map(k=>kidRow(k,doneSet,memos)).join('')).join(''):'<div class="empty">수강생이 없어요 원장님께 배정을 부탁해 주세요</div>')+'</div>';
+  (slots.length?slotBar(slots,kids)+slots.map(sl=>slotBlock(sl,kids,doneSet,memos,slots)).join(''):'<div class="empty">수강생이 없어요 원장님께 배정을 부탁해 주세요</div>')+'</div>';
  const multiHtml='<details class="card multi" id="multi"'+((V.rawText||V.draft)?' open':'')+'><summary><b>여러 명 한 번에 말하기</b><span class="sub">이름부터 말하면 수강생별로 나눠요</span><span class="mopen"><span class="mt">펼치기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="row" style="gap:10px;margin:10px 0 6px"><button class="bigmic" id="mic">'+svg('mic')+'<span>말하기</span></button><span class="sub" id="micMsg">누르고 말한 뒤 한 번 더 누르면 멈춰요</span></div><textarea id="raw" rows="4" placeholder="여기에 말한 글이 적혀요 직접 고쳐도 돼요">'+esc(V.rawText)+'</textarea><div class="row" style="margin-top:8px"><button class="btn" id="parse">수강생별로 나누기</button><button class="btn gray" id="ex">예시 말 넣기</button><button class="btn gray" id="clr">지우기</button><button class="btn" id="sendAll">'+svg('send')+'전송</button></div><div id="draft"></div></details>';
  let h=head+memoHtml+'<div class="tgrid"><div class="tleft">'+quickHtml(memos,loose,kids)+(isSolo()?briefingHtml('',true):'')+ordHtml+listHtml+'</div><div class="tright">'+dayNoteCard()+multiHtml+'</div></div>';
  app().innerHTML=h;bindDayNote();bindBrief();
@@ -1176,12 +1194,20 @@ function rTeach(){
  document.getElementById('sendAll').onclick=()=>{if(!V.draft){if(!raw.value.trim()){toast('먼저 말하거나 적어 주세요');return}V.draft=parseReport(raw.value,kids,null);V.draftRaw=raw.value}sendDraft(kids)};
  if(V.draft)drawDraft(kids);
 }
+const SLOT_NOW=(slots)=>{const h=new Date().getHours();const hh=String(h).padStart(2,'0')+'시';if(slots.includes(hh))return hh;const up=slots.filter(s=>s!=='시'&&s>hh).sort()[0];if(up)return up;const real=slots.filter(s=>s!=='시').sort();return real[real.length-1]||slots[0]};
+function slotOpenOf(sl,slots){V.slotOpen=V.slotOpen||{};if(V.slotOpen[sl]!==undefined)return V.slotOpen[sl];return sl===SLOT_NOW(slots)}
+window.hqSlot=(sl,open)=>{V.slotOpen=V.slotOpen||{};V.slotOpen[sl]=open};
+window.hqSlotAll=(open)=>{V.slotOpen=V.slotOpen||{};document.querySelectorAll('#list details.slot').forEach(d=>{d.open=open;V.slotOpen[d.dataset.sl]=open})};
+function slotBar(slots,kids){if(slots.length<2)return '';const now=SLOT_NOW(slots);return '<div class="slotbar"><span class="sub">지금은 <b>'+(now==='시'?'시간 미정':now+' 시간대')+'</b>만 펼쳐 둬요</span><span style="flex:1"></span><button class="btn gray sm" onclick="hqSlotAll(true)">전체 펼치기</button><button class="btn gray sm" onclick="hqSlotAll(false)">전체 접기</button></div>'}
+function slotBlock(sl,kids,doneSet,memos,slots){
+ const ks=kids.filter(k=>((k.start||'').slice(0,2)+'시')===sl);const done=ks.filter(k=>doneSet.has(k.id)).length;const now=sl===SLOT_NOW(slots);
+ return '<details class="slot'+(now?' now':'')+'" data-sl="'+sl+'"'+(slotOpenOf(sl,slots)?' open':'')+' ontoggle="hqSlot(\''+sl+'\',this.open)"><summary><b>'+(sl==='시'?'시간 미정':sl+' 시간대')+'</b>'+(now?'<span class="chip c-new">지금</span>':'')+'<span class="sub">'+ks.length+'명 / 보고 '+done+'명</span><span class="mopen"><span class="mt">펼치기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>'+ks.map(k=>kidRow(k,doneSet,memos)).join('')+'</details>'}
 function kidRow(k,doneSet,memos){
  const last=S.records.filter(r=>r.studentId===k.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
  const ord=S.orders.some(o=>o.studentId===k.id&&o.status!=='완료');
  const km=memos.filter(n=>n.studentId===k.id).sort((a,b)=>(a.at||'').localeCompare(b.at||''));
  const live=REC&&REC._target&&REC._target.sid===k.id;
- let h='<div class="srow">'+av(k.name)+'<div class="grow" data-memo="'+k.id+'"><span class="nm">'+esc(k.name)+'</span> <span class="chip c-grade">'+esc(k.grade||'')+'</span> <span class="sub">'+esc(k.start||'')+'</span> '+tenureHtml(k)+flagChips(k)+flagNote(k)+'<div class="sub">'+(last?'최근 보고 '+md(last.date):'아직 보고 없음')+(km.length?' <span class="chip c-attitude">메모 '+km.length+'</span>':'')+(ord?' <span class="chip c-wait">요청 있음</span>':'')+(doneSet.has(k.id)?' <span class="chip c-done">오늘 보고함</span>':'')+'</div></div><div class="row acts" style="gap:6px;flex-wrap:nowrap"><button class="mbtn memo" data-memo="'+k.id+'" title="수업 중 메모">'+svg('pen')+'</button><button class="mbtn '+(live&&REC._target.type==='one'?'live':'')+'" data-kmic="'+k.id+'" title="이 수강생만 말하기">'+svg('mic')+'</button></div></div>';
+ let h='<div class="srow">'+av(k.name)+'<div class="grow" data-memo="'+k.id+'"><span class="nm">'+esc(k.name)+'</span> <span class="chip c-grade">'+esc(k.grade||'')+'</span> <span class="sub">'+esc(k.start||'')+'</span> '+tenureHtml(k)+flagChips(k)+flagNote(k)+'<div class="sub">'+(last?'최근 보고 '+md(last.date):'아직 보고 없음')+(km.length?' <span class="chip c-attitude">메모 '+km.length+'</span>':'')+(ord?' <span class="chip c-wait">요청 있음</span>':'')+(doneSet.has(k.id)?' <span class="chip c-done">오늘 보고함</span>':'')+'</div></div><div class="row acts" style="gap:6px;flex-wrap:nowrap"><button class="mbtn memo" data-memo="'+k.id+'" title="수업 중 메모">'+svg('pen')+'</button><button class="mbtn '+(live&&REC._target.type==='one'?'live':'')+'" data-kmic="'+k.id+'" title="이 수강생만 말하기">'+svg('mic')+'</button><button class="mbtn quit" data-quit="'+k.id+'" title="퇴원 처리 (목록에서 빠져요)" aria-label="퇴원 처리"><svg viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/></svg></button></div></div>';
  if(V.memo===k.id){
   const mlive=live&&REC._target.type==='memo';
   h+='<div class="inl memo" id="memoBox"><div class="row" style="justify-content:space-between"><b style="font-size:14px">'+esc(k.name)+' 수업 중 메모</b><span class="sub">남기면 바로 저장돼요 언제든 또 남길 수 있어요</span></div>'+(km.length?'<div style="margin:8px 0">'+km.map(n=>'<div class="memo-line"><span class="tm">'+esc(n.at)+'</span><span style="flex:1">'+esc(n.text)+'</span><button class="btn gray sm" data-mhide="'+n.id+'">빼기</button></div>').join('')+'</div>':'')+
@@ -1206,6 +1232,7 @@ function bindKidRows(){
  const A=app();
  A.querySelectorAll('[data-memo]').forEach(b=>b.onclick=()=>{const sid=b.dataset.memo;stopMic();V.one=null;V.memo=V.memo===sid?null:sid;render();const el=document.getElementById('memoIn');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus()}});
  A.querySelectorAll('[data-one]').forEach(b=>b.onclick=()=>{const sid=b.dataset.one;stopMic();V.memo=null;V.one=(V.one&&V.one.sid===sid)?null:{sid,text:'',items:null};render();const el=document.getElementById('oneRaw');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus()}});
+ A.querySelectorAll('[data-quit]').forEach(b=>b.onclick=async e=>{e.stopPropagation();const s=stu(b.dataset.quit);if(!s)return;if(!confirm(s.name+' 수강생을 퇴원 처리할까요\n이 목록에서 빠지고 기록은 그대로 보관돼요\n원장님이 설정에서 되살릴 수 있어요'))return;try{await updateDoc(dref('students',s.id),{active:false,leftAt:today()});s.active=false;s.leftAt=today();toast(s.name+' 수강생을 퇴원 처리했어요');render()}catch(err){toast('퇴원 처리가 안 됐어요 원장님께 부탁해 주세요')}});
  A.querySelectorAll('[data-kmic]').forEach(b=>b.onclick=()=>{const sid=b.dataset.kmic;if(REC&&REC._target.sid===sid&&REC._target.type==='one'){stopMic();if(V.one&&V.one.text){V.one.items=parseReport(V.one.text,[stu(sid)],sid)[0]?.items||[];V.one.meta=autoMeta(V.one.items,V.one.text)}render();return}stopMic();V.memo=null;if(!V.one||V.one.sid!==sid)V.one={sid,text:'',items:null};render();toggleMic({type:'one',sid})});
  const mi=document.getElementById('memoIn');
  if(mi){
