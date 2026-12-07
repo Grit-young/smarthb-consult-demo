@@ -550,6 +550,16 @@ details.multi summary::-webkit-details-marker,.dqd summary::-webkit-details-mark
 .glxs .gp{bottom:0}
 @media(max-width:860px){.glx{right:8px;bottom:84px}.glxs{width:92px;height:106px}.glxb{margin-bottom:40px;width:min(260px,62vw)}}
 @media print{.glx,.gl2{display:none!important}}
+
+/* 접힌 칸은 눌러서 펼친다는 것이 보이게 */
+details.multi>summary{padding:4px 2px;border-radius:14px;transition:background .15s}
+details.multi>summary:hover{background:#f1f8fe}
+details.multi .mopen{margin-left:auto;display:inline-flex;align-items:center;gap:4px;flex:none;border:1.5px solid #bfe0f8;background:#eef7fe;color:#0a6fb8;font-size:12.5px;font-weight:800;border-radius:999px;padding:6px 10px 6px 13px}
+details.multi .mopen svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+details.multi[open] .mopen svg{transform:rotate(180deg)}
+details.multi .mopen .mt:after{content:""}
+details.multi[open] .mopen .mt{display:none}
+details.multi[open] .mopen{padding:6px 8px;background:#fff}
 </style>
 </head>
 <body>
@@ -1147,7 +1157,7 @@ function rTeach(){
  const slots=[...new Set(kids.map(k=>(k.start||'').slice(0,2)+'시'))];
  const listHtml='<div class="card" id="list"><div class="row" style="margin-bottom:2px"><b style="font-size:16px">오늘 수업 수강생</b><span class="sub">'+kids.length+'명</span><span style="flex:1"></span><span class="sub" style="font-size:12px">연필 메모 / 마이크 바로 보고</span></div>'+
   (slots.length?slots.map(sl=>'<h3>'+(sl==='시'?'시간 미정':sl+' 시간대')+'</h3>'+kids.filter(k=>((k.start||'').slice(0,2)+'시')===sl).map(k=>kidRow(k,doneSet,memos)).join('')).join(''):'<div class="empty">수강생이 없어요 원장님께 배정을 부탁해 주세요</div>')+'</div>';
- const multiHtml='<details class="card multi" id="multi"'+((V.rawText||V.draft)?' open':'')+'><summary><b>여러 명 한 번에 말하기</b><span class="sub">이름부터 말하면 수강생별로 나눠요</span></summary><div class="row" style="gap:10px;margin:10px 0 6px"><button class="bigmic" id="mic">'+svg('mic')+'<span>말하기</span></button><span class="sub" id="micMsg">누르고 말한 뒤 한 번 더 누르면 멈춰요</span></div><textarea id="raw" rows="4" placeholder="여기에 말한 글이 적혀요 직접 고쳐도 돼요">'+esc(V.rawText)+'</textarea><div class="row" style="margin-top:8px"><button class="btn" id="parse">수강생별로 나누기</button><button class="btn gray" id="ex">예시 말 넣기</button><button class="btn gray" id="clr">지우기</button><button class="btn" id="sendAll">'+svg('send')+'전송</button></div><div id="draft"></div></details>';
+ const multiHtml='<details class="card multi" id="multi"'+((V.rawText||V.draft)?' open':'')+'><summary><b>여러 명 한 번에 말하기</b><span class="sub">이름부터 말하면 수강생별로 나눠요</span><span class="mopen"><span class="mt">펼치기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="row" style="gap:10px;margin:10px 0 6px"><button class="bigmic" id="mic">'+svg('mic')+'<span>말하기</span></button><span class="sub" id="micMsg">누르고 말한 뒤 한 번 더 누르면 멈춰요</span></div><textarea id="raw" rows="4" placeholder="여기에 말한 글이 적혀요 직접 고쳐도 돼요">'+esc(V.rawText)+'</textarea><div class="row" style="margin-top:8px"><button class="btn" id="parse">수강생별로 나누기</button><button class="btn gray" id="ex">예시 말 넣기</button><button class="btn gray" id="clr">지우기</button><button class="btn" id="sendAll">'+svg('send')+'전송</button></div><div id="draft"></div></details>';
  let h=head+memoHtml+'<div class="tgrid"><div class="tleft">'+quickHtml(memos,loose,kids)+(isSolo()?briefingHtml('',true):'')+ordHtml+listHtml+'</div><div class="tright">'+dayNoteCard()+multiHtml+'</div></div>';
  app().innerHTML=h;bindDayNote();bindBrief();
  const ao=document.getElementById('allOk');if(ao)ao.onclick=async()=>{ao.disabled=true;for(const o of orders.filter(x=>x.status==='대기'))await updateDoc(dref('orders',o.id),{status:'확인',ackAt:serverTimestamp()});toast('모두 확인했다고 원장님께 알렸어요')};
