@@ -635,6 +635,8 @@ details.slot>.srow{padding-left:14px;padding-right:14px}
 .hqprod.lg .hqnm{font-size:42px}
 .hqtag{display:block;text-align:center;font-size:13px;color:var(--sub);margin-bottom:10px}
 
+
+.kgt{width:20px;height:20px;border:1px solid #cfc8b8;background:#fff;border-radius:6px;font-size:14px;line-height:16px;padding:0;margin-right:7px;color:#4b473d;cursor:pointer;flex:none}.kgt:hover{background:#f1ede2}.kgb,.kgh{align-items:center}.kgb[style*="display:none"]{display:none!important}.sxrow[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -2084,9 +2086,10 @@ function rStudents(){
  let h='<div class="lms"><div class="card left" style="padding:14px">'+stgHtml+
   '<select id="ktSel" style="width:100%;margin-top:10px"><option value="">전체 선생님</option>'+activeTeachers().map(t=>'<option value="'+t.id+'" '+(tf===t.id?'selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select>'+
   '<div class="krow"><input id="kqIn" class="ksearch" placeholder="이름 검색" value="'+esc(q)+'">'+sortBarHtml()+'</div>'+flagFilterHtml()+'<div class="glist sxlist">'+
-  (list.length?list.map(x=>kgHead(x,list)+'<button class="sxrow '+(V.kid===x.s.id?'on':'')+'" data-kid="'+x.s.id+'" style="'+flagBar(x.s)+'">'+dot(x.lv)+'<span class="sxn"><b>'+esc(x.s.name)+'</b>'+flagMini(x.s)+'</span><span class="chip c-grade" style="'+gCss(x.s.grade)+'">'+esc(x.s.grade||'')+'</span>'+tenureCell(x.s)+'<span class="sub sxt">'+esc((tch(x.s.teacherId)?.name||'').replace(' 선생님',''))+'</span></button>').join(''):'<div class="empty" style="padding:14px">이 조건의 수강생이 없어요</div>')+'</div></div><div id="kpane"></div></div>';
+  (list.length?list.map(x=>kgHead(x,list)+'<button class="sxrow '+(V.kid===x.s.id?'on':'')+'"'+(kgHid(x)?' hidden':'')+' data-kid="'+x.s.id+'" style="'+flagBar(x.s)+'">'+dot(x.lv)+'<span class="sxn"><b>'+esc(x.s.name)+'</b>'+flagMini(x.s)+'</span><span class="chip c-grade" style="'+gCss(x.s.grade)+'">'+esc(x.s.grade||'')+'</span>'+tenureCell(x.s)+'<span class="sub sxt">'+esc((tch(x.s.teacherId)?.name||'').replace(' 선생님',''))+'</span></button>').join(''):'<div class="empty" style="padding:14px">이 조건의 수강생이 없어요</div>')+'</div></div><div id="kpane"></div></div>';
  app().innerHTML=h;
  const bind=()=>{
+  app().querySelectorAll('[data-gcol]').forEach(x=>x.onclick=e=>{e.stopPropagation();V.gcol=V.gcol||{};V.gcol[x.dataset.gcol]=!V.gcol[x.dataset.gcol];const l=document.querySelector('.kgb,.kgh')?.closest('div[class]');render()});
   app().querySelectorAll('[data-ksort]').forEach(b=>b.onclick=()=>{V.ksort=b.dataset.ksort;V.kpick=false;render()});
   app().querySelectorAll('[data-kfl]').forEach(b=>b.onclick=()=>{V.kfl=(V.kfl===b.dataset.kfl)?'':b.dataset.kfl;V.kpick=false;render()});
   app().querySelectorAll('[data-kf]').forEach(b=>b.onclick=()=>{V.kf=b.dataset.kf;V.kpick=false;render()});
@@ -2591,13 +2594,16 @@ function kgPath(x){
  if(m==='sig')return [{t:'top',k:x.lv,sig:true},g];
  return [];
 }
+const kgKey=(p,i)=>p.slice(0,i+1).map(q=>q.k).join('|');
+const kgHid=x=>{const p=kgPath(x);V.gcol=V.gcol||{};return p.some((q,i)=>V.gcol[(V.ksort||'grade')+':'+kgKey(p,i)])};
+const kgBtn=(p,i)=>{const k=(V.ksort||'grade')+':'+kgKey(p,i);return '<button class="kgt" data-gcol="'+esc(k)+'">'+((V.gcol||{})[k]?'+':'−')+'</button>'};
 function kgHead(x,list){
  const p=kgPath(x);if(!p.length)return '';const last=KG.last||[];let h='',diff=false;
  p.forEach((it,i)=>{
   if(!diff&&last[i]&&last[i].k===it.k&&last[i].t===it.t)return;diff=true;
   const n=list.filter(y=>{const q=kgPath(y);for(let j=0;j<=i;j++)if(!q[j]||q[j].k!==p[j].k)return false;return true}).length;
-  if(it.t==='top')h+='<div class="kgh"><b>'+(it.sig?'<span class="kdot" style="background:'+LV[it.k].c+'"></span>'+it.k:esc(it.k))+'</b><span>'+n+'명</span></div>';
-  else h+='<div class="kgb" style="'+gCss(it.k)+'"><b>'+esc(it.k)+'</b><span>'+n+'명</span></div>';
+  if(it.t==='top')h+='<div class="kgh'+(i>0&&kgHid({s:x.s,lv:x.lv})&&false?'':'')+'">'+kgBtn(p,i)+'<b>'+(it.sig?'<span class="kdot" style="background:'+LV[it.k].c+'"></span>'+it.k:esc(it.k))+'</b><span>'+n+'명</span></div>';
+  else h+='<div class="kgb" style="'+gCss(it.k)+(p.slice(0,i).some((q,j)=>(V.gcol||{})[(V.ksort||'grade')+':'+kgKey(p,j)])?';display:none':'')+'">'+kgBtn(p,i)+'<b>'+esc(it.k)+'</b><span>'+n+'명</span></div>';
  });
  KG.last=p;return h;
 }
