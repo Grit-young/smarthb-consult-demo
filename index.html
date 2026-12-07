@@ -649,8 +649,8 @@ window.addEventListener('unhandledrejection',function(e){var r=e.reason;var o={m
 </script>
 <script nomodule>document.addEventListener('DOMContentLoaded',function(){document.getElementById('root').innerHTML='<div style="max-width:420px;margin:80px auto;padding:24px;font-family:sans-serif;text-align:center"><h2>이 브라우저에서는 열리지 않아요</h2><p>크롬이나 엣지 최신 버전으로 열어 주세요</p></div>'})</script>
 <script type="module">
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {initializeApp,deleteApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail,updatePassword,reauthenticateWithCredential,EmailAuthProvider} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,getDoc,setDoc,updateDoc,addDoc,collection,query,where,getDocs,onSnapshot,writeBatch,serverTimestamp,Timestamp,deleteDoc,arrayUnion,getCountFromServer,orderBy,limit} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 // ===== 연결 설정 =====
@@ -944,6 +944,8 @@ const activeTeachers=()=>S.teachers.filter(t=>!t.archived);
 const kidsOf=tid=>S.students.filter(s=>s.teacherId===tid&&s.active!==false).sort((a,b)=>(a.start||'').localeCompare(b.start||'')||a.name.localeCompare(b.name));
 const isOwner=()=>S.role==='owner';
 const expired=()=>S.acad&&S.acad.expiresAt&&S.acad.expiresAt.toDate()<new Date();
+const TEMP_PW='0000';
+const authPw=p=>p===TEMP_PW?'0000#bm':p;
 const teacherEmail=(aid,tid,gen)=>('t'+aid+'-'+tid+'-'+(gen||0)+'@teacher.consult-app.kr').toLowerCase();
 function mergeRecords(list){const m=new Map(S.records.map(r=>[r.id,r]));list.forEach(r=>m.set(r.id,r));S.records=[...m.values()]}
 const read=()=>{try{return JSON.parse(localStorage.getItem('cs_read_'+S.aid)||'{}')}catch(e){return {}}};
@@ -975,7 +977,7 @@ function rGate(){
   if(GATE.testT){h+='<div class="field"><label>아이디</label><input value="test" disabled></div><div class="field"><label>비밀번호</label><input id="tTestPw" type="password"></div><button class="btn full" id="tTestGo">로그인</button><div class="links"><a href="#" id="tTestBack">학원 코드로 들어가기</a><span class="sep"></span><a href="#" data-back>처음으로</a></div>'}
   else if(!GATE.codeInfo){h+='<div class="field"><label>학원 코드 6자리 또는 아이디</label><input id="tCode" maxlength="6" value="'+esc(GATE.code)+'" style="letter-spacing:.3em;text-align:center;font-size:18px"></div><button class="btn full" id="tCodeGo">다음</button><div class="links"><a href="#" data-back>처음으로</a></div>'}
   else if(!GATE.tsel){h+='<p class="sub lg-sub">'+esc(GATE.codeInfo.name)+' / 내 이름을 눌러 주세요</p><div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">'+(GATE.codeInfo.teachers||[]).filter(t=>!t.archived).map(t=>'<button class="tbtn" data-ts="'+t.id+'" style="padding:12px 14px;flex-direction:row;align-items:center">'+av(t.name,'sm')+'<b style="font-size:15px">'+esc(t.name)+'</b></button>').join('')+'</div><div class="links"><a href="#" id="tCodeBack">학원 코드 다시 넣기</a><span class="sep"></span><a href="#" data-back>처음으로</a></div>'}
-  else{const t=GATE.tsel;h+='<div class="row" style="margin-bottom:6px">'+av(t.name)+'<b style="font-size:16px">'+esc(t.name)+'</b></div><div class="field"><label>비밀번호 (숫자 6자리 이상)</label><input id="tPw" type="password" inputmode="numeric" autocomplete="current-password"></div><button class="btn full" id="tGo">로그인</button><div class="links"><a href="#" id="tNew">비밀번호 만들기</a><span class="sep"></span><a href="#" id="tOther">다른 이름 고르기</a><span class="sep"></span><a href="#" data-back>처음으로</a></div><p class="sub lg-msg">처음이면 비밀번호 만들기를 누르고 원장님 승인을 받아요</p>'}
+  else{const t=GATE.tsel;h+='<div class="row" style="margin-bottom:6px">'+av(t.name)+'<b style="font-size:16px">'+esc(t.name)+'</b></div><div class="field"><label>비밀번호 (숫자 6자리 이상)</label><input id="tPw" type="password" inputmode="numeric" autocomplete="current-password"></div><button class="btn full" id="tGo">로그인</button><div class="links"><a href="#" id="tNew">비밀번호 만들기</a><span class="sep"></span><a href="#" id="tForgot">비밀번호 찾기</a><span class="sep"></span><a href="#" id="tOther">다른 이름 고르기</a><span class="sep"></span><a href="#" data-back>처음으로</a></div><p class="sub lg-msg">처음이면 비밀번호 만들기를 누르고 원장님 승인을 받아요</p>'}
   h+='<p class="sub lg-msg" id="gMsg">'+esc(GATE.msg)+'</p></div>';
  }
  h+=(GATE.mode==='pick'?'<div class="links" style="margin-top:20px"><a href="#" data-help>도움 요청</a><span class="sep"></span><a href="/terms">이용약관</a><span class="sep"></span><a href="/privacy">개인정보처리방침</a><span class="sep"></span><a href="/admin">지사 관리자</a></div>':'')+'</div></div>';root.innerHTML=h;startStage();
@@ -984,6 +986,7 @@ function rGate(){
  on('gT',()=>{GATE.mode='teacher';GATE.msg='';rGate();if(GATE.code&&GATE.code.length===6)loadCode()});
  on('gO',()=>{GATE.mode='owner';GATE.msg='';rGate()});
  root.querySelectorAll('.links a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+ on('tForgot',()=>{const t=GATE.tsel;const msg='원장님 '+(t?t.name:'')+' 비밀번호를 초기화해 주세요 (설정의 선생님 칸에서 비밀번호 초기화를 누르면 0000으로 바뀌어요)';const m=document.getElementById('gMsg');if(m){m.innerHTML='비밀번호를 잊으셨나요<br>원장님이 설정의 선생님 칸에서 <b>비밀번호 초기화</b>를 누르면 <b>0000</b>으로 바뀌어요<br>그 뒤 0000으로 들어와 설정의 정보 변경에서 바꿔 주세요<br><a href="#" id="tCopyReq">원장님께 보낼 말 복사하기</a>';const a=document.getElementById('tCopyReq');if(a)a.onclick=async e=>{e.preventDefault();try{await navigator.clipboard.writeText(msg);toast('복사했어요 원장님께 보내 주세요')}catch(x){prompt('복사해서 원장님께 보내 주세요',msg)}}}});
  on('tCodeBack',()=>{GATE.codeInfo=null;GATE.msg='';rGate()});on('tOther',()=>{GATE.tsel=null;GATE.msg='';rGate()});
  root.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{GATE={...GATE,mode:'pick',codeInfo:null,tsel:null,msg:''};rGate()});
  on('oSw',()=>{GATE.mode=GATE.mode==='signup'?'owner':'signup';GATE.msg='';rGate()});
@@ -992,7 +995,7 @@ function rGate(){
  on('oCode',async()=>{const c=(prompt('학원 코드 6자리를 넣어 주세요 (우리 학원 금고를 쓰는 학원)')||'').trim();if(!/^\d{6}$/.test(c))return;try{const s=await getDoc(doc(cdb,'consultCodes',c));if(!s.exists()){gmsg('없는 학원 코드예요');return}const b=s.data().backend||null;if(needSwitch(b)){setBackend(b);location.href='/?code='+c;return}gmsg('이 주소 그대로 로그인하면 돼요')}catch(e){gmsg('잠시 뒤 다시 해 주세요')}});
  on('tCodeGo',()=>{GATE.code=document.getElementById('tCode').value.trim();if(GATE.code.toLowerCase()==='test'){GATE.testT=true;GATE.msg='';rGate();return}loadCode()});
  on('tTestBack',()=>{GATE.testT=false;GATE.code='';rGate()});
- on('tTestGo',async()=>{if(document.getElementById('tTestPw').value!=='test'){gmsg('비밀번호가 맞지 않아요');return}gmsg('확인 중이에요');try{const s=await getDoc(doc(cdb,'consultCodes','775749'));const ci=s.data();const t=(ci.teachers||[]).find(x=>x.name==='박서연 선생님');GATE.codeInfo=ci;localStorage.setItem('cs_aid',ci.aid);await signInWithEmailAndPassword(auth,teacherEmail(ci.aid,t.id,t.gen),'258014')}catch(e){gmsg('시연 계정으로 들어가지 못했어요')}});
+ on('tTestGo',async()=>{if(document.getElementById('tTestPw').value!=='test'){gmsg('비밀번호가 맞지 않아요');return}gmsg('확인 중이에요');try{const s=await getDoc(doc(cdb,'consultCodes','775749'));const ci=s.data();const t=(ci.teachers||[]).find(x=>(x.name||'').includes('박서연'));GATE.codeInfo=ci;localStorage.setItem('cs_aid',ci.aid);try{await signInWithEmailAndPassword(auth,teacherEmail(ci.aid,t.id,t.gen),'258014')}catch(e1){await signInWithEmailAndPassword(auth,teacherEmail(ci.aid,t.id,t.gen),authPw(TEMP_PW));localStorage.setItem('cs_temp_'+ci.aid,'1')}}catch(e){gmsg('시연 계정으로 들어가지 못했어요 ('+(e.code||e.message||'')+')')}});
  root.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{GATE.tsel=GATE.codeInfo.teachers.find(t=>t.id===b.dataset.ts);GATE.msg='';rGate()});
  on('tGo',()=>teacherGo(false));on('tNew',()=>teacherGo(true));
 }
@@ -1024,15 +1027,17 @@ async function createAcademy(uid,name,info){
  await setDoc(doc(cdb,'consultCodes',code),{aid:uid,name,ownerUid:uid,teachers:[]});
 }
 async function teacherGo(isNew){
- const pw=document.getElementById('tPw').value.trim();
- if(pw.length<6){gmsg('비밀번호를 6자리 이상 넣어 주세요');return}
+ const pw0=document.getElementById('tPw').value.trim();
+ if(isNew&&pw0==='0000'){gmsg('0000은 임시 비밀번호예요 다른 번호로 만들어 주세요');return}
+ if(pw0.length<6&&pw0!==TEMP_PW){gmsg('비밀번호를 6자리 이상 넣어 주세요');return}
+ const pw=authPw(pw0);
  const t=GATE.tsel,aid=GATE.codeInfo.aid,email=teacherEmail(aid,t.id,t.gen);
  gmsg('확인 중이에요');
  try{
   localStorage.setItem('cs_aid',aid);
   if(isNew){JOINING=(async()=>{const cr=await createUserWithEmailAndPassword(auth,email,pw);await setDoc(doc(db,'consultAcademies',aid,'members',cr.user.uid),{role:'teacher',teacherId:t.id,status:'pending',name:t.name,at:serverTimestamp()})})();await JOINING;JOINING=null}
-  else await signInWithEmailAndPassword(auth,email,pw);
- }catch(e){gmsg(({'auth/email-already-in-use':'이미 비밀번호를 만들었어요 들어가기를 눌러 주세요 잊었다면 원장님께 초기화를 부탁하세요','auth/invalid-credential':'비밀번호가 맞지 않아요 처음이면 비밀번호 만들기를 눌러 주세요'})[e.code]||'잠시 뒤 다시 해 주세요')}
+  else{await signInWithEmailAndPassword(auth,email,pw);if(pw0===TEMP_PW)localStorage.setItem('cs_temp_'+aid,'1')}
+ }catch(e){gmsg(({'auth/email-already-in-use':'이미 비밀번호를 만들었어요 들어가기를 눌러 주세요 잊었다면 아래 비밀번호 찾기를 눌러 주세요','auth/invalid-credential':'비밀번호가 맞지 않아요 잊었다면 아래 비밀번호 찾기를 눌러 주세요'})[e.code]||'잠시 뒤 다시 해 주세요')}
 }
 
 
@@ -1183,8 +1188,8 @@ const NAV_O=[['today','오늘','home'],['kids','수강생','kid'],['team','선�
 // 예전 메뉴 이름으로 이동하는 곳이 많아서 새 메뉴로 이어 준다
 const ALIAS={radar:['kids',{kf:'warn',ktab:'rec',kpick:false}],report:['kids',{ktab:'rep',kpick:true}],byT:['team',{tsub:'byT'}],ana:['team',{tsub:'ana'}]};
 const NAV_S=[['teach','오늘','home'],['kids','수강생','kid'],['insight','분석','team'],['setup','설정','gear']];
-const NAV_T=[['teach','수업 보고','mic'],['kids','내 수강생 기록','kid'],['orders','원장님 지시','box']];
-const PT={insight:['분석','쌓인 메모와 보고를 아이별 학년별 수준별 단원별로 묶어 읽어 드려요'],teach:['수업 보고','수업이 끝나면 총평을 말로 남기고 수강생별 보고도 할 수 있어요'],today:['오늘','누가 보고했고 무엇이 올라왔는지 한눈에'],kids:['수강생','색 신호로 한눈에 보고 누르면 기록과 상담과 지시를 한 번에 해요'],team:['선생님과 반','원장님만 보는 화면이에요 선생님 화면에는 나오지 않아요'],orders:['지시함','원장님 지시와 선생님 확인을 한곳에서'],setup:['설정','학원과 선생님과 수강생 명단과 질문 항목과 AI 연결'],radar:['수강생',''],report:['수강생',''],byT:['선생님과 반',''],ana:['선생님과 반','']};
+const NAV_T=[['teach','수업 보고','mic'],['kids','내 수강생 기록','kid'],['orders','원장님 지시','box'],['info','정보 변경','gear']];
+const PT={insight:['분석','쌓인 메모와 보고를 아이별 학년별 수준별 단원별로 묶어 읽어 드려요'],teach:['수업 보고','수업이 끝나면 총평을 말로 남기고 수강생별 보고도 할 수 있어요'],today:['오늘','누가 보고했고 무엇이 올라왔는지 한눈에'],kids:['수강생','색 신호로 한눈에 보고 누르면 기록과 상담과 지시를 한 번에 해요'],team:['선생님과 반','원장님만 보는 화면이에요 선생님 화면에는 나오지 않아요'],orders:['지시함','원장님 지시와 선생님 확인을 한곳에서'],setup:['설정','학원과 선생님과 수강생 명단과 질문 항목과 AI 연결'],info:['정보 변경','내 비밀번호를 바꿀 수 있어요'],radar:['수강생',''],report:['수강생',''],byT:['선생님과 반',''],ana:['선생님과 반','']};
 function shell(){
  root.innerHTML='<div class="shell"><aside class="side"><div class="sideIn"><div class="hqbrand"><button class="hqhome" id="hqHome" title="처음 화면으로" aria-label="스마트해법수학 SMART HB MATH 처음 화면으로">'+hqMark()+hqKo()+'</button>'+hqProd()+'<div class="hqacad" id="acName"></div></div><nav id="nav"></nav>'+hqGlory('side')+'<div class="who" id="who"></div></div></aside><div class="wrap"><div class="top"><div class="grow"><h1 id="pgTitle"></h1><p id="pgSub"></p></div><button class="btn gray sm mlo" id="mHelpBtn">도움</button><button class="btn gray sm mlo" id="mInsBtn">바탕화면에 아이콘</button><button class="btn gray sm mlo" id="lo">나가기</button><div id="topRight" class="noprint"></div></div><main id="app"></main></div></div>';
  render();
@@ -1212,10 +1217,11 @@ function render(){
  document.getElementById('pgSub').textContent=S.acad.name+' / '+((isSolo()&&V.view==='teach')?'수업하고 말로 남기면 먼저 챙길 아이를 알려 드려요':isOwner()||V.view==='teach'?PT[V.view][1]:({kids:'선생님 보고가 수강생별로 날마다 쌓여요',orders:'원장님이 보낸 지시와 내 답'})[V.view]||PT[V.view][1]);
  document.getElementById('topRight').innerHTML=(isOwner()&&!isSolo()&&V.view==='teach')?'<button class="btn gray sm" id="backToday">오늘 화면으로</button>':'';
  drawNav();
- ({teach:rTeach,today:rToday,kids:isOwner()?rStudents:rKids,insight:rMemoAna,team:rTeam,orders:rOrders,setup:rSetup})[V.view]();
+ ({teach:rTeach,today:rToday,kids:isOwner()?rStudents:rKids,insight:rMemoAna,team:rTeam,orders:rOrders,setup:rSetup,info:rInfo})[V.view]();
  if(!isOwner()||isSolo()){app().insertAdjacentHTML('afterbegin',modeBarHtml());bindModeBar()}
  {const bt=document.getElementById('backToday');if(bt)bt.onclick=()=>{V.view='today';render();window.scrollTo(0,0)}}
  {const ex=S.acad.expiresAt?.toDate();const left=ex?Math.ceil((ex-new Date())/864e5):99;if(isOwner()&&left>0&&left<=7)app().insertAdjacentHTML('afterbegin','<div class="lockbar"><b>사용 기간이 '+left+'일 남았어요 ('+md(ymd(ex))+'까지)</b> 계속 쓰시려면 지사에 연장을 신청해 주세요 기록은 그대로 이어져요</div>')}
+ if(!isOwner()&&V.view!=='info'&&localStorage.getItem('cs_temp_'+S.aid)==='1'){app().insertAdjacentHTML('afterbegin','<div class="lockbar"><b>지금은 임시 비밀번호(0000)예요</b> 정보 변경에서 나만의 비밀번호로 바꿔 주세요 <button class="btn sm" id="goInfo">정보 변경으로 가기</button></div>');const gi=document.getElementById('goInfo');if(gi)gi.onclick=()=>{V.view='info';render();window.scrollTo(0,0)}}
  if(expired())app().insertAdjacentHTML('afterbegin','<div class="lockbar"><b>이용 기간이 끝났어요</b> 지난 기록은 그대로 볼 수 있지만 새 기록은 저장되지 않아요 '+(isOwner()?'설정의 이용 상태에서 연장을 신청해 주세요':'원장님께 알려 주세요')+'</div>');
 }
 
@@ -1860,7 +1866,15 @@ function rSetupBase(){
  document.getElementById('saveTN').onclick=async()=>{for(const i of A.querySelectorAll('[data-tn]')){const t=tch(i.dataset.tn);const v=clean(i.value);if(t.id!=='owner'&&v&&v!==t.name){t.name=v;await updateDoc(dref('teachers',t.id),{name:v})}}await syncCodes();toast('이름을 저장했어요');render()};
  A.querySelectorAll('[data-arc]').forEach(b=>b.onclick=async()=>{const t=tch(b.dataset.arc);if(kidsOf(t.id).length&&!confirm(t.name+' 반 수강생 '+kidsOf(t.id).length+'명은 먼저 다른 선생님께 옮기는 게 좋아요 그래도 보관할까요'))return;await updateDoc(dref('teachers',t.id),{archived:true});t.archived=true;for(const m of S.members.filter(m=>m.teacherId===t.id)){await updateDoc(dref('members',m.uid),{status:'archived'});m.status='archived'}await syncCodes();toast('보관했어요 기록은 그대로 있어요');render()});
  A.querySelectorAll('[data-res]').forEach(b=>b.onclick=async()=>{const t=tch(b.dataset.res);await updateDoc(dref('teachers',t.id),{archived:false,gen:(t.gen||0)+1});t.archived=false;t.gen=(t.gen||0)+1;await syncCodes();toast('되살렸어요 선생님이 비밀번호를 새로 만들면 돼요');render()});
- A.querySelectorAll('[data-reset]').forEach(b=>b.onclick=async()=>{const t=tch(b.dataset.reset);if(!confirm(t.name+' 비밀번호를 초기화할까요 선생님이 새로 만들고 다시 승인받아요'))return;t.gen=(t.gen||0)+1;await updateDoc(dref('teachers',t.id),{gen:t.gen});for(const m of S.members.filter(m=>m.teacherId===t.id)){await deleteDoc(dref('members',m.uid))}S.members=S.members.filter(m=>m.teacherId!==t.id);await syncCodes();toast('초기화했어요');render()});
+ A.querySelectorAll('[data-reset]').forEach(b=>b.onclick=async()=>{const t=tch(b.dataset.reset);if(!confirm(t.name+' 비밀번호를 0000으로 초기화할까요\n선생님은 0000으로 바로 들어와서 설정의 정보 변경에서 새 비밀번호로 바꾸게 돼요'))return;b.disabled=true;toast('초기화하는 중이에요');
+ try{const old=S.members.filter(m=>m.teacherId===t.id);let gen=(t.gen||0),uid=null,sapp=null;
+  for(let k=0;k<4&&!uid;k++){gen++;sapp=initializeApp(auth.app.options,'rst'+Date.now()+k);const sa=getAuth(sapp);try{const cr=await createUserWithEmailAndPassword(sa,teacherEmail(S.aid,t.id,gen),authPw(TEMP_PW));uid=cr.user.uid;await signOut(sa)}catch(e){if(e.code!=='auth/email-already-in-use')throw e}try{await deleteApp(sapp)}catch(e){}}
+  if(!uid)throw new Error('계정을 만들지 못했어요');
+  await setDoc(dref('members',uid),{role:'teacher',teacherId:t.id,status:'approved',name:t.name,tempPw:true,at:serverTimestamp()});
+  t.gen=gen;await updateDoc(dref('teachers',t.id),{gen});
+  for(const m of old){try{await deleteDoc(dref('members',m.uid))}catch(e){}}
+  S.members=S.members.filter(m=>m.teacherId!==t.id).concat([{uid,role:'teacher',teacherId:t.id,status:'approved',name:t.name}]);
+  await syncCodes();toast(t.name+' 비밀번호를 0000으로 초기화했어요');render()}catch(e){toast('초기화가 안 됐어요 '+(e.message||''));render()}});
  A.querySelectorAll('[data-mv]').forEach(sel=>sel.onchange=async()=>{await updateDoc(dref('students',sel.dataset.mv),{teacherId:sel.value});stu(sel.dataset.mv).teacherId=sel.value;toast('담당 선생님을 바꿨어요')});
  A.querySelectorAll('[data-sen]').forEach(i=>i.onchange=async()=>{await updateDoc(dref('students',i.dataset.sen),{enrolledAt:i.value});stu(i.dataset.sen).enrolledAt=i.value;toast('등록일을 저장했어요');render()});
  A.querySelectorAll('[data-slv]').forEach(sel=>sel.onchange=async()=>{await updateDoc(dref('students',sel.dataset.slv),{level:sel.value});stu(sel.dataset.slv).level=sel.value;toast('수준을 저장했어요')});
@@ -1881,7 +1895,7 @@ function rSetupBase(){
 }
 
 
-function rSetup(){rSetupBase();if(!isOwner())return;app().insertAdjacentHTML('beforeend',logoCard()+dayQCard());bindLogo();bindDayQ()}
+function rSetup(){rSetupBase();if(!isOwner())return;app().insertAdjacentHTML('afterbegin',infoCard());bindInfo();app().insertAdjacentHTML('beforeend',logoCard()+dayQCard());bindLogo();bindDayQ()}
 // ===== 우리 학원 금고로 옮기기 =====
 const ACAD_RULES=`rules_version = '2';
 service cloud.firestore {
@@ -2636,6 +2650,25 @@ function planPage(slug){
   '<section class="pls"><h2>하루는 이렇게 흘러요</h2><div class="plfl">'+e.flow.map(f=>'<div><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join('')+'</div><p class="plmenu">보이는 메뉴 '+esc(e.menus)+'</p></section>'+
   '<section class="pls plnote"><b>알아 두세요</b><p>'+esc(e.limit)+'</p>'+(nx?'<a href="/plan/'+nx.key+'">다음 구성 보기 '+esc(nx.name)+'</a>':'')+'</section></div>';
 }
+// ===== 정보 변경 (내 비밀번호 바꾸기) =====
+function infoCard(){
+ const me=isOwner()?'원장님':(tch(S.tid)?.name||'선생님');const em=(auth.currentUser&&auth.currentUser.email)||'';const idShow=isOwner()?em:'선생님 이름으로 로그인';
+ const temp=!isOwner()&&localStorage.getItem('cs_temp_'+S.aid)==='1';
+ return '<div class="card" id="infoCard"><h2>정보 변경</h2>'+(temp?'<div class="box plan" style="margin-bottom:12px"><b>지금은 임시 비밀번호(0000)예요</b><div class="sub">아래에서 나만의 비밀번호로 바꿔 주세요</div></div>':'')+
+ '<div class="grid g2" style="gap:12px"><div class="field"><label>이름</label><input value="'+esc(me)+'" disabled></div><div class="field"><label>로그인 방법</label><input value="'+esc(idShow)+'" disabled></div></div>'+
+ '<h3 style="margin-top:14px">비밀번호 바꾸기</h3><div class="grid g2" style="gap:12px"><div class="field"><label>지금 비밀번호</label><input id="pwCur" type="password" autocomplete="current-password" placeholder="'+(temp?'0000':'')+'"></div><div></div>'+
+ '<div class="field"><label>새 비밀번호 (6자 이상)</label><input id="pwNew" type="password" autocomplete="new-password"></div><div class="field"><label>새 비밀번호 한 번 더</label><input id="pwNew2" type="password" autocomplete="new-password"></div></div>'+
+ '<div class="row" style="margin-top:10px"><button class="btn" id="pwSave">비밀번호 바꾸기</button><span class="sub" id="pwMsg"></span></div></div>';
+}
+function bindInfo(){
+ const b=document.getElementById('pwSave');if(!b)return;const msg=t=>{const m=document.getElementById('pwMsg');if(m)m.textContent=t};
+ b.onclick=async()=>{const cur=document.getElementById('pwCur').value.trim(),n1=document.getElementById('pwNew').value.trim(),n2=document.getElementById('pwNew2').value.trim();
+  if(!cur){msg('지금 비밀번호를 넣어 주세요');return}if(n1.length<6){msg('새 비밀번호는 6자 이상이에요');return}if(n1!==n2){msg('새 비밀번호가 서로 달라요');return}if(n1===cur||n1===TEMP_PW){msg('다른 비밀번호로 정해 주세요');return}
+  b.disabled=true;msg('바꾸는 중이에요');
+  try{const u=auth.currentUser;await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,authPw(cur)));await updatePassword(u,n1);localStorage.removeItem('cs_temp_'+S.aid);msg('비밀번호를 바꿨어요');toast('비밀번호를 바꿨어요');['pwCur','pwNew','pwNew2'].forEach(i=>{const e=document.getElementById(i);if(e)e.value=''});setTimeout(render,600)}
+  catch(e){msg(({'auth/invalid-credential':'지금 비밀번호가 맞지 않아요','auth/wrong-password':'지금 비밀번호가 맞지 않아요','auth/weak-password':'더 길게 만들어 주세요','auth/requires-recent-login':'다시 로그인한 뒤 해 주세요'})[e.code]||'바꾸지 못했어요 잠시 뒤 다시 해 주세요');b.disabled=false}};
+}
+function rInfo(){app().innerHTML=infoCard();bindInfo()}
 // ===== 본사 시연판 브랜드: 스마트해법수학 BI 와 마스코트 글로리 (본사 글로리 2.0 그림) =====
 const GL_POSES=['wave','wink','curious','wow','happy','heart','cheer','pencil','book','walk','tablet','paw'];
 const GL_COMMON=[{t:'스마트해법수학과 함께해요',p:'paw'},{t:'아이를 먼저 아는 하루 만들어요',p:'wink'},{t:'기록은 제가 같이 챙길게요',p:'pencil'}];
