@@ -660,6 +660,13 @@ details.slot>.srow{padding-left:14px;padding-right:14px}
 .anbody{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:4px 18px 16px;border-top:1px solid #f0ece0}.anbody .ans{margin:0 0 6px;font-weight:700;font-size:13px}.anbody ol{margin:0;padding-left:18px;font-size:12.5px;display:grid;gap:3px}
 .anadet{margin-top:16px}.anadet summary{cursor:pointer;font-weight:700}
 @media(max-width:800px){.anaguide{grid-template-columns:1fr 1fr}.anbody{grid-template-columns:1fr}}
+
+.anabrief{margin-bottom:10px;border-left:5px solid #1f86cb}.abg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.abi{display:flex;gap:12px;background:#f4f9fe;border-radius:14px;padding:13px 14px}.abn{width:28px;height:28px;border-radius:50%;background:#1f86cb;color:#fff;display:grid;place-items:center;font-size:13px;flex:none}.abh{font-weight:800;font-size:14px;margin-bottom:4px}.abb{font-size:12.5px;color:#5f5a4c;margin-bottom:5px}.aba{font-size:12.5px;font-weight:700;color:#1f6fb0}
+.anrep{margin-top:10px;width:100%;background:#1f86cb;color:#fff;border:0}
+.anamodal{position:fixed;inset:0;background:rgba(30,28,22,.5);z-index:9999;display:grid;place-items:center;padding:20px}.anam-box{background:#fff;border-radius:22px;max-width:860px;width:100%;max-height:90vh;overflow:auto;padding:22px 24px;position:relative}.anam-x{position:absolute;right:16px;top:14px;border:1px solid #ddd;background:#fff;border-radius:99px;padding:4px 12px;cursor:pointer}
+.rpt-h{display:flex;justify-content:space-between;align-items:center;margin:0 60px 10px 0;gap:10px}.rpt-sum{background:#fff6e8;border-radius:12px;padding:11px 14px;font-weight:700;margin-bottom:12px}.rpt-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.rpt-b{background:#f7f4ec;border-radius:14px;padding:13px 15px}.rpt-b ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:13px}.rpt-b p{margin:0 0 6px;font-size:13px}.rpt-w{margin-bottom:12px}
+.rax{display:grid;grid-template-columns:120px 1fr 40px;gap:8px;align-items:center;margin:8px 0}.rax .rl{display:flex;flex-direction:column}.rax small{font-size:10.5px;color:#9a9486}.rbar{position:relative;height:12px;background:#e7e2d4;border-radius:99px}.rbar i{display:block;height:100%;background:linear-gradient(90deg,#6fb4e6,#1f86cb);border-radius:99px}.rbar u{position:absolute;top:-4px;width:2px;height:20px;background:#333;text-decoration:none}.rax .rv{text-align:right;font-size:13px}
+@media(max-width:800px){.abg,.rpt-g{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1856,8 +1863,9 @@ async function rAna(){
  });
  const mx=Math.max(1,...stats.map(x=>x.kids.length));
  let h='<div class="card"><h2>반별 한눈에 비교</h2><table><tr><th>선생님</th><th>수강생</th><th>보고 꾸준함</th><th>보고 한 번당 기록</th><th>연습 필요 비율</th><th>살필 수강생</th><th>빨강 수강생</th><th>숙제 안 함</th><th>결석</th><th>보고 없는 수강생</th><th>요청 처리</th></tr>'+stats.map(x=>'<tr><td><div class="row" style="flex-wrap:nowrap">'+av(x.t.name,'sm')+'<b>'+esc(x.t.name)+'</b></div></td><td>'+x.kids.length+'명</td><td><div class="row" style="flex-wrap:nowrap">'+ring(x.rate,40)+'</div></td><td>'+x.avgItems.toFixed(1)+'줄</td><td><div class="hbar warm" style="width:90px"><i style="width:'+Math.round(x.weakRatio*100)+'%"></i></div><span class="sub">'+Math.round(x.weakRatio*100)+'%</span></td><td><b style="color:var(--red)">'+x.care.length+'</b>명</td><td><b style="color:var(--red)">'+x.redKids+'</b>명</td><td>'+Math.round(x.hwBad*100)+'%</td><td>'+x.absent+'번</td><td>'+x.quiet.length+'명</td><td>'+(x.ords.length?x.odone+' / '+x.ords.length:'없음')+'</td></tr>').join('')+'</table><p class="sub" style="margin-top:8px">보고 꾸준함은 수업일마다 수강생를 얼마나 기록했는지예요 보고 한 번당 기록은 관찰이 얼마나 자세한지 보여 줘요</p>'+(S.ai?'<button class="btn purple sm" id="aiAna">'+svg('spark')+'AI로 반 운영 해석</button><div id="aiAnaOut"></div>':'<p class="sub">설정에서 AI를 연결하면 반 운영 해석을 받을 수 있어요</p>')+'</div>';
- h=anaTop(stats)+anaSwitch()+(V.anaMode==='list'?anaList(stats):anaCards(stats))+'<details class="card anadet"><summary>숫자 표로 한 번에 보기</summary>'+h.replace('<div class="card"><h2>반별 한눈에 비교</h2>','<div><h2>반별 한눈에 비교</h2>')+'</details>';
+ V.anaStats=stats;h=anaTop(stats)+anaBrief(stats)+anaSwitch()+(V.anaMode==='list'?anaList(stats):anaCards(stats))+'<details class="card anadet"><summary>숫자 표로 한 번에 보기</summary>'+h.replace('<div class="card"><h2>반별 한눈에 비교</h2>','<div><h2>반별 한눈에 비교</h2>')+'</details>';
  const ab=document.getElementById('anaBody');ab.innerHTML=h;
+ ab.querySelectorAll('[data-arep]').forEach(b=>b.onclick=()=>anaOpen(+b.dataset.arep));
  ab.querySelectorAll('[data-amode]').forEach(b=>b.onclick=()=>{V.anaMode=b.dataset.amode;render()});
  ab.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>{V.kid=b.dataset.kid;V.view='kids';render()});
  const aa=document.getElementById('aiAna');if(aa)aa.onclick=async()=>{const o=document.getElementById('aiAnaOut');o.innerHTML='<div class="box ai"><span class="sub">AI가 반별 기록을 읽는 중이에요</span></div>';const txt=stats.map(x=>x.t.name+' 수강생 '+x.kids.length+' 학년 '+JSON.stringify(x.grades)+' 보고꾸준함 '+Math.round(x.rate*100)+'% 보고당기록 '+x.avgItems.toFixed(1)+' 연습필요비율 '+Math.round(x.weakRatio*100)+'% 살필수강생 '+x.care.length+' 보고없는수강생 '+x.quiet.length+' 막힌개념 '+x.top.map(t=>t[0]+t[1]).join(' ')+' 요청처리 '+x.odone+'/'+x.ords.length+' 빨강수강생 '+x.redKids+' 숙제안함 '+Math.round(x.hwBad*100)+'% 결석 '+x.absent+' 원인 '+JSON.stringify(x.cz)).join('\n');try{const j=cleanDeep(jparse(await aiCall('기간 '+from+' ~ '+to+'\n'+txt+'\n\nJSON으로만 답하세요 {"overview":"전체 두세 문장","teachers":[{"name":"선생님","strength":"잘하는 점","watch":"살필 점","support":"원장이 도울 일"}],"balance":"반 편성 제안 두 문장"}','너는 학원 원장의 운영 참모다 숫자만 근거로 판단하고 단정하지 말고 추정은 추정이라고 말한다 '+STYLE)));o.innerHTML='<div class="box ai"><b>'+esc(j.overview||'')+'</b>'+(j.teachers||[]).map(t=>'<div style="margin-top:8px"><b>'+esc(t.name)+'</b><br><span class="sub">잘하는 점</span> '+esc(t.strength||'')+'<br><span class="sub">살필 점</span> '+esc(t.watch||'')+'<br><span class="sub">도울 일</span> '+esc(t.support||'')+'</div>').join('')+(j.balance?'<div style="margin-top:8px"><span class="sub">반 편성</span> '+esc(j.balance)+'</div>':'')+'</div>'}catch(e){o.innerHTML='<div class="box weak">AI 오류 '+esc(e.message)+'</div>'}};
@@ -1915,13 +1923,87 @@ function anaCards(stats){
   +'<div class="ansec"><div class="ant">반에서 많이 막힌 개념</div>'+(top.length?top.map(([k,c])=>'<div class="anbar"><span class="lb">'+esc(k)+'</span><div><i style="width:'+(c/mxv*100)+'%"></i></div><b>'+c+'명</b></div>').join(''):'<div class="sub">막힌 개념이 아직 없어요</div>')+'</div>'
   +'<div class="ansec"><div class="ant">선생님이 본 막힌 원인</div>'+(ctot?'<div class="ancz">'+anDonut(cz.map(([k,c],i)=>[k,c,anCol(k,i)]),74,ctot,'건')+'<div class="angl col">'+cz.slice(0,3).map(([k,c],i)=>'<span><em style="background:'+anCol(k,i)+'"></em>'+esc(k)+' <b>'+Math.round(c/ctot*100)+'%</b></span>').join('')+'</div></div>':'<div class="sub">원인 표시가 아직 없어요</div>')+'</div>'
   +'<div class="ansec"><div class="ant">먼저 살펴볼 수강생</div>'+(x.care.length?'<div class="row" style="gap:6px">'+x.care.slice(0,4).map(c=>'<span class="chip c-weak" data-kid="'+c.k.id+'" style="cursor:pointer">'+esc(c.k.name)+' '+c.w+'</span>').join('')+(x.care.length>4?'<span class="sub">외 '+(x.care.length-4)+'명</span>':'')+'</div>':'<div class="sub">없어요</div>')+(x.quiet.length?'<div class="sub" style="margin-top:6px">보고 없음 '+x.quiet.length+'명</div>':'')+'</div>'
-  +'<div class="anact"><div class="ant">판단과 할 일</div><p class="ans">'+esc(j.sum)+'</p><ol>'+j.acts.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ol></div></div>'}).join('')+'</div>';
+  +'<div class="anact"><div class="ant">판단과 할 일</div><p class="ans">'+esc(j.sum)+'</p><ol>'+j.acts.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ol><button class="btn sm anrep" data-arep="'+stats.indexOf(x)+'">선생님 역량과 AI 진단 리포트 보기</button></div></div>'}).join('')+'</div>';
 }
 function anaList(stats){
  return '<div class="analist">'+stats.map(x=>{
   const j=anaJudge(x);const top=x.top[0];const tc=j.tc;
   return '<details class="card anarow '+j.cl+'"><summary><div class="row" style="gap:10px;flex-wrap:nowrap;width:150px">'+av(x.t.name,'sm')+'<b>'+esc(x.t.name)+'</b></div><span class="jb '+j.cl+'" style="width:84px;text-align:center">'+j.nm+'</span><span class="anc"><small>수강생</small><b>'+x.kids.length+'명</b></span><span class="anc"><small>보고 꾸준함</small><b>'+Math.round(x.rate*100)+'%</b><div class="hbar" style="width:70px"><i style="width:'+Math.round(x.rate*100)+'%"></i></div></span><span class="anc"><small>가장 막힌 개념</small><b>'+(top?esc(top[0])+' '+top[1]+'명':'없음')+'</b></span><span class="anc"><small>주된 원인</small><b>'+(tc?esc(tc[0]):'없음')+'</b></span><span class="anc"><small>살필 수강생</small><b>'+x.care.length+'명</b></span><span class="anx"></span></summary>'
-  +'<div class="anbody"><div><div class="ant">학년 구성</div>'+anaGradeBar(x)+'</div><div><div class="ant">판단과 할 일</div><p class="ans">'+esc(j.sum)+'</p><ol>'+j.acts.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ol></div><div><div class="ant">먼저 살펴볼 수강생</div>'+(x.care.length?'<div class="row" style="gap:6px">'+x.care.map(c=>'<span class="chip c-weak" data-kid="'+c.k.id+'" style="cursor:pointer">'+esc(c.k.name)+' '+c.w+'</span>').join('')+'</div>':'<div class="sub">없어요</div>')+'</div></div></details>'}).join('')+'</div>';
+  +'<div class="anbody"><div><div class="ant">학년 구성</div>'+anaGradeBar(x)+'</div><div><div class="ant">판단과 할 일</div><p class="ans">'+esc(j.sum)+'</p><ol>'+j.acts.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ol></div><div><div class="ant">먼저 살펴볼 수강생</div>'+(x.care.length?'<div class="row" style="gap:6px">'+x.care.map(c=>'<span class="chip c-weak" data-kid="'+c.k.id+'" style="cursor:pointer">'+esc(c.k.name)+' '+c.w+'</span>').join('')+'</div>':'<div class="sub">없어요</div>')+'<button class="btn sm anrep" data-arep="'+stats.indexOf(x)+'">선생님 역량과 AI 진단 리포트 보기</button></div></div></details>'}).join('')+'</div>';
+}
+
+// ----- 선생님 역량 진단과 원장 브리핑 -----
+function anaAxes(x,stats){
+ const n=Math.max(1,x.kids.length);const wk=x.recs.filter(r=>(r.items||[]).some(i=>i.cat==='weak')).length;const cs=Object.values(x.cz).reduce((s,v)=>s+v,0);
+ const ax=[
+  {k:'보고 꾸준함',v:x.rate,tip:'수업한 날마다 기록을 남겼는지'},
+  {k:'기록 자세함',v:Math.min(1,x.avgItems/4),tip:'보고 한 번에 관찰을 몇 줄 남겼는지'},
+  {k:'골고루 살핌',v:1-x.quiet.length/n,tip:'기록이 한 번도 없는 아이가 적은지'},
+  {k:'원인 짚는 힘',v:wk?Math.min(1,cs/wk):0.5,tip:'막힌 곳에 원인을 함께 적었는지'}
+ ];
+ return ax;
+}
+function anaAvg(stats){const all=stats.map(x=>anaAxes(x,stats));return all[0].map((_,i)=>all.reduce((s,a)=>s+a[i].v,0)/all.length)}
+function anaDeep(x,stats){
+ const ax=anaAxes(x,stats);const avg=anaAvg(stats);const j=anaJudge(x);
+ const diff=ax.map((a,i)=>({a,d:a.v-avg[i],avg:avg[i]}));
+ const pc=v=>Math.round(v*100)+'%';
+ const good=diff.filter(o=>o.d>=0.04).sort((p,q)=>q.d-p.d).slice(0,2).map(o=>o.a.k+' '+pc(o.a.v)+' (학원 평균 '+pc(o.avg)+')');
+ const bad=diff.filter(o=>o.d<=-0.04).sort((p,q)=>p.d-q.d).slice(0,2).map(o=>o.a.k+' '+pc(o.a.v)+' (학원 평균 '+pc(o.avg)+')');
+ const cz=Object.entries(x.cz).sort((p,q)=>q[1]-p[1]);const ct=cz.reduce((s,p)=>s+p[1],0);const tc=cz[0];const tp=x.top[0];
+ let read='';
+ if(tc&&ct){const sh=Math.round(tc[1]/ct*100);
+  if(tc[0]==='개념 부족')read='막힌 원인의 '+sh+'%가 개념 부족이에요 설명이 아이들 눈높이에 닿지 않았을 가능성이 있어요 (추정)';
+  else if(tc[0]==='계산 실수')read='막힌 원인의 '+sh+'%가 계산 실수예요 개념은 이해했는데 마무리 습관이 약한 반일 수 있어요 (추정)';
+  else if(tc[0]==='문제 읽기')read='막힌 원인의 '+sh+'%가 문제 읽기예요 문장제를 읽는 훈련이 부족할 수 있어요 (추정)';
+  else read='막힌 원인은 '+tc[0]+'이 '+sh+'%로 가장 많아요';
+ }else read='원인 기록이 거의 없어 판단이 어려워요 선생님이 원인을 함께 말하도록 안내하면 분석이 정확해져요';
+ const shared=tp?stats.filter(y=>y!==x&&y.top.some(q=>q[0]===tp[0])).map(y=>y.t.name.replace(' 선생님','')):[];
+ const sharedTxt=tp?(shared.length?tp[0]+'은 '+shared.join(' ')+' 반에서도 막혔어요 한 반의 문제가 아니라 교재나 단원 난도 문제일 수 있어요 (추정)':tp[0]+'은 이 반에서만 크게 막혔어요 이 반 진도나 설명 방식을 살펴볼 만해요'):'';
+ const qs=[];
+ if(tp)qs.push('"'+tp[0]+' 수업을 어떻게 설명하셨나요 아이들이 가장 헷갈려한 순간은 언제였나요"');
+ if(x.quiet.length>=3)qs.push('"기록이 없는 '+x.quiet.length+'명은 수업에 안 나왔나요 아니면 기록을 못 남겼나요"');
+ if(x.care.length)qs.push('"'+x.care.slice(0,2).map(c=>c.k.name).join(' ')+'는 이번 주 어떻게 도와주실 계획인가요"');
+ if(x.rate<0.5)qs.push('"보고를 남기기 어려운 시간이 따로 있나요"');
+ const std=[];
+ if(tc&&tc[0]==='개념 부족')std.push('새 단원 첫 수업에 5분 개념 확인 문제를 넣어요');
+ if(tc&&tc[0]==='계산 실수')std.push('숙제 마지막 줄에 검산 칸을 만들어요');
+ if(tc&&tc[0]==='문제 읽기')std.push('문장제는 조건에 밑줄 치고 풀게 해요');
+ if(x.rate<0.5)std.push('수업 끝나기 5분 전에 음성 보고 시간을 정해요');
+ if(x.quiet.length>=3)std.push('2주 동안 기록이 없는 아이가 없도록 확인해요');
+ if(!std.length)std.push('지금 방식을 다른 반에도 공유해 주세요');
+ const help=[];
+ if(x.redKids>=1)help.push('빨강 수강생 '+x.redKids+'명은 원장님이 학부모 상담을 직접 챙겨요');
+ if(x.care.length>=3)help.push('살필 수강생이 많으면 보충 시간을 한 번 열어요');
+ if(!help.length)help.push('특별한 지원 없이 지켜봐요');
+ return {ax,avg,good,bad,read,sharedTxt,qs:qs.slice(0,3),std:std.slice(0,3),help,j};
+}
+function anaReport(x,stats){
+ const d=anaDeep(x,stats);const pc=v=>Math.round(v*100);
+ return '<div class="rpt"><div class="rpt-h"><div class="row" style="gap:10px;flex-wrap:nowrap">'+av(x.t.name)+'<div><b style="font-size:17px">'+esc(x.t.name)+' AI 진단 리포트</b><div class="sub">기록 '+x.recs.length+'건과 반 전체 숫자를 비교해 읽었어요</div></div></div><span class="jb '+d.j.cl+'">'+d.j.nm+'</span></div>'
+ +'<div class="rpt-sum">'+esc(d.j.sum)+'</div>'
+ +'<div class="rpt-g"><div class="rpt-b"><div class="ant">선생님 역량 (학원 평균과 비교)</div>'+d.ax.map((a,i)=>'<div class="rax"><div class="rl"><b>'+a.k+'</b><small>'+a.tip+'</small></div><div class="rbar"><i style="width:'+pc(a.v)+'%"></i><u style="left:'+pc(d.avg[i])+'%"></u></div><b class="rv">'+pc(a.v)+'%</b></div>').join('')+'<div class="sub" style="margin-top:6px">세로 선은 학원 전체 평균이에요</div></div>'
+ +'<div class="rpt-b"><div class="ant">잘하는 점</div>'+(d.good.length?'<ul>'+d.good.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':'<div class="sub">아직 눈에 띄는 강점이 없어요 기록이 더 쌓이면 보여요</div>')+'<div class="ant" style="margin-top:12px">보완할 점</div>'+(d.bad.length?'<ul>'+d.bad.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':'<div class="sub">평균보다 낮은 항목이 없어요</div>')+'</div></div>'
+ +'<div class="rpt-b rpt-w"><div class="ant">데이터로 읽은 원인</div><p>'+esc(d.read)+'</p>'+(d.sharedTxt?'<p>'+esc(d.sharedTxt)+'</p>':'')+'</div>'
+ +'<div class="rpt-g"><div class="rpt-b"><div class="ant">원장님이 선생님께 물어볼 말</div><ul>'+(d.qs.length?d.qs.map(q=>'<li>'+esc(q)+'</li>').join(''):'<li>특별히 물을 것이 없어요 칭찬과 격려를 전해 주세요</li>')+'</ul></div><div class="rpt-b"><div class="ant">수업관리 표준으로 정하면 좋은 것</div><ul>'+d.std.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul><div class="ant" style="margin-top:12px">원장님이 도울 일</div><ul>'+d.help.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul></div></div></div>';
+}
+function anaOpen(i){
+ const x=(V.anaStats||[])[i];if(!x)return;let o=document.getElementById('anaModal');if(o)o.remove();
+ o=document.createElement('div');o.id='anaModal';o.className='anamodal';o.innerHTML='<div class="anam-box"><button class="anam-x" aria-label="닫기">닫기</button>'+anaReport(x,V.anaStats)+'</div>';
+ document.body.appendChild(o);o.onclick=e=>{if(e.target===o||e.target.classList.contains('anam-x'))o.remove()};
+}
+function anaBrief(stats){
+ const j=stats.map(anaJudge);const items=[];
+ const cc={};stats.forEach(x=>x.top.forEach(([k,n])=>{(cc[k]=cc[k]||[]).push([x.t.name.replace(' 선생님',''),n])}));
+ const multi=Object.entries(cc).filter(([k,v])=>v.length>=2).sort((p,q)=>q[1].length-p[1].length)[0];
+ if(multi)items.push({h:multi[0]+'이 '+multi[1].length+'개 반에서 같이 막혔어요',b:multi[1].map(v=>v[0]+' '+v[1]+'명').join(' / ')+' 선생님 한 사람의 문제가 아니라 학원 공통 문제일 수 있어요',a:'공통 보충 자료를 만들어 모든 반에 같이 나눠 주세요'});
+ const worst=stats.map((x,i)=>({x,j:j[i]})).sort((p,q)=>q.j.lv-p.j.lv||q.x.care.length-p.x.care.length)[0];
+ if(worst&&worst.j.lv>0)items.push({h:worst.x.t.name+' 반을 먼저 살피세요',b:worst.j.sum,a:'이번 주 안에 10분 면담을 하고 살필 수강생 '+worst.x.care.length+'명을 함께 정해요'});
+ const lowR=stats.slice().sort((p,q)=>p.rate-q.rate)[0];
+ if(lowR&&lowR.rate<0.4)items.push({h:'보고 꾸준함이 가장 낮은 반은 '+lowR.t.name+' ('+Math.round(lowR.rate*100)+'%)',b:'기록이 적으면 분석도 정확하지 않아요 학원 전체 평균은 '+Math.round(stats.reduce((s,x)=>s+x.rate,0)/stats.length*100)+'%예요',a:'수업 끝 5분 전 음성 보고 시간을 학원 표준으로 정해요'});
+ const best=stats.slice().sort((p,q)=>q.rate-p.rate)[0];
+ if(best&&stats.length>1)items.push({h:best.t.name+'의 보고 방식을 배워 보세요',b:'보고 꾸준함 '+Math.round(best.rate*100)+'%로 학원에서 가장 높아요',a:'이 선생님의 보고 습관을 다른 선생님과 나누는 시간을 가져요'});
+ return '<div class="card anabrief"><div class="ant" style="font-size:13px">AI 원장님 브리핑 (이번 기간 가장 중요한 것)</div><div class="abg">'+items.slice(0,4).map((it,i)=>'<div class="abi"><b class="abn">'+(i+1)+'</b><div><div class="abh">'+esc(it.h)+'</div><div class="abb">'+esc(it.b)+'</div><div class="aba">할 일 '+esc(it.a)+'</div></div></div>').join('')+'</div><div class="sub" style="margin-top:8px">각 반 카드의 진단 리포트 버튼을 누르면 선생님별 역량과 면담 질문을 볼 수 있어요</div></div>';
 }
 // ===== 설정 =====
 async function syncCodes(){const tl=S.teachers.filter(t=>t.id!=='owner').map(t=>({id:t.id,name:t.name,gen:t.gen||0,archived:!!t.archived}));await updateDoc(doc(cdb,'consultCodes',S.acad.code),{teachers:tl,name:S.acad.name})}
