@@ -639,6 +639,27 @@ details.slot>.srow{padding-left:14px;padding-right:14px}
 .kgt{width:20px;height:20px;border:1px solid #cfc8b8;background:#fff;border-radius:6px;font-size:14px;line-height:16px;padding:0;margin-right:7px;color:#4b473d;cursor:pointer;flex:none}.kgt:hover{background:#f1ede2}.kgb,.kgh{align-items:center}.kgb[style*="display:none"]{display:none!important}.sxrow[hidden]{display:none!important}
 
 .kgb,.kgh{display:flex}.kgb>b,.kgh>b{flex:1;text-align:left}
+
+.anatop{display:grid;gap:14px}.anaguide{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.anaguide>div{display:flex;gap:10px;align-items:center;background:#f7f4ec;border-radius:14px;padding:11px 12px}.anaguide b{width:26px;height:26px;border-radius:50%;background:#1f86cb;color:#fff;display:grid;place-items:center;font-size:13px;flex:none}.anaguide span{font-weight:700;font-size:13px;display:flex;flex-direction:column}.anaguide small{font-weight:400;color:#8a8576;font-size:11.5px}
+.anasum{display:flex;gap:8px;flex-wrap:wrap}.jb{display:inline-block;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}.jb.ok{background:#e0f3e8;color:#1f7a4d}.jb.mid{background:#fff0cf;color:#a06a00}.jb.bad{background:#fde1df;color:#c0352f}
+.anaview{display:flex;justify-content:flex-end;margin:4px 0 10px}
+.anagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));grid-auto-rows:1fr;gap:16px}
+.anacard{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;border-top:4px solid #2fa36b}.anacard.mid{border-top-color:#e8a21b}.anacard.bad{border-top-color:#d8453f}
+.anah{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px;gap:8px}
+.ansec{padding:10px 16px;border-top:1px solid #f0ece0;min-height:78px}.ant{font-size:12px;font-weight:800;color:#6f6a5b;margin-bottom:8px;letter-spacing:.2px}
+.ankpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.ankpi{display:flex;flex-direction:column;align-items:center;gap:3px}.ankpi .al{font-size:12px;font-weight:700}.ankpi .as{font-size:10.5px;color:#9a9486}
+.andn{border-radius:50%;display:grid;place-items:center;flex:none}.andn>div{background:#fff;border-radius:50%;width:74%;height:74%;display:grid;place-items:center;text-align:center;line-height:1.1}.andn b{font-size:13px}.andn small{font-size:10px;color:#8a8576;display:block}.andn.sm b{font-size:12.5px}
+.angb{display:flex;height:14px;border-radius:99px;overflow:hidden;background:#ece7da;gap:2px}.angb i{display:block;height:100%}
+.angl{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:7px;font-size:12px}.angl em{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.angl.col{flex-direction:column;margin:0;gap:5px}
+.anbar{display:grid;grid-template-columns:62px 1fr 38px;gap:8px;align-items:center;margin:5px 0;font-size:12.5px}.anbar .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.anbar>div{height:10px;background:#ece7da;border-radius:99px;overflow:hidden}.anbar i{display:block;height:100%;background:linear-gradient(90deg,#f4a06d,#e8743b);border-radius:99px}.anbar b{text-align:right}
+.ancz{display:flex;gap:14px;align-items:center}
+.anact{margin-top:auto;padding:12px 16px 16px;background:#f7f9fc;border-top:1px solid #e3ebf5}.anact .ans{margin:0 0 6px;font-weight:700;font-size:13px}.anact ol{margin:0;padding-left:18px;font-size:12.5px;color:#4b473d;display:grid;gap:3px}
+.analist{display:grid;gap:10px}.anarow{padding:0;border-left:5px solid #2fa36b}.anarow.mid{border-left-color:#e8a21b}.anarow.bad{border-left-color:#d8453f}
+.anarow summary{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;list-style:none;flex-wrap:wrap}.anarow summary::-webkit-details-marker{display:none}
+.anc{display:flex;flex-direction:column;gap:2px;min-width:90px;flex:1}.anc small{font-size:11px;color:#9a9486}.anc b{font-size:13.5px}.anx{color:#1f86cb;font-size:12px;font-weight:700}.anarow[open] .anx::after{content:' 접기'}
+.anbody{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:4px 18px 16px;border-top:1px solid #f0ece0}.anbody .ans{margin:0 0 6px;font-weight:700;font-size:13px}.anbody ol{margin:0;padding-left:18px;font-size:12.5px;display:grid;gap:3px}
+.anadet{margin-top:16px}.anadet summary{cursor:pointer;font-weight:700}
+@media(max-width:800px){.anaguide{grid-template-columns:1fr 1fr}.anbody{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1835,12 +1856,73 @@ async function rAna(){
  });
  const mx=Math.max(1,...stats.map(x=>x.kids.length));
  let h='<div class="card"><h2>반별 한눈에 비교</h2><table><tr><th>선생님</th><th>수강생</th><th>보고 꾸준함</th><th>보고 한 번당 기록</th><th>연습 필요 비율</th><th>살필 수강생</th><th>빨강 수강생</th><th>숙제 안 함</th><th>결석</th><th>보고 없는 수강생</th><th>요청 처리</th></tr>'+stats.map(x=>'<tr><td><div class="row" style="flex-wrap:nowrap">'+av(x.t.name,'sm')+'<b>'+esc(x.t.name)+'</b></div></td><td>'+x.kids.length+'명</td><td><div class="row" style="flex-wrap:nowrap">'+ring(x.rate,40)+'</div></td><td>'+x.avgItems.toFixed(1)+'줄</td><td><div class="hbar warm" style="width:90px"><i style="width:'+Math.round(x.weakRatio*100)+'%"></i></div><span class="sub">'+Math.round(x.weakRatio*100)+'%</span></td><td><b style="color:var(--red)">'+x.care.length+'</b>명</td><td><b style="color:var(--red)">'+x.redKids+'</b>명</td><td>'+Math.round(x.hwBad*100)+'%</td><td>'+x.absent+'번</td><td>'+x.quiet.length+'명</td><td>'+(x.ords.length?x.odone+' / '+x.ords.length:'없음')+'</td></tr>').join('')+'</table><p class="sub" style="margin-top:8px">보고 꾸준함은 수업일마다 수강생를 얼마나 기록했는지예요 보고 한 번당 기록은 관찰이 얼마나 자세한지 보여 줘요</p>'+(S.ai?'<button class="btn purple sm" id="aiAna">'+svg('spark')+'AI로 반 운영 해석</button><div id="aiAnaOut"></div>':'<p class="sub">설정에서 AI를 연결하면 반 운영 해석을 받을 수 있어요</p>')+'</div>';
- h+='<div class="grid g2">'+stats.map(x=>'<div class="card"><div class="row" style="gap:11px">'+av(x.t.name)+'<b style="flex:1">'+esc(x.t.name)+'</b><span class="sub">'+x.recs.length+'건</span></div><h3>학년 구성</h3><div class="row">'+Object.entries(x.grades).sort().map(([g,n])=>'<span class="chip c-grade">'+esc(g||'미정')+' '+n+'</span>').join('')+'</div><h3>반에서 많이 막힌 개념</h3>'+(x.top.length?x.top.map(([k,n])=>'<div class="barrow"><span class="lb">'+esc(k)+'</span><div class="hbar warm"><i style="width:'+(n/Math.max(1,x.kids.length)*100)+'%"></i></div><b>'+n+'명</b></div>').join(''):'<div class="sub">없음</div>')+'<h3>선생님이 본 막힌 원인</h3>'+(Object.keys(x.cz).length?'<div class="row">'+Object.entries(x.cz).sort((a,b)=>b[1]-a[1]).map(([c,n])=>'<span class="chip c-attitude">'+c+' '+n+'</span>').join('')+'</div>':'<div class="sub">없음</div>')+'<h3>살펴볼 수강생</h3>'+(x.care.length?'<div class="row">'+x.care.map(c=>'<span class="chip c-weak" data-kid="'+c.k.id+'" style="cursor:pointer">'+esc(c.k.name)+' 연습 '+c.w+(c.hw?' 숙제 '+c.hw:'')+'</span>').join('')+'</div>':'<div class="sub">없음</div>')+(x.quiet.length?'<h3>이 기간 보고가 없는 수강생</h3><div class="row">'+x.quiet.slice(0,12).map(c=>'<span class="chip c-note">'+esc(c.k.name)+'</span>').join('')+(x.quiet.length>12?'<span class="sub">외 '+(x.quiet.length-12)+'명</span>':'')+'</div>':'')+'</div>').join('')+'</div>';
+ h=anaTop(stats)+anaSwitch()+(V.anaMode==='list'?anaList(stats):anaCards(stats))+'<details class="card anadet"><summary>숫자 표로 한 번에 보기</summary>'+h.replace('<div class="card"><h2>반별 한눈에 비교</h2>','<div><h2>반별 한눈에 비교</h2>')+'</details>';
  const ab=document.getElementById('anaBody');ab.innerHTML=h;
+ ab.querySelectorAll('[data-amode]').forEach(b=>b.onclick=()=>{V.anaMode=b.dataset.amode;render()});
  ab.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>{V.kid=b.dataset.kid;V.view='kids';render()});
  const aa=document.getElementById('aiAna');if(aa)aa.onclick=async()=>{const o=document.getElementById('aiAnaOut');o.innerHTML='<div class="box ai"><span class="sub">AI가 반별 기록을 읽는 중이에요</span></div>';const txt=stats.map(x=>x.t.name+' 수강생 '+x.kids.length+' 학년 '+JSON.stringify(x.grades)+' 보고꾸준함 '+Math.round(x.rate*100)+'% 보고당기록 '+x.avgItems.toFixed(1)+' 연습필요비율 '+Math.round(x.weakRatio*100)+'% 살필수강생 '+x.care.length+' 보고없는수강생 '+x.quiet.length+' 막힌개념 '+x.top.map(t=>t[0]+t[1]).join(' ')+' 요청처리 '+x.odone+'/'+x.ords.length+' 빨강수강생 '+x.redKids+' 숙제안함 '+Math.round(x.hwBad*100)+'% 결석 '+x.absent+' 원인 '+JSON.stringify(x.cz)).join('\n');try{const j=cleanDeep(jparse(await aiCall('기간 '+from+' ~ '+to+'\n'+txt+'\n\nJSON으로만 답하세요 {"overview":"전체 두세 문장","teachers":[{"name":"선생님","strength":"잘하는 점","watch":"살필 점","support":"원장이 도울 일"}],"balance":"반 편성 제안 두 문장"}','너는 학원 원장의 운영 참모다 숫자만 근거로 판단하고 단정하지 말고 추정은 추정이라고 말한다 '+STYLE)));o.innerHTML='<div class="box ai"><b>'+esc(j.overview||'')+'</b>'+(j.teachers||[]).map(t=>'<div style="margin-top:8px"><b>'+esc(t.name)+'</b><br><span class="sub">잘하는 점</span> '+esc(t.strength||'')+'<br><span class="sub">살필 점</span> '+esc(t.watch||'')+'<br><span class="sub">도울 일</span> '+esc(t.support||'')+'</div>').join('')+(j.balance?'<div style="margin-top:8px"><span class="sub">반 편성</span> '+esc(j.balance)+'</div>':'')+'</div>'}catch(e){o.innerHTML='<div class="box weak">AI 오류 '+esc(e.message)+'</div>'}};
 }
 
+
+// ----- 반 분석 보기 (카드형 목록형) -----
+const AN_CC={'개념 부족':'#e8743b','계산 실수':'#7a5af8','문제 읽기':'#1f86cb','집중':'#2fa36b','기타':'#b8b1a3'};
+const anCol=(k,i)=>AN_CC[k]||['#e8743b','#7a5af8','#1f86cb','#2fa36b','#d9a400','#b8b1a3'][i%6];
+function anaJudge(x){
+ const n=Math.max(1,x.kids.length);const cr=x.care.length/n;const qr=x.quiet.length/n;
+ let lv=0;const why=[];
+ if(x.redKids>=3||cr>=0.3){lv=2}else if(cr>=0.15||qr>=0.2||x.rate<0.5||x.redKids>=1){lv=1}
+ if(cr>=0.15)why.push('살필 수강생이 '+x.care.length+'명');
+ if(qr>=0.2)why.push('보고 없는 수강생이 '+x.quiet.length+'명');
+ if(x.rate<0.5)why.push('보고 꾸준함이 '+Math.round(x.rate*100)+'%');
+ if(x.redKids>=1)why.push('빨강 수강생 '+x.redKids+'명');
+ const nm=['안정','주의','먼저 살피기'][lv];const cl=['ok','mid','bad'][lv];
+ const acts=[];
+ const tc=Object.entries(x.cz).sort((p,q)=>q[1]-p[1])[0];
+ if(x.top[0])acts.push('수업에서 '+x.top[0][0]+'을 반 전체로 한 번 더 짚어 주세요 ('+x.top[0][1]+'명이 막혔어요)');
+ if(tc){const m={'개념 부족':'원인이 개념 부족이 가장 많아요 설명을 쉬운 예로 다시 해 주세요','계산 실수':'계산 실수가 가장 많아요 검산 습관을 숙제에 넣어 보세요','문제 읽기':'문제 읽기가 가장 많아요 문제에 밑줄 치며 읽게 해 주세요'};acts.push(m[tc[0]]||('원인은 '+tc[0]+'이 가장 많아요'))}
+ if(x.care.length)acts.push(x.care.slice(0,2).map(c=>c.k.name).join(' ')+(x.care.length>2?' 외 '+(x.care.length-2)+'명':'')+' 이번 주 개별 점검');
+ if(x.quiet.length>=3)acts.push('보고 없는 '+x.quiet.length+'명은 기록 누락인지 확인');
+ if(!acts.length)acts.push('지금처럼 유지해 주세요 특별히 막힌 곳이 없어요');
+ const sum=lv===0?'큰 문제 없이 잘 가고 있어요':why.slice(0,2).join(' 그리고 ')+'이라 먼저 살피면 좋아요';
+ return {lv,nm,cl,why,acts:acts.slice(0,3),sum,tc};
+}
+function anDonut(parts,size,center,sub){
+ const tot=parts.reduce((s,p)=>s+p[1],0)||1;let acc=0;const seg=parts.map(p=>{const a=acc/tot*100;acc+=p[1];return p[2]+' '+a+'% '+(acc/tot*100)+'%'}).join(',');
+ return '<div class="andn" style="width:'+size+'px;height:'+size+'px;background:conic-gradient('+(parts.length?seg:'#ece7da 0 100%')+')"><div><b>'+center+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div></div>';
+}
+function anRing(pct,col,label,sub,center){
+ const p=Math.max(0,Math.min(100,pct));
+ return '<div class="ankpi"><div class="andn sm" style="width:64px;height:64px;background:conic-gradient('+col+' 0 '+p+'%,#ece7da '+p+'% 100%)"><div><b>'+center+'</b></div></div><span class="al">'+label+'</span><span class="as">'+sub+'</span></div>';
+}
+function anaTop(stats){
+ const j=stats.map(anaJudge);const ns=[0,1,2].map(l=>j.filter(x=>x.lv===l).length);
+ return '<div class="card anatop"><div><h2>반별 분석 리포트</h2><p class="sub">선생님이 남긴 수업 기록을 모아 반마다 어디가 막혔는지 읽고 원장님이 무엇을 하면 좋을지 알려 줘요</p></div><div class="anaguide"><div><b>1</b><span>학년 구성<small>반 수준이 고른지 봐요</small></span></div><div><b>2</b><span>막힌 개념<small>반 전체로 다시 짚을 곳</small></span></div><div><b>3</b><span>막힌 원인<small>개념인지 실수인지 구분해요</small></span></div><div><b>4</b><span>살펴볼 수강생<small>먼저 챙길 아이예요</small></span></div></div><div class="anasum"><span class="jb ok">안정 '+ns[0]+'반</span><span class="jb mid">주의 '+ns[1]+'반</span><span class="jb bad">먼저 살피기 '+ns[2]+'반</span></div></div>';
+}
+function anaSwitch(){const m=V.anaMode==='list'?'list':'card';return '<div class="anaview noprint"><div class="seg"><button data-amode="card" class="'+(m==='card'?'on':'')+'">카드형</button><button data-amode="list" class="'+(m==='list'?'on':'')+'">목록형</button></div></div>'}
+function anaGradeBar(x){
+ const es=Object.entries(x.grades).sort();const tot=Math.max(1,x.kids.length);
+ const gc=['#2f6fb5','#2fa36b','#e8a21b','#e8743b','#7a5af8','#d4579b','#7b8794','#14a5a5'];
+ return '<div class="angb">'+es.map(([g,n],i)=>'<i style="width:'+(n/tot*100)+'%;background:'+gc[i%8]+'" title="'+esc(g||'미정')+' '+n+'명"></i>').join('')+'</div><div class="angl">'+es.map(([g,n],i)=>'<span><em style="background:'+gc[i%8]+'"></em>'+esc(g||'미정')+' <b>'+n+'</b></span>').join('')+'</div>';
+}
+function anaCards(stats){
+ return '<div class="anagrid">'+stats.map(x=>{
+  const j=anaJudge(x);const n=Math.max(1,x.kids.length);
+  const cz=Object.entries(x.cz).sort((p,q)=>q[1]-p[1]);const ctot=cz.reduce((s,p)=>s+p[1],0);
+  const top=x.top.slice();const mxv=Math.max(1,...top.map(p=>p[1]));
+  return '<div class="card anacard '+j.cl+'"><div class="anah"><div class="row" style="gap:10px;flex-wrap:nowrap">'+av(x.t.name)+'<div><b>'+esc(x.t.name)+'</b><div class="sub">수강생 '+x.kids.length+'명 / 기록 '+x.recs.length+'건</div></div></div><span class="jb '+j.cl+'">'+j.nm+'</span></div>'
+  +'<div class="ansec"><div class="ant">한눈에 보는 상태</div><div class="ankpis">'+anRing(Math.round(x.rate*100),'#2fa36b','보고 꾸준함','기록한 날 비율',Math.round(x.rate*100)+'%')+anRing(Math.round(x.weakRatio*100),'#e8743b','연습 필요','기록 중 막힘 비율',Math.round(x.weakRatio*100)+'%')+anRing(Math.round(x.care.length/n*100),'#d8453f','살필 수강생','우리 반 중 비율',x.care.length+'명')+'</div></div>'
+  +'<div class="ansec"><div class="ant">학년 구성</div>'+anaGradeBar(x)+'</div>'
+  +'<div class="ansec"><div class="ant">반에서 많이 막힌 개념</div>'+(top.length?top.map(([k,c])=>'<div class="anbar"><span class="lb">'+esc(k)+'</span><div><i style="width:'+(c/mxv*100)+'%"></i></div><b>'+c+'명</b></div>').join(''):'<div class="sub">막힌 개념이 아직 없어요</div>')+'</div>'
+  +'<div class="ansec"><div class="ant">선생님이 본 막힌 원인</div>'+(ctot?'<div class="ancz">'+anDonut(cz.map(([k,c],i)=>[k,c,anCol(k,i)]),74,ctot,'건')+'<div class="angl col">'+cz.slice(0,3).map(([k,c],i)=>'<span><em style="background:'+anCol(k,i)+'"></em>'+esc(k)+' <b>'+Math.round(c/ctot*100)+'%</b></span>').join('')+'</div></div>':'<div class="sub">원인 표시가 아직 없어요</div>')+'</div>'
+  +'<div class="ansec"><div class="ant">먼저 살펴볼 수강생</div>'+(x.care.length?'<div class="row" style="gap:6px">'+x.care.slice(0,4).map(c=>'<span class="chip c-weak" data-kid="'+c.k.id+'" style="cursor:pointer">'+esc(c.k.name)+' '+c.w+'</span>').join('')+(x.care.length>4?'<span class="sub">외 '+(x.care.length-4)+'명</span>':'')+'</div>':'<div class="sub">없어요</div>')+(x.quiet.length?'<div class="sub" style="margin-top:6px">보고 없음 '+x.quiet.length+'명</div>':'')+'</div>'
+  +'<div class="anact"><div class="ant">판단과 할 일</div><p class="ans">'+esc(j.sum)+'</p><ol>'+j.acts.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ol></div></div>'}).join('')+'</div>';
+}
+function anaList(stats){
+ return '<div class="analist">'+stats.map(x=>{
+  const j=anaJudge(x);const top=x.top[0];const tc=j.tc;
+  return '<details class="card anarow '+j.cl+'"><summary><div class="row" style="gap:10px;flex-wrap:nowrap;min-width:150px">'+av(x.t.name,'sm')+'<b>'+esc(x.t.name)+'</b></div><span class="jb '+j.cl+'">'+j.nm+'</span><span class="anc"><small>수강생</small><b>'+x.kids.length+'명</b></span><span class="anc"><small>보고 꾸준함</small><b>'+Math.round(x.rate*100)+'%</b><div class="hbar" style="width:70px"><i style="width:'+Math.round(x.rate*100)+'%"></i></div></span><span class="anc"><small>가장 막힌 개념</small><b>'+(top?esc(top[0])+' '+top[1]+'명':'없음')+'</b></span><span class="anc"><small>주된 원인</small><b>'+(tc?esc(tc[0]):'없음')+'</b></span><span class="anc"><small>살필 수강생</small><b>'+x.care.length+'명</b></span><span class="anx">펼치기</span></summary>'
+  +'<div class="anbody"><div><div class="ant">학년 구성</div>'+anaGradeBar(x)+'</div><div><div class="ant">판단과 할 일</div><p class="ans">'+esc(j.sum)+'</p><ol>'+j.acts.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ol></div><div><div class="ant">먼저 살펴볼 수강생</div>'+(x.care.length?'<div class="row" style="gap:6px">'+x.care.map(c=>'<span class="chip c-weak" data-kid="'+c.k.id+'" style="cursor:pointer">'+esc(c.k.name)+' '+c.w+'</span>').join('')+'</div>':'<div class="sub">없어요</div>')+'</div></div></details>'}).join('')+'</div>';
+}
 // ===== 설정 =====
 async function syncCodes(){const tl=S.teachers.filter(t=>t.id!=='owner').map(t=>({id:t.id,name:t.name,gen:t.gen||0,archived:!!t.archived}));await updateDoc(doc(cdb,'consultCodes',S.acad.code),{teachers:tl,name:S.acad.name})}
 function rSetupBase(){
