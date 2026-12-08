@@ -782,6 +782,39 @@ aside.side{width:296px}
 .hf-grid{grid-template-columns:1.4fr 1fr!important}
 @media(max-width:1250px){.hcmp-in,.hf-detail{grid-template-columns:1fr 1fr}.hcb{grid-template-columns:44px 1fr 38px}.hcb .hca,.hcb .hch{display:none}}
 @media(max-width:900px){.hcmp-in,.hf-detail{grid-template-columns:1fr}}
+
+.prpw{display:grid;gap:28px;justify-content:center;padding:6px 0 30px;page:prp}
+.prp-page{position:relative;width:794px;height:1123px;background:#fff;border-radius:6px;box-shadow:0 18px 50px -20px rgba(15,37,71,.45),0 0 0 1px #e6e1d3;overflow:hidden;font-size:13px;color:#1b1f2a;line-height:1.5;padding:0 46px;box-sizing:border-box;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.prp-page p{margin:0}
+.prp-band{margin:0 -46px;height:170px;background:radial-gradient(120% 160% at 0% 0%,#2f78bd 0%,#17406f 52%,#0d2242 100%);position:relative;padding:34px 46px 0;display:flex;justify-content:space-between;align-items:flex-start;flex:none}
+.prp-band::before,.prp-band::after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}.prp-band::before{width:260px;height:260px;right:-60px;top:-110px}.prp-band::after{width:150px;height:150px;right:130px;top:60px;background:rgba(255,255,255,.05)}
+.prp-brand{display:flex;align-items:center;gap:12px;color:#fff;position:relative;z-index:1}.prp-brand .hqlogo{width:150px!important}.prp-brand span{font-size:12px;opacity:.85;border-left:1px solid rgba(255,255,255,.4);padding-left:12px}
+.prp-period{position:relative;z-index:1;background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:6px 16px;font-weight:700;font-size:12.5px}
+.prp-cover{margin-top:-66px;position:relative;z-index:2;color:#fff;padding-left:2px;flex:none}.prp-eye{font-size:11px;letter-spacing:.28em;opacity:.8;font-weight:700}.prp-cover h1{margin:6px 0 4px;font-size:46px;line-height:1.1;letter-spacing:-.02em}.prp-cover h1 small{font-size:20px;font-weight:600;opacity:.85}.prp-meta{font-size:13px;opacity:.88}
+.prp-hero{margin-top:34px;border-radius:20px;padding:20px 26px;background:linear-gradient(180deg,#f4f9fe,#e8f3fc);border:1px solid #cfe5f6;position:relative;flex:none}.prp-hero::before{content:'';position:absolute;left:0;top:18px;bottom:18px;width:5px;border-radius:0 5px 5px 0;background:#1f86cb}.prp-hero .ht{font-size:11.5px;font-weight:800;color:#1f6fb0;letter-spacing:.06em;margin-bottom:6px}.prp-hero p{font-size:23px;font-weight:800;line-height:1.38;letter-spacing:-.01em;color:#0f2547}
+.prp-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;flex:none}.prp-kpi{border-radius:16px;padding:14px 14px 12px;background:#fff;border:1px solid #ebe6d8;box-shadow:0 8px 18px -14px rgba(0,0,0,.35);border-top:4px solid var(--c)}.prp-kpi .kl{font-size:11.5px;font-weight:800;color:#6f6a5b}.prp-kpi .kv{font-size:40px;font-weight:800;line-height:1.1;color:var(--c);margin:4px 0 0;letter-spacing:-.02em}.prp-kpi .kv small{font-size:15px;margin-left:2px}.prp-kpi .ks{height:34px;margin-top:2px}.prp-kpi .kt{font-size:11px;color:#8a8576;margin-top:2px}
+.prp-quote{margin-top:20px;border-radius:18px;padding:18px 24px 16px;background:linear-gradient(180deg,#fffdf7,#fbf5e6);border:1px solid #efe3bf;position:relative;flex:none}.prp-quote .qm{font-size:11.5px;font-weight:800;color:#a06a00;letter-spacing:.06em}.prp-quote p{font-size:15px;line-height:1.7;margin:7px 0 6px}.prp-quote .qs{font-size:12px;color:#8a7a4a;font-weight:700}
+.prp-three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;flex:none}.prp-three>div{border-radius:16px;padding:14px 16px;min-height:110px}.prp-three b{display:block;font-size:13px;margin-bottom:6px}.prp-three p{font-size:13px;line-height:1.6}.prp-three .g{background:#e5f5ec}.prp-three .g b{color:#1f7a4d}.prp-three .w{background:#fdece6}.prp-three .w b{color:#c4632a}.prp-three .n{background:#e8f1fb}.prp-three .n b{color:#1f6fb0}
+.prp-foot{margin:auto -46px 0;padding:11px 46px;border-top:1px solid #ece6d6;display:flex;justify-content:space-between;font-size:11px;color:#9a9486;background:#fbfaf6;flex:none}.prp-foot b{color:#0f2547}
+.prp-mini{margin:0 -46px;padding:22px 46px 14px;background:linear-gradient(90deg,#0f2547,#17406f);color:#fff;display:flex;justify-content:space-between;align-items:center;flex:none}.prp-mini .prp-brand .hqlogo{width:112px!important}.prp-mini .prp-brand span{display:none}.prp-mini b{font-size:13px;opacity:.9}
+.prp-title{margin:22px 0 14px;flex:none}.prp-title small{font-size:11px;letter-spacing:.26em;color:#1f86cb;font-weight:800}.prp-title h2{margin:4px 0 0;font-size:27px;letter-spacing:-.02em;color:#0f2547;line-height:1.25}
+.prp-row2{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-bottom:14px;flex:none}.prp-card{border-radius:18px;padding:16px 18px;background:#fff;border:1px solid #ebe6d8;box-shadow:0 10px 22px -16px rgba(0,0,0,.35)}.prp-card.wide{margin-bottom:14px;flex:none}.prp-card .ct{font-weight:800;font-size:14px;margin-bottom:10px;color:#0f2547}.prp-card .ct small{font-weight:600;font-size:11px;color:#9a9486;margin-left:6px}
+.wbars{display:flex;gap:10px;align-items:flex-end;height:150px}.wb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}.wb .st{width:100%;height:112px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}.wb .st i{display:block;width:100%;border-radius:6px}.wb .st i.g{background:linear-gradient(180deg,#43c08a,#1f9d6a)}.wb .st i.w{background:linear-gradient(180deg,#f4a06d,#e8743b)}.wb b{font-size:11px}.wb span{font-size:10.5px;color:#9a9486}
+.lg{display:flex;gap:14px;font-size:11px;color:#6f6a5b;margin-top:8px}.lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.lg i.g{background:#2fa36b}.lg i.w{background:#e8743b}
+.dn{display:flex;gap:16px;align-items:center}.dn .ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;flex:none}.dn .ring>div{width:68%;height:68%;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;line-height:1}.dn .ring b{font-size:22px}.dn .ring small{font-size:11px;color:#8a8576;display:block}.dn ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:12px}.dn li i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.cons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prp-con{border-radius:14px;padding:12px 14px;background:#fbf8f1;border:1px solid #efe9d8}.prp-con .ch{display:flex;gap:8px;align-items:center;margin-bottom:5px}.prp-con .ch b{font-size:14px}.prp-con .ar{font-size:10.5px;color:#8a8576;background:#fff;border-radius:99px;padding:2px 8px;border:1px solid #e6e0d0}.prp-con .st{margin-left:auto;font-size:10.5px;font-weight:800;border-radius:99px;padding:2px 9px;background:#fdece6;color:#c4632a}.prp-con .st.ok{background:#e5f5ec;color:#1f7a4d}.prp-con .cd{font-size:12px;color:#4b473d;line-height:1.55}.prp-con .cn{margin-top:7px;display:flex;align-items:center;gap:4px}.prp-con .cn i{width:9px;height:9px;border-radius:50%;background:#e8743b}.prp-con .cn em{font-style:normal;font-size:10.5px;color:#9a9486;margin-left:6px}
+.prp-ba{display:grid;grid-template-columns:1fr 28px 1fr;gap:8px;align-items:stretch;margin-top:12px}.prp-ba>div{border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.5}.prp-ba span{display:block;font-size:10.5px;font-weight:800;margin-bottom:3px}.prp-ba .b1{background:#fdece6}.prp-ba .b1 span{color:#c4632a}.prp-ba .b2{background:#e5f5ec}.prp-ba .b2 span{color:#1f7a4d}.prp-ba .ar{display:grid;place-items:center;font-size:20px;color:#1f86cb;padding:0}
+.prp-win{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:8px 0;border-top:1px solid #f0ece0;font-size:12.5px}.prp-win:first-of-type{border-top:0}.prp-win b{color:#1f7a4d;font-size:11.5px}
+.prp-g{margin-bottom:11px}.prp-g .gl{font-size:12px;font-weight:700;display:flex;justify-content:space-between}.prp-g .gb{height:10px;border-radius:99px;background:#ece7da;overflow:hidden;margin:5px 0 3px}.prp-g .gb i{display:block;height:100%;border-radius:99px}.prp-g .gv{font-size:19px;font-weight:800;line-height:1.1}.prp-g .gs{font-size:10.5px;color:#9a9486}
+.prp-cz{display:grid;grid-template-columns:62px 1fr 34px;gap:8px;align-items:center;font-size:11.5px;margin:6px 0}.prp-cz div{height:8px;border-radius:99px;background:#ece7da;overflow:hidden}.prp-cz i{display:block;height:100%;background:#7a5af8;border-radius:99px}.prp-cz b{text-align:right}
+.prp-empty{font-size:12px;color:#8a8576;padding:10px 4px}
+.prp-road{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;margin-bottom:16px;flex:none}.prp-road::before{content:'';position:absolute;left:10%;right:10%;top:21px;height:3px;background:linear-gradient(90deg,#9cc8ea,#1f86cb);border-radius:3px}.prp-road .rd{position:relative;text-align:center}.prp-road .nd{width:44px;height:44px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-size:19px;font-weight:800;color:#fff;background:linear-gradient(145deg,#3d93d6,#1f6fb0);box-shadow:0 8px 16px -6px rgba(31,111,176,.7);position:relative;z-index:1}.prp-road .rb{margin-top:10px;border-radius:16px;padding:12px 12px;background:#fff;border:1px solid #ebe6d8;box-shadow:0 10px 20px -16px rgba(0,0,0,.4);min-height:170px;text-align:left}.prp-road small{color:#1f86cb;font-weight:800;font-size:11px}.prp-road b{display:block;font-size:13.5px;margin:2px 0 6px}.prp-road p{font-size:12px;line-height:1.6;color:#4b473d}
+.prp-home{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.prp-home .hm{border-radius:14px;padding:12px 14px;background:#f4f9fe;border:1px solid #d9eaf7}.prp-home span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1f86cb;color:#fff;font-weight:800;font-size:12px;margin-bottom:6px}.prp-home p{font-size:12.5px;line-height:1.6}
+.prp-ask{margin:0;padding-left:18px;display:grid;gap:6px;font-size:12.5px;line-height:1.55}
+.prp-next{border-radius:18px;padding:18px;background:linear-gradient(145deg,#17406f,#0d2242);color:#fff;display:flex;flex-direction:column;justify-content:center;text-align:center}.prp-next small{letter-spacing:.2em;font-size:10.5px;opacity:.75}.prp-next b{font-size:34px;margin:6px 0;letter-spacing:-.02em}.prp-next p{font-size:12px;opacity:.85}
+.prp-sign{margin-top:2px;border-top:2px solid #0f2547;padding-top:12px;display:flex;gap:18px;align-items:center;flex:none}.prp-sign>div{flex:none}.prp-sign b{display:block;font-size:16px}.prp-sign span{font-size:12px;color:#6f6a5b}.prp-sign p{font-size:11.5px;color:#8a8576;line-height:1.55}
+@page prp{size:A4;margin:0}
+@media print{.prpw{display:block;gap:0;padding:0;page:prp}.prp-page{width:210mm;height:297mm;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;padding:0 14mm}.prp-band,.prp-mini{margin:0 -14mm;padding-left:14mm;padding-right:14mm}.prp-foot{margin:auto -14mm 0;padding-left:14mm;padding-right:14mm}.prp-page:last-child{page-break-after:auto;break-after:auto}}
 </style>
 </head>
 <body>
@@ -1081,7 +1114,7 @@ const drillBox=list=>list.map(x=>'<div class="box '+(x.dates.length>=3?'weak':''
 function achieveOf(sid,from,to){const cnt={};S.records.filter(r=>r.studentId===sid&&(!from||r.date>=from)&&(!to||r.date<=to)).forEach(r=>((r.meta&&r.meta.sig)||[]).forEach(x=>{if(x.k!=='good')return;cnt[x.code]=cnt[x.code]||{...x,dates:[]};cnt[x.code].dates.push(r.date)}));return Object.values(cnt).sort((a,b)=>b.dates.length-a.dates.length)}
 // ===== 상태 =====
 const S={user:null,role:null,aid:null,tid:null,acad:null,teachers:[],students:[],records:[],orders:[],notes:[],dayNotes:[],ai:null,members:[],kidLoaded:{},rangeLoaded:null,aiRep:{},unsub:[]};
-let V={view:null,draft:null,rawText:'',one:null,memo:null,dDate:null,kid:null,from:null,to:null,rtab:'parent',rsize:'full',search:'',open:{},tfilter:'',tsel:'',kt:'',day:null,anaFrom:null,anaTo:null};
+let V={view:null,draft:null,rawText:'',one:null,memo:null,dDate:null,kid:null,from:null,to:null,rtab:'parent',rsize:'premium',search:'',open:{},tfilter:'',tsel:'',kt:'',day:null,anaFrom:null,anaTo:null};
 const col=n=>collection(db,'consultAcademies',S.aid,n);
 const dref=(n,id)=>doc(db,'consultAcademies',S.aid,n,id);
 const stu=id=>S.students.find(s=>s.id===id);
@@ -1756,10 +1789,10 @@ async function reportPanel(rb,embed){
  if(!V.from){V.to=today();V.from=addDays(V.to,-29)}
  const P=build(V.kid,V.from,V.to);const s=P.s,A=P.A;const T=tch(s.teacherId);
  const key=V.kid+V.from+V.to;const AIR=S.aiRep[key];
- let b='<div class="card noprint"><div class="row" style="justify-content:space-between">'+(EMBED?'<span></span>':'<div class="seg">'+[['note','원장님 상담 노트'],['parent','학부모 리포트']].map(x=>'<button data-rt="'+x[0]+'" class="'+(V.rtab===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>')+(V.rtab==='parent'?'<div class="seg">'+[['short','간략형'],['full','상세형']].map(x=>'<button data-rs="'+x[0]+'" class="'+(V.rsize===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>':'')+'<div class="row"><button class="btn purple" id="aiRep">'+svg('spark')+(AIR?'AI로 다시 쓰기':'AI로 깊게 분석')+'</button><button class="btn" onclick="window.print()">'+svg('print')+'종이로 뽑기</button></div></div><div style="margin-top:12px">'+periodBar()+'</div></div>';
+ let b='<div class="card noprint"><div class="row" style="justify-content:space-between">'+(EMBED?'<span></span>':'<div class="seg">'+[['note','원장님 상담 노트'],['parent','학부모 리포트']].map(x=>'<button data-rt="'+x[0]+'" class="'+(V.rtab===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>')+(V.rtab==='parent'?'<div class="seg">'+[['premium','고급 3장'],['full','상세형'],['short','간략형']].map(x=>'<button data-rs="'+x[0]+'" class="'+(V.rsize===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>':'')+'<div class="row"><button class="btn purple" id="aiRep">'+svg('spark')+(AIR?'AI로 다시 쓰기':'AI로 깊게 분석')+'</button><button class="btn" onclick="window.print()">'+svg('print')+'종이로 뽑기</button></div></div><div style="margin-top:12px">'+periodBar()+'</div></div>';
  const period=md(V.from)+' ~ '+md(V.to);
  if(!A.recs.length)b+='<div class="card empty">이 기간에 선생님 보고가 없어요 기간을 늘려 보세요</div>';
- else b+=V.rtab==='note'?noteDoc(P,T,period,AIR):parentDoc(P,T,period,AIR);
+ else b+=V.rtab==='note'?noteDoc(P,T,period,AIR):(V.rsize==='premium'?premiumDoc(P,T,period,AIR):parentDoc(P,T,period,AIR));
  rb.innerHTML=b;bindPeriod();
  rb.querySelectorAll('[data-rt]').forEach(x=>x.onclick=()=>{V.rtab=x.dataset.rt;render()});rb.querySelectorAll('[data-rs]').forEach(x=>x.onclick=()=>{V.rsize=x.dataset.rs;render()});
  document.getElementById('aiRep').onclick=()=>aiReport(P,key);
@@ -3327,6 +3360,71 @@ function focusClass(F){
  +'<div class="hf-dp"><div class="hst">선생님이 본 막힌 원인</div>'+(ct?cl.slice(0,4).map(([k,n])=>'<div class="hcb2"><span>'+esc(k)+'</span><div class="hcbar"><i style="width:'+(n/ct*100)+'%;background:'+(cols[k]||'#8a8576')+'"></i></div><b>'+Math.round(n/ct*100)+'%</b></div>').join(''):'<p class="sub">원인 표시가 없어요</p>')+'</div>'
  +'<div class="hf-dp"><div class="hst">요일별 평균 보고 비율</div><div class="hwd">'+wa.map(x=>'<div><i style="height:'+Math.max(4,x.m/wmx*54)+'px"></i><b>'+Math.round(x.m)+'</b><span>'+DN[x.w]+'</span></div>').join('')+'</div></div>'
  +'<div class="hf-dp"><div class="hst">먼저 살펴볼 수강생</div>'+(care.length?'<div class="row" style="gap:6px">'+care.slice(0,6).map(c=>'<span class="chip c-weak">'+esc(c.k.name)+' '+c.w+'</span>').join('')+'</div>':'<p class="sub">없어요</p>')+(quiet.length?'<p class="sub" style="margin-top:8px">이 기간 기록이 없는 수강생 '+quiet.length+'명</p>':'')+'</div></div>';
+}
+// ===== 학부모 고급 인쇄본 (A4 3장) =====
+function prpClean(t){return String(t==null?'':t).replace(/[,，、·•‧・∙]/g,' ').replace(/[.。]+\s*$/,'').replace(/\s{2,}/g,' ').trim()}
+function prpWeeks(A,from,to){const out=[];let d=from;while(d<=to&&out.length<6){const e=addDays(d,6)>to?to:addDays(d,6);const its=A.items.filter(i=>i.date>=d&&i.date<=e);out.push({a:d,b:e,good:its.filter(i=>i.cat==='good').length,weak:its.filter(i=>i.cat==='weak').length,days:new Set(A.recs.filter(r=>r.date>=d&&r.date<=e).map(r=>r.date)).size});d=addDays(e,1)}return out}
+function prpGradeAvg(s,from,to){const peers=S.students.filter(x=>x.active!==false&&x.grade===s.grade&&x.id!==s.id);if(!peers.length)return null;const ids=new Set(peers.map(x=>x.id));const m={};S.records.forEach(r=>{if(ids.has(r.studentId)&&r.date>=from&&r.date<=to)(m[r.studentId]=m[r.studentId]||new Set()).add(r.date)});return peers.reduce((a,p)=>a+(m[p.id]?m[p.id].size:0),0)/peers.length}
+function prpBrand(w){return '<div class="prp-brand">'+hqMark(w?'w':'')+'<span>'+esc(S.acad.name)+'</span></div>'}
+function prpFoot(n,name){return '<div class="prp-foot"><span>'+esc(S.acad.name)+' 학습 리포트</span><span>'+esc(name)+'</span><b>'+n+' / 3</b></div>'}
+function premiumDoc(P,T,period,AIR){
+ const s=P.s,A=P.A,cn=P.cn,help=P.help,top=P.top;const from=V.from,to=V.to;const W=prpWeeks(A,from,to);
+ const learnList=[...new Set(A.items.filter(i=>i.cat!=='ask').flatMap(i=>i.tags.map(g=>g.concept)))];
+ const goodC=(P.ba[0]&&P.ba[0].c.concept)||(A.concepts.find(c=>c.status==='나아지는 중')||{}).concept||((A.good[A.good.length-1]||{tags:[]}).tags[0]||{}).concept||'';
+ const weakC=top?top.concept:'';
+ let hero;
+ if(goodC&&weakC&&goodC!==weakC)hero=js(cn,'은','는')+' 이번 기간 '+js(goodC,'을','를')+' 잘 해냈고 '+js(weakC,'은','는')+' 마무리 연습 중이에요';
+ else if(weakC)hero=js(cn,'은','는')+' 지금 '+js(weakC,'을','를')+' 단단하게 다지는 중이에요';
+ else if(goodC)hero=js(cn,'은','는')+' 이번 기간 '+js(goodC,'을','를')+' 잘 해냈어요';
+ else hero=js(cn,'의','의')+' 이번 기간 학습 모습을 정리했어요';
+ const ga=prpGradeAvg(s,from,to);
+ const spark=k=>W.map(w=>w[k]);
+ const kpi=(lab,val,col,sp,sub)=>'<div class="prp-kpi" style="--c:'+col+'"><div class="kl">'+lab+'</div><div class="kv">'+val+'</div><div class="ks">'+(sp.length>1?heatSpark(sp.map(x=>x*10),96,34,col):'')+'</div><div class="kt">'+sub+'</div></div>';
+ const t1=prpClean((A.good[A.good.length-1]||{}).text||'');
+ const goodLine=A.good.length?prpClean(strip((A.good[A.good.length-1]).text,s)):'꾸준히 진도를 따라가고 있어요';
+ const weakLine=top?top.concept+' 부분이 '+(top.count>1?'최근 '+top.count+'번 반복해서 어려웠어요':'조금 어려웠어요'):'크게 막힌 곳은 없었어요';
+ const goalLine=help?prpClean(help.target):'지금 단원을 마무리하고 다음 단원으로 넘어가기';
+ const msg=(P.lines||[]).slice(0,3).map(prpClean).join(' ');
+ // 페이지 1
+ const p1='<section class="prp-page"><div class="prp-band">'+prpBrand(true)+'<span class="prp-period">'+esc(period)+'</span></div>'
+  +'<div class="prp-cover"><div class="prp-eye">MONTHLY LEARNING REPORT</div><h1>'+esc(s.name)+' <small>학생</small></h1><div class="prp-meta">'+esc(s.grade||'')+' / 담당 '+esc(T?T.name:'')+' / '+A.repDays+'일 동안 기록했어요</div></div>'
+  +'<div class="prp-hero"><div class="ht">한눈에 보는 결론</div><p>'+esc(hero)+'</p></div>'
+  +'<div class="prp-kpis">'+kpi('선생님 기록',A.repDays+'<small>일</small>','#1f86cb',spark('days'),ga==null?'수업 모습을 매일 남겼어요':'같은 학년 평균 '+ga.toFixed(1)+'일')
+   +kpi('공부한 개념',learnList.length+'<small>개</small>','#7a5af8',spark('days'),'이번 기간 배운 단원')
+   +kpi('잘하는 점',A.good.length+'<small>번</small>','#2fa36b',spark('good'),'칭찬해 주세요')
+   +kpi('연습 중인 부분',A.concepts.length+'<small>개</small>','#e8743b',spark('weak'),A.concepts.length?'함께 다지는 중이에요':'크게 막힌 곳이 없어요')+'</div>'
+  +'<div class="prp-quote"><div class="qm">선생님 한마디</div><p>'+esc(msg||('어머님 '+goodLine))+'</p><div class="qs">담당 '+esc(T?T.name:'')+'</div></div>'
+  +'<div class="prp-three"><div class="g"><b>잘하고 있어요</b><p>'+esc(goodLine)+'</p></div><div class="w"><b>더 필요해요</b><p>'+esc(weakLine)+'</p></div><div class="n"><b>다음 목표</b><p>'+esc(goalLine)+'</p></div></div>'
+  +prpFoot(1,s.name)+'</section>';
+ // 페이지 2
+ const mx=Math.max(1,...W.map(w=>w.good+w.weak));
+ const bars=W.map(w=>'<div class="wb"><div class="st"><i class="w" style="height:'+(w.weak/mx*100)+'%"></i><i class="g" style="height:'+(w.good/mx*100)+'%"></i></div><b>'+md(w.a).replace('월 ','/').replace('일','')+'</b><span>'+w.days+'일</span></div>').join('');
+ const cats=Object.keys(CATS).map(k=>[CATS[k],A.items.filter(i=>i.cat===k).length,CATCOL[k]]).filter(x=>x[1]);const ctot=cats.reduce((a,x)=>a+x[1],0)||1;let acc=0;const seg=cats.map(x=>{const a=acc/ctot*100;acc+=x[1];return x[2]+' '+a+'% '+(acc/ctot*100)+'%'}).join(',');
+ const M=A.M;const hwT=M.hw['다 함']+M.hw['일부']+M.hw['안 함'];const hwR=hwT?Math.round((M.hw['다 함']+M.hw['일부']*.5)/hwT*100):null;const attT=M.att['출석']+M.att['지각']+M.att['결석']+M.att['조퇴'];
+ const gauge=(lab,v,col,sub)=>'<div class="prp-g"><div class="gl">'+lab+'</div><div class="gb"><i style="width:'+(v==null?0:v)+'%;background:'+col+'"></i></div><div class="gv">'+(v==null?'기록 없음':v+'%')+'</div><div class="gs">'+sub+'</div></div>';
+ const cz=Object.entries(M.causeCnt||{}).sort((a,b)=>b[1]-a[1]);const czt=cz.reduce((a,x)=>a+x[1],0);
+ const cons=A.concepts.slice(0,4).map(c=>{const q=[...c.list].sort((a,b)=>b.text.length-a.text.length)[0];return '<div class="prp-con"><div class="ch"><b>'+esc(c.concept)+'</b><span class="ar">'+esc(c.area||'')+'</span><span class="st '+(c.status==='나아지는 중'?'ok':'')+'">'+esc(c.status)+'</span></div><div class="cd">'+esc(prpClean(strip(q.text,s)))+'</div><div class="cn">'+'<i></i>'.repeat(Math.min(5,c.count))+'<em>'+c.count+'번 관찰</em></div></div>'}).join('')||'<div class="prp-empty">이번 기간에는 크게 막힌 곳이 없었어요</div>';
+ const goods=A.good.slice(-3).map(i=>'<div class="prp-win"><b>'+md(i.date)+'</b><span>'+esc(prpClean(strip(i.text,s)))+'</span></div>').join('')||'<div class="prp-empty">꾸준히 진도를 따라가고 있어요</div>';
+ const ba=(P.ba||[]).slice(0,1).map(x=>'<div class="prp-ba"><div class="b1"><span>'+md(x.before.date)+' 처음</span>'+esc(prpClean(strip(x.before.text,s)))+'</div><div class="ar">→</div><div class="b2"><span>'+md(x.after.date)+' 지금</span>'+esc(prpClean(strip(x.after.text,s)))+'</div></div>').join('');
+ const p2='<section class="prp-page"><div class="prp-mini">'+prpBrand(false)+'<b>'+esc(s.name)+' 학습 분석</b></div><div class="prp-title"><small>02 ANALYSIS</small><h2>기록이 말해 주는 우리 아이의 모습</h2></div>'
+  +'<div class="prp-row2"><div class="prp-card"><div class="ct">주별 흐름 <small>잘한 기록과 연습이 필요한 기록</small></div><div class="wbars">'+bars+'</div><div class="lg"><span><i class="g"></i>잘하는 점</span><span><i class="w"></i>연습 필요</span></div></div>'
+  +'<div class="prp-card"><div class="ct">기록 종류 <small>총 '+ctot+'건</small></div><div class="dn"><div class="ring" style="background:conic-gradient('+(cats.length?seg:'#ece7da 0 100%')+')"><div><b>'+ctot+'</b><small>건</small></div></div><ul>'+cats.map(x=>'<li><i style="background:'+x[2]+'"></i>'+esc(x[0])+' <b>'+x[1]+'</b></li>').join('')+'</ul></div></div></div>'
+  +'<div class="prp-card wide"><div class="ct">개념별 지도 <small>선생님이 지켜본 연습 중인 개념</small></div><div class="cons">'+cons+'</div>'+ba+'</div>'
+  +'<div class="prp-row2"><div class="prp-card"><div class="ct">잘하고 있는 모습</div>'+goods+'</div>'
+  +'<div class="prp-card"><div class="ct">학습 습관 <small>출결과 숙제</small></div>'+gauge('출석',attT?Math.round(M.att['출석']/attT*100):null,'#1f86cb',attT?M.att['출석']+'번 출석'+(M.att['지각']?' 지각 '+M.att['지각']:'')+(M.att['결석']?' 결석 '+M.att['결석']:''):'')+gauge('숙제 해 온 비율',hwR,'#2fa36b',hwT?'다 함 '+M.hw['다 함']+' 일부 '+M.hw['일부']+' 안 함 '+M.hw['안 함']:'')+(czt?'<div class="ct" style="margin-top:10px">막힌 이유 <small>선생님이 본 것</small></div>'+cz.slice(0,3).map(([k,n])=>'<div class="prp-cz"><span>'+esc(k)+'</span><div><i style="width:'+Math.round(n/czt*100)+'%"></i></div><b>'+Math.round(n/czt*100)+'%</b></div>').join(''):'')+'</div></div>'
+  +prpFoot(2,s.name)+'</section>';
+ // 페이지 3
+ const road=[['1주차','지금 단원 마무리',help?prpClean(help.academy):'지금 배우는 단원을 끝까지 마무리해요'],['2주차','약한 부분 반복 연습',help?prpClean(help.order):'헷갈린 유형을 세 문제씩 다시 풀어요'],['3주차','혼자 풀어 보기',help?prpClean(help.target):'같은 유형을 혼자 풀어 봐요'],['4주차','점검과 상담',(P.checkDate?md(P.checkDate)+'에 ':'')+'다시 확인해서 알려 드려요']];
+ const asks=(P.asks||[]).slice(0,3).map(prpClean);
+ const homeTips=[help?prpClean(help.home):'숙제를 마친 뒤 오늘 배운 것을 한 문장으로 말하게 해 주세요','답보다 풀이 과정을 한 줄만 물어봐 주세요 길게 가르칠 필요는 없어요','잘한 것은 구체적으로 칭찬해 주세요 '+(goodC?goodC+' 부분을 먼저 말해 주세요':'작은 성장도 말해 주세요')];
+ const p3='<section class="prp-page"><div class="prp-mini">'+prpBrand(false)+'<b>'+esc(s.name)+' 학습 계획</b></div><div class="prp-title"><small>03 NEXT 4 WEEKS</small><h2>앞으로 4주 이렇게 도와드릴게요</h2></div>'
+  +'<div class="prp-road">'+road.map((r,i)=>'<div class="rd"><div class="nd">'+(i+1)+'</div><div class="rb"><small>'+r[0]+'</small><b>'+r[1]+'</b><p>'+esc(r[2])+'</p></div></div>').join('')+'</div>'
+  +'<div class="prp-card wide"><div class="ct">집에서 이렇게 도와주세요 <small>부담 없이 짧게</small></div><div class="prp-home">'+homeTips.map((t,i)=>'<div class="hm"><span>'+(i+1)+'</span><p>'+esc(t)+'</p></div>').join('')+'</div></div>'
+  +'<div class="prp-row2"><div class="prp-card"><div class="ct">상담에서 여쭤볼게요</div><ul class="prp-ask">'+(asks.length?asks.map(a=>'<li>'+esc(a)+'</li>').join(''):'<li>집에서 숙제할 때 어느 문제에서 오래 머무는지</li>')+'</ul></div>'
+  +'<div class="prp-next"><small>다음 점검일</small><b>'+(P.checkDate?md(P.checkDate):'다음 상담 때')+'</b><p>이 날 다시 확인해서 변화를 알려 드려요</p></div></div>'
+  +'<div class="prp-sign"><div><b>'+esc(T?T.name:'담당 선생님')+'</b><span>'+esc(S.acad.name)+'</span></div><p>이 리포트는 선생님이 수업마다 남긴 기록 '+A.recs.length+'건을 바탕으로 만들었어요 숫자와 문장은 아이의 실제 수업 모습이에요</p></div>'
+  +prpFoot(3,s.name)+'</section>';
+ return '<div class="prpw">'+p1+p2+p3+'</div>';
 }
 // ===== 본사 시연판 브랜드: 스마트해법수학 BI 와 마스코트 글로리 (본사 글로리 2.0 그림) =====
 const GL_POSES=['wave','wink','curious','wow','happy','heart','cheer','pencil','book','walk','tablet','paw'];
