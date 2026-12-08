@@ -3254,6 +3254,7 @@ function bindDial(){
  if(window.__dnClose)document.removeEventListener('click',window.__dnClose);window.__dnClose=()=>{const p=document.getElementById('dnPop');if(p)p.hidden=true};document.addEventListener('click',window.__dnClose);
 }
 function heatDays(){return clsDays()}
+function heatNC(){const a=document.getElementById('app');const w=a?a.clientWidth:1300;return (w-600)/20<34?10:20}
 function heatData(all){
  const ts=activeTeachers();const idx={};all.forEach((d,i)=>idx[d]=i);
  return ts.map(t=>{const kids=kidsOf(t.id);const sets=all.map(()=>new Set());S.records.forEach(r=>{if(r.teacherId===t.id&&idx[r.date]!=null)sets[idx[r.date]].add(r.studentId)});return {t,p:sets.map(s=>kids.length?s.size/kids.length:0),c:sets.map(s=>s.size)}});
@@ -3286,10 +3287,10 @@ const HCOL={bad:'#d8453f',mid:'#e8a21b',ok:'#2fa36b',flat:'#6f8aa6'};
 function heatCard(days){if(V.hFocus!=null&&activeTeachers()[V.hFocus])return focusCard(V.hFocus);
  const all=heatDays();V._heat=all;if(!V.hEnd||!all.includes(V.hEnd))V.hEnd=V.dDate&&all.includes(V.dDate)?V.dDate:all[all.length-1];
  const rows=activeTeachers();
- return '<div class="card heatc"><div class="row" style="margin-bottom:10px"><h2 style="margin:0;flex:1">최근 4주 보고 비율</h2>'+hSelHtml()+'<button class="hsnd" id="hSnd">소리 '+(sndOn()?'켬':'끔')+'</button><button class="hsync" id="hSync">모든 줄 같은 날짜로</button></div><div class="hcols"><span>선생님</span><span>날짜별 보고 비율 (줄을 밀어 보세요)</span><span>이 숫자가 말하는 신호</span></div><div class="hrows" id="hrows">'+rows.map((t,r)=>'<div class="hrow"><button class="hrn hrbtn" data-hf="'+r+'" title="이 선생님 흐름 자세히 보기"><b>'+esc(t.name.replace(' 선생님',''))+'</b><small class="hre" data-r="'+r+'"></small></button><div class="hwheel" data-r="'+r+'"></div><div class="hri" data-r="'+r+'"></div></div>').join('')+'</div><div class="hsum" id="hsum"></div><div class="hcmp" id="hcmp"></div></div>';
+ return '<div class="card heatc"><div class="row" style="margin-bottom:10px"><h2 style="margin:0;flex:1">최근 '+(heatNC()===20?'4주':'2주')+' 보고 비율</h2>'+hSelHtml()+'<button class="hsnd" id="hSnd">소리 '+(sndOn()?'켬':'끔')+'</button><button class="hsync" id="hSync">모든 줄 같은 날짜로</button></div><div class="hcols"><span>선생님</span><span>날짜별 보고 비율 (줄을 밀어 보세요)</span><span>이 숫자가 말하는 신호</span></div><div class="hrows" id="hrows">'+rows.map((t,r)=>'<div class="hrow"><button class="hrn hrbtn" data-hf="'+r+'" title="이 선생님 흐름 자세히 보기"><b>'+esc(t.name.replace(' 선생님',''))+'</b><small class="hre" data-r="'+r+'"></small></button><div class="hwheel" data-r="'+r+'"></div><div class="hri" data-r="'+r+'"></div></div>').join('')+'</div><div class="hsum" id="hsum"></div><div class="hcmp" id="hcmp"></div></div>';
 }
 function bindHeat(){
- if(document.getElementById('hfocus')){bindFocus();return}const box=document.getElementById('hrows');if(!box)return;const all=V._heat;const N=all.length;let data=heatData(all);const NC=20;
+ if(document.getElementById('hfocus')){bindFocus();return}const box=document.getElementById('hrows');if(!box)return;const all=V._heat;const N=all.length;let data=heatData(all);const NC=heatNC();if(window.__hRs)window.removeEventListener('resize',window.__hRs);window.__hRs=()=>{clearTimeout(window.__hRt);window.__hRt=setTimeout(()=>{if(V.view==='today'&&document.getElementById('hrows')&&heatNC()!==NC)render()},350)};window.addEventListener('resize',window.__hRs);
  const wheels=[...box.querySelectorAll('.hwheel')];
  const R=wheels.map((w,r)=>({w,r,e:Math.max(NC-1,all.indexOf(V.hEnd)),vel:0,drag:false,lastX:0,target:null,raf:0,cells:[],lastInt:0}));R.forEach(o=>o.lastInt=Math.round(o.e));
  let focus=0;
