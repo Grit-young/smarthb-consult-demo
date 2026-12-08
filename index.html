@@ -3858,13 +3858,13 @@ document.addEventListener('click',e=>{const m=document.getElementById('anaModal'
 
 // ===== 임시 시연 자료 (12월 1일~8일 보고 채우기) 실행 뒤 지울 것 =====
 window.seedDec=async function(){
- const days=['2026-12-01','2026-12-02','2026-12-03','2026-12-04','2026-12-07','2026-12-08'];
- if(S.records.some(r=>r.demo&&r.date>='2026-12-01'))return 'already';
+ const days=['2026-11-11','2026-11-12','2026-11-13','2026-11-16'];
+ if(S.records.some(r=>r.demo&&r.teacherId===(S.teachers.find(t=>(t.name||'').startsWith('박서연'))||{}).id&&r.date==='2026-11-12'))return 'already';
  const E={low:['{n} 받아올림 있는 덧셈 했어요 이제 혼자 잘 풀어요','{n} 시각 읽기 단원 시작했어요 몇 분 전 표현을 헷갈려해요','{n} 받아내림 있는 뺄셈을 자꾸 틀려요 손가락으로 세는 버릇이 있어요','{n} 곱셈구구 7단이 빨라졌어요 칭찬 많이 했어요'],mid:['{n} 분수의 덧셈 했어요 통분은 잘해요','{n} 소수의 곱셈에서 소수점 위치를 자주 실수해요','{n} 각도 재기에서 각도기 눈금을 반대로 읽어요','{n} 서술형 문제를 끝까지 안 읽고 숫자만 보고 풀어요','{n} 약수와 배수 단원 들어갔어요 집중을 잘해요','{n} 직육면체 전개도에서 마주 보는 면을 못 찾아요','{n} 넓이 단원 했어요 둘레와 넓이를 헷갈려해요','{n} 숙제를 안 해 왔어요 오늘 남아서 했어요','{n} 비율 단원 시작했어요 백분율 바꾸기를 헷갈려해요','{n} 분수의 나눗셈에서 대분수를 가분수로 바꾸지 않고 계산해서 틀려요'],high:['{n} 일차방정식 활용에서 식 세우기를 어려워해요','{n} 정수와 유리수 계산은 정확해요','{n} 좌표 평면 단원 했어요 질문을 많이 해서 좋았어요','{n} 문자와 식에서 부호 실수가 반복돼요']};
  const lvl=g=>/초[123]/.test(g)?'low':String(g).startsWith('초')?'mid':'high';
  let r=77;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
  const byName=n=>S.teachers.find(t=>(t.name||'').startsWith(n));
- const plan=[['owner',[.2,0,.2,0,.3,0]],[(byName('박서연')||{}).id,[.55,.6,.5,.55,.6,.5]],[(byName('이지훈')||{}).id,[.25,.3,.4,.45,.5,.5]],[(byName('정하늘')||{}).id,[.4,0,.35,0,.3,0]]];
+ const plan=[[(byName('박서연')||{}).id,[.5,.5,.5,.55]],[(byName('이지훈')||{}).id,[.3,.3,.35,.35]]];
  let b=writeBatch(db);let ops=0;let n=0;
  for(const [tid,rates] of plan){if(!tid)continue;const kids=S.students.filter(s=>s.teacherId===tid&&s.active!==false);
   for(let di=0;di<days.length;di++){for(const s of kids){if(rnd()<rates[di]){const L=E[lvl(s.grade)];const raw=L[Math.floor(rnd()*L.length)].replace('{n}',js(callName(s.name),'은','는'));const p=parseReport(raw,[s],s.id)[0];if(!p)continue;b.set(dref('records',rid()),{date:days[di],studentId:s.id,teacherId:tid,items:p.items,raw,createdAt:serverTimestamp(),demo:true});ops++;n++;if(ops>=400){await b.commit();b=writeBatch(db);ops=0}}}}}
