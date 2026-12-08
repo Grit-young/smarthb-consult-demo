@@ -4015,7 +4015,7 @@ function vcTomorrow(B){
 }
 function vcPage3(B){
  const st=vcDec(B.day);const n=B.dec.length;const pend=B.dec.filter(x=>!st[x.id]).length;
- const cards=B.dec.map(x=>{const s=st[x.id];return '<div class="vp-dc '+(s||'')+'" data-did="'+esc(x.id)+'"><div class="top"><span class="vtg">'+esc(x.label)+'</span><b>'+esc(x.title)+'</b><span class="vto">'+esc(x.target)+'</span>'+(s==='ok'?'<span class="vst ok">승인함</span>':s==='hold'?'<span class="vst hold">보류</span>':'')+'</div><p class="vwhy">'+esc(x.why)+'</p><textarea data-dtx="'+esc(x.id)+'" rows="2"'+(s?' disabled':'')+'>'+esc(x.text)+'</textarea>'+(s?'':'<div class="vbt"><button class="btn sm" data-dok="'+esc(x.id)+'">승인하고 보내기</button><button class="btn gray sm" data-dhold="'+esc(x.id)+'">보류</button></div>')+'</div>'}).join('')||'<div class="vp-none">오늘 결재할 일이 없어요 지금처럼 유지하세요</div>';
+ const cards=B.dec.map(x=>{const s=st[x.id];return '<div class="vp-dc '+(s||'')+'" data-did="'+esc(x.id)+'"><div class="top"><span class="vtg">'+esc(x.label)+'</span><b>'+esc(x.title)+'</b>'+(s==='ok'?'<span class="vst ok">승인함</span>':s==='hold'?'<span class="vst hold">보류</span>':'')+'<span class="vto">'+esc(x.target)+'</span></div><p class="vwhy">'+esc(x.why)+'</p><textarea data-dtx="'+esc(x.id)+'" rows="2"'+(s?' disabled':'')+'>'+esc(x.text)+'</textarea>'+(s?'':'<div class="vbt"><button class="btn sm" data-dok="'+esc(x.id)+'">승인하고 보내기</button><button class="btn gray sm" data-dhold="'+esc(x.id)+'">보류</button></div>')+'</div>'}).join('')||'<div class="vp-none">오늘 결재할 일이 없어요 지금처럼 유지하세요</div>';
  const mine=B.dec.filter(x=>st[x.id]==='ok'&&x.script);
  return '<section class="vp-page"><div class="vp-ph"><span class="vp-pn">3</span><div><b>결재함과 내일 준비</b><small>승인만 누르면 선생님 화면으로 지시가 가요</small></div>'+(pend>1?'<button class="btn" id="vcAll" style="margin-left:auto">남은 '+pend+'건 한 번에 승인</button>':'')+'</div>'+
  '<div class="vp-cards">'+cards+'</div>'+(mine.length?'<div class="vp-bh">원장님이 직접 할 일 <small>승인한 학부모 통화</small></div>'+mine.map(x=>'<label class="vp-todo"><input type="checkbox" data-dtodo="'+esc(x.id)+'" '+(st['t_'+x.id]?'checked':'')+'><span>'+esc(x.title)+' 오늘 안에 전화</span></label>').join(''):'')+
@@ -4087,7 +4087,7 @@ function rVice(){
  if(tab==='day'){const B=vcBuild(day);h+=vcAiBox(B)+vcPage1(B)+vcPage2(B)+vcPage3(B)}
  else h+=vcPeriodPage(vcPeriod(tab,end));
  app().innerHTML='<div class="vp">'+h+'</div>';
- app().querySelectorAll('[data-vt]').forEach(b=>b.onclick=()=>{VC.tab=b.dataset.vt;render();window.scrollTo(0,0)});
+ document.querySelectorAll('[data-vt]').forEach(b=>b.onclick=()=>{VC.tab=b.dataset.vt;render();window.scrollTo(0,0)});
  const pv=document.getElementById('vcPrev');if(pv)pv.onclick=()=>{V.vday=prevD;render()};const nx=document.getElementById('vcNext');if(nx)nx.onclick=()=>{V.vday=addDays(day,1);while(!isWk(V.vday)&&V.vday<end)V.vday=addDays(V.vday,1);if(V.vday>end)V.vday=end;render()};
  const nb=document.getElementById('vcNt');if(nb)nb.onclick=async()=>{if(!('Notification' in window)){toast('이 기기는 알림을 지원하지 않아요');return}try{let p=Notification.permission;if(p!=='granted')p=await Notification.requestPermission();if(p==='granted'){const on=localStorage.getItem('cs_vc_nt_'+S.aid)==='1';localStorage.setItem('cs_vc_nt_'+S.aid,on?'0':'1');toast(on?'알림을 껐어요':'앱이 열려 있으면 저녁 7시에 보고서가 왔다고 알려 드려요');render()}else toast('알림이 막혀 있어요 브라우저 설정에서 허용해 주세요')}catch(e){toast('알림을 켜지 못했어요')}};
  if(tab==='day'){const B=vcBuild(day);vcBind(B)}
