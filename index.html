@@ -4041,28 +4041,28 @@ function vcPeriod(kind,end){
  return {kind,label,unit,cur,prev,up,down,gAgg,ts,end,rA};
 }
 function vcPeriodPage(P){
- const d=P.cur.avg-P.prev.avg;const dd=Math.round(d*100);
+ const prevHas=P.prev.n>0;const d=prevHas?P.cur.avg-P.prev.avg:0;const dd=Math.round(d*100);
  const weekly=P.kind==='week';const nm=weekly?'주':'달';
- const verdict=dd>=3?'지난 '+(weekly?'주':'달')+'보다 아이들을 더 지켜봤어요':dd<=-3?'지난 '+(weekly?'주':'달')+'보다 지켜본 양이 줄었어요':'지난 '+(weekly?'주':'달')+'과 비슷한 흐름이에요';
+ const pw=weekly?'지난 주':'지난 달';const verdict=!prevHas?'비교할 '+pw+' 기록이 아직 없어요':dd>=3?pw+'보다 아이들을 더 지켜봤어요':dd<=-3?pw+'보다 지켜본 양이 줄었어요':pw+(weekly?'와':'과')+' 비슷한 흐름이에요';
  const hi=P.ts[0],lo=P.ts[P.ts.length-1];
  const insights=[];
- insights.push('평균 지켜본 비율은 '+vcPc(P.cur.avg)+'%로 지난 '+(weekly?'주':'달')+' '+vcPc(P.prev.avg)+'%와 비교해 '+(dd>0?'+':'')+dd+'%p예요');
+ insights.push(prevHas?'평균 지켜본 비율은 '+vcPc(P.cur.avg)+'%로 '+pw+' '+vcPc(P.prev.avg)+'%와 비교해 '+(dd>0?'+':'')+dd+'%p예요':'평균 지켜본 비율은 '+vcPc(P.cur.avg)+'%예요 '+pw+' 기록이 없어 비교는 못 해요 기록이 쌓이면 변화를 알려 드려요');
  if(hi&&lo&&hi!==lo)insights.push(vcNm(hi.t)+' 선생님이 '+vcPc(hi.v)+'%로 가장 꾸준하고 '+vcNm(lo.t)+' 선생님이 '+vcPc(lo.v)+'%로 가장 낮아요');
- insights.push('신호 단계가 올라간 아이 '+P.up.length+'명 좋아진 아이 '+P.down.length+'명이에요 '+(P.up.length>P.down.length?'나빠지는 아이가 더 많아요':P.up.length<P.down.length?'좋아지는 아이가 더 많아요':'오르내림이 비슷해요'));
+ if(prevHas)insights.push('신호 단계가 올라간 아이 '+P.up.length+'명 좋아진 아이 '+P.down.length+'명이에요 '+(P.up.length>P.down.length?'나빠지는 아이가 더 많아요':P.up.length<P.down.length?'좋아지는 아이가 더 많아요':'오르내림이 비슷해요'));else insights.push('이전 기간에 쌓인 기록이 없어 아이들의 신호 변화는 아직 비교하지 않아요');
  const acts=[];
- if(lo&&lo.v<P.cur.avg*.7)acts.push(vcNm(lo.t)+' 선생님과 10분 면담 (평균 '+vcPc(lo.v)+'%)');
- if(hi&&hi.v>=P.cur.avg*1.15)acts.push(vcNm(hi.t)+' 선생님의 보고 방식을 학원 표준 사례로 공유');
- if(P.up.length)acts.push('올라간 아이 '+P.up.slice(0,3).map(x=>x.s.name).join(' ')+' 학부모 연락');
+ if(prevHas&&lo&&lo.v<P.cur.avg*.7)acts.push(vcNm(lo.t)+' 선생님과 10분 면담 (평균 '+vcPc(lo.v)+'%)');
+ if(prevHas&&hi&&hi.v>=P.cur.avg*1.15)acts.push(vcNm(hi.t)+' 선생님의 보고 방식을 학원 표준 사례로 공유');
+ if(prevHas&&P.up.length)acts.push('올라간 아이 '+P.up.slice(0,3).map(x=>x.s.name).join(' ')+' 학부모 연락');
  if(dd<=-3)acts.push('보고 시간을 수업 끝 5분 전으로 고정');
  if(!acts.length)acts.push('지금 방식을 유지하고 다음 '+(weekly?'주':'달')+' 같은 화면으로 변화만 확인');
  const maxv=Math.max(.3,...P.gAgg.map(g=>g.a.avg),P.prev.avg);
- const bars='<div class="vp-wb">'+P.gAgg.map(g=>'<div class="c"><div class="bx"><i style="height:'+Math.round(g.a.avg/maxv*100)+'%"></i></div><b>'+vcPc(g.a.avg)+'%</b><small>'+esc(g.l)+'</small></div>').join('')+'<div class="pl" style="bottom:'+(18+Math.round(P.prev.avg/maxv*100*.62))+'px"><span>지난 '+(weekly?'주':'달')+' 평균 '+vcPc(P.prev.avg)+'%</span></div></div>';
- const tab='<table class="vp-tb"><tr><th>선생님</th><th>이번 평균</th><th>지난 평균</th><th>변화</th></tr>'+P.ts.map(x=>{const c=Math.round((x.v-x.p)*100);return '<tr><td>'+esc(vcNm(x.t))+'</td><td><b>'+vcPc(x.v)+'%</b></td><td>'+vcPc(x.p)+'%</td><td class="'+(c>0?'u':c<0?'d':'')+'">'+(c>0?'+':'')+c+'%p</td></tr>'}).join('')+'</table>';
+ const bars='<div class="vp-wb">'+P.gAgg.map(g=>'<div class="c"><div class="bx"><i style="height:'+Math.round(g.a.avg/maxv*100)+'%"></i></div><b>'+vcPc(g.a.avg)+'%</b><small>'+esc(g.l)+'</small></div>').join('')+''+(prevHas?'<div class="pl" style="bottom:'+(18+Math.round(P.prev.avg/maxv*100*.62))+'px"><span>'+pw+' 평균 '+vcPc(P.prev.avg)+'%</span></div>':'')+'</div>';
+ const tab='<table class="vp-tb"><tr><th>선생님</th><th>이번 평균</th><th>지난 평균</th><th>변화</th></tr>'+P.ts.map(x=>{const c=Math.round((x.v-x.p)*100);return '<tr><td>'+esc(vcNm(x.t))+'</td><td><b>'+vcPc(x.v)+'%</b></td><td>'+(prevHas?vcPc(x.p)+'%':'-')+'</td><td class="'+(prevHas?(c>0?'u':c<0?'d':''):'')+'">'+(prevHas?(c>0?'+':'')+c+'%p':'-')+'</td></tr>'}).join('')+'</table>';
  const mv=l=>l.slice(0,5).map(x=>'<span class="vk" style="border-color:'+vcStageCl(x.lv)+'"><i style="background:'+vcStageCl(x.lv)+'"></i>'+esc(x.s.name)+' <em>'+x.lv+'</em></span>').join('')||'<span class="vp-none" style="padding:6px">없어요</span>';
  return '<section class="vp-page"><div class="vp-ph"><span class="vp-pn">'+(weekly?'주':'달')+'</span><div><b>'+(weekly?'주간':'월간')+' 운영 평가</b><small>'+esc(P.label)+'</small></div></div>'+
- '<div class="vp-hero '+(dd>=3?'g':dd<=-3?'b':'m')+'"><div class="vp-ring" style="display:flex;align-items:center;justify-content:center"><div class="vp-sc"><b>'+(dd>0?'+':'')+dd+'</b><small>%p 변화</small></div></div><div class="vp-ht"><small>부원장 '+(weekly?'주간':'월간')+' 총평</small><h2>'+esc(verdict)+'</h2><p>'+insights[0]+'</p></div></div>'+
+ '<div class="vp-hero '+(!prevHas?'':dd>=3?'g':dd<=-3?'b':'m')+'"><div class="vp-ring" style="display:flex;align-items:center;justify-content:center"><div class="vp-sc"><b>'+(prevHas?(dd>0?'+':'')+dd:vcPc(P.cur.avg)+'%')+'</b><small>'+(prevHas?'%p 변화':'평균')+'</small></div></div><div class="vp-ht"><small>부원장 '+(weekly?'주간':'월간')+' 총평</small><h2>'+esc(verdict)+'</h2><p>'+insights[0]+'</p></div></div>'+
  '<div class="vp-two"><div><div class="vp-bh">'+(weekly?'요일별':'주별')+' 지켜본 비율</div>'+bars+'</div><div><div class="vp-bh">선생님별 비교</div>'+tab+'</div></div>'+
- '<div class="vp-two" style="margin-top:14px"><div><div class="vp-bh r">신호가 올라간 아이 <small>'+P.up.length+'명</small></div><div class="vp-mv">'+mv(P.up)+'</div><div class="vp-bh g" style="margin-top:12px">좋아진 아이 <small>'+P.down.length+'명</small></div><div class="vp-mv">'+mv(P.down)+'</div></div><div><div class="vp-bh">부원장이 읽은 의미</div>'+insights.slice(1).map(t=>'<div class="vp-line">'+esc(t)+'</div>').join('')+'<div class="vp-bh" style="margin-top:12px">다음 '+(weekly?'주':'달')+' 권장 조치</div>'+acts.map((t,i)=>'<div class="vp-line a"><span>'+(i+1)+'</span>'+esc(t)+'</div>').join('')+'</div></div>'+
+ '<div class="vp-two" style="margin-top:14px"><div>'+(prevHas?'<div class="vp-bh r">신호가 올라간 아이 <small>'+P.up.length+'명</small></div><div class="vp-mv">'+mv(P.up)+'</div><div class="vp-bh g" style="margin-top:12px">좋아진 아이 <small>'+P.down.length+'명</small></div><div class="vp-mv">'+mv(P.down)+'</div>':'<div class="vp-bh">신호가 바뀐 아이</div><div class="vp-none">이전 기간 기록이 없어 아직 비교할 수 없어요</div>')+'</div><div><div class="vp-bh">부원장이 읽은 의미</div>'+insights.slice(1).map(t=>'<div class="vp-line">'+esc(t)+'</div>').join('')+'<div class="vp-bh" style="margin-top:12px">다음 '+(weekly?'주':'달')+' 권장 조치</div>'+acts.map((t,i)=>'<div class="vp-line a"><span>'+(i+1)+'</span>'+esc(t)+'</div>').join('')+'</div></div>'+
  '<p class="vp-note">매일 보고서가 쌓여 주간 월간 평가가 돼요 숫자는 선생님이 남긴 보고만 근거로 해요</p></section>';
 }
 // ----- 페이지 -----
