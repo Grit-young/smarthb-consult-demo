@@ -885,7 +885,7 @@ aside.side{width:296px}
 .hban small{display:block;font-size:11.5px;font-weight:800;color:#8a8576;margin-bottom:3px}.hb-v b{font-size:21px;display:block;color:#26231d;margin-bottom:4px}.hban.bad .hb-v b{color:#c0352f}.hban.mid .hb-v b{color:#a06a00}.hban.ok .hb-v b{color:#1f7a4d}.hban p{margin:2px 0;font-size:13px;line-height:1.55}.hb-a{font-weight:800}
 .hb-r ol{margin:0;padding-left:18px;display:grid;gap:3px;font-size:12.5px;line-height:1.5}
 .hleg{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;color:#6f6a5b;flex-wrap:wrap}.hleg span{font-weight:800;color:#26231d}.hleg .lgb{width:130px;height:10px;border-radius:99px;background:linear-gradient(90deg,#efebe4,rgba(31,134,203,.25),rgba(31,134,203,1))}.hleg i{font-style:normal}.hleg em{font-style:normal;margin-left:10px;color:#8a8576}
-@media(max-width:1250px){.hban{grid-template-columns:1fr}}.lvall{font-size:13px;padding:7px 10px;border-radius:99px;border:1px solid #cfc8b4;background:#fff;max-width:230px}.sgg .sgsub{font-size:12.5px;font-weight:800;color:#6e5bbd;margin:12px 0 6px}.sggrow{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px dashed #d8d0f0;border-radius:12px;background:#faf8ff;margin-bottom:6px}.sgmain{min-width:0;flex:1}.sgmain b{font-size:14.5px}.sgwhy{font-size:12.5px;margin-top:3px;color:#26231d}.sgq{font-size:12px;color:#6f6a5b;margin-top:3px}.sgact{display:flex;gap:8px;align-items:center;flex-shrink:0}</style>
+@media(max-width:1250px){.hban{grid-template-columns:1fr}}.lvall{font-size:13px;padding:7px 10px;border-radius:99px;border:1px solid #cfc8b4;background:#fff;max-width:230px}.sgg .sgsub{font-size:12.5px;font-weight:800;color:#6e5bbd;margin:12px 0 6px}.sggrow{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px dashed #d8d0f0;border-radius:12px;background:#faf8ff;margin-bottom:6px}.sgmain{min-width:0;flex:1}.sgmain b{font-size:14.5px}.sgwhy{font-size:12.5px;margin-top:3px;color:#26231d}.sgq{font-size:12px;color:#6f6a5b;margin-top:3px}.sgact{display:flex;gap:8px;align-items:center;flex-shrink:0}.vmic{background:#fff!important;color:#0a78c2!important;border:1.5px solid #9fd0f0!important;height:44px;flex:none}.vmic svg{width:18px;height:18px}.vmic.live{background:#e5484d!important;color:#fff!important;border-color:#e5484d!important}.vmic.live svg{animation:pulse 1.1s infinite}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -3572,8 +3572,8 @@ function sgStayText(hist){
 function sgSendOpen(sid,tid,text){
  let o=document.getElementById('sgSend');if(o)o.remove();const s=stu(sid);
  o=document.createElement('div');o.id='sgSend';o.className='anamodal';o.style.zIndex='10002';
- o.innerHTML='<div class="anam-box" style="max-width:600px;padding:26px 30px!important"><button class="anam-x">닫기</button><h2 style="margin:0 0 6px">'+esc(s?s.name:'')+' 지도 요청 보내기</h2><p class="sub" style="margin:0 0 12px">비서가 쓴 초안이에요 원장님 생각을 덧붙여 고친 뒤 보내세요 선생님 화면과 알림으로 가요</p><textarea id="sgTx" rows="5" style="width:100%;box-sizing:border-box;font:inherit;border:1px solid var(--line);border-radius:12px;padding:12px 14px">'+esc(text)+'</textarea><button class="btn" id="sgGo" style="width:100%;justify-content:center;margin-top:12px;height:50px">지시로 보내기</button></div>';
- document.body.appendChild(o);o.onclick=e=>{if(e.target===o||e.target.classList.contains('anam-x'))o.remove()};
+ o.innerHTML='<div class="anam-box" style="max-width:600px;padding:26px 30px!important"><button class="anam-x">닫기</button><h2 style="margin:0 0 6px">'+esc(s?s.name:'')+' 지도 요청 보내기</h2><p class="sub" style="margin:0 0 12px">비서가 쓴 초안이에요 원장님 생각을 덧붙여 고친 뒤 보내세요 선생님 화면과 알림으로 가요</p>'+vmicHtml('sgMic')+'<textarea id="sgTx" rows="5" style="width:100%;box-sizing:border-box;font:inherit;border:1px solid var(--line);border-radius:12px;padding:12px 14px">'+esc(text)+'</textarea><button class="btn" id="sgGo" style="width:100%;justify-content:center;margin-top:12px;height:50px">지시로 보내기</button></div>';
+ document.body.appendChild(o);o.onclick=e=>{if(e.target===o||e.target.classList.contains('anam-x')){try{stopMic2()}catch(e){}o.remove()}};vmicBind(o,'sgMic','sgTx');
  o.querySelector('#sgGo').onclick=async()=>{const v=o.querySelector('#sgTx').value.trim();if(!v){toast('내용을 적어 주세요');return}const b=o.querySelector('#sgGo');b.disabled=true;
   try{await addDoc(col('orders'),{date:today(),studentId:sid,teacherId:tid,text:v,status:'대기',result:'',resultDate:'',createdAt:serverTimestamp(),from:'signal'});o.remove();toast((tch(tid)?.name||'선생님')+' 화면에 지시가 올라갔어요');render()}catch(e){b.disabled=false;toast('보내지 못했어요 '+String(e&&e.code||''))}};
 }
@@ -3656,7 +3656,7 @@ const NAVK=['view','kid','dDate','hFocus','hFocusEnd','hSpan','kf','kview','kpic
 const NAVAUTO=new Set(['dDate','kid','calSel','calM']);
 const NAVH={stack:[],cur:null,back:false};
 function navSnap(){
- const o={};NAVK.forEach(k=>{if(V[k]!==undefined)o[k]=V[k]});const j=JSON.stringify(o);
+ const o={};NAVK.forEach(k=>{if(V[k]!==undefined)o[k]=V[k]});if(V.memo)o.memo=V.memo;if(V.one&&V.one.sid)o.oneSid=V.one.sid;const j=JSON.stringify(o);
  if(NAVH.back){NAVH.back=false;NAVH.cur=j;navDraw();return}
  if(j!==NAVH.cur){
   if(NAVH.cur){
@@ -3675,7 +3675,7 @@ function navDraw(){
 }
 async function navBack(){
  const j=NAVH.stack.pop();if(!j)return;const o=JSON.parse(j);
- NAVK.forEach(k=>{if(o[k]===undefined)delete V[k];else V[k]=o[k]});
+ NAVK.forEach(k=>{if(o[k]===undefined)delete V[k];else V[k]=o[k]});V.memo=o.memo||null;V.one=o.oneSid?{sid:o.oneSid,text:'',items:null}:null;
  try{stopMic()}catch(e){}try{stopMic2()}catch(e){}
  if(V.dDate){try{await loadRange(V.dDate)}catch(e){}}
  NAVH.back=true;render();window.scrollTo(0,0);
@@ -3726,6 +3726,9 @@ function bindSigGuess(root,s){
  root.querySelectorAll('[data-sgord]').forEach(b=>b.onclick=()=>openOrder(s.id,b.dataset.sgord));
  const a=root.querySelector('#sgAi');if(a)a.onclick=async()=>{a.disabled=true;a.innerHTML='<span class="spin"></span>AI가 읽는 중이에요';try{V.sgAi=V.sgAi||{};V.sgAi[s.id]=await sigAiPick(s);render()}catch(e){toast('AI 오류 '+e.message);a.disabled=false;a.innerHTML=svg('spark')+'AI로 더 정확히 추정'}};
 }
+// ===== 말로 입력하기 (지시 보내기 창 공통) =====
+function vmicHtml(id){return '<div class="row" style="margin:0 0 8px;gap:10px;flex-wrap:nowrap"><button type="button" class="btn vmic" id="'+id+'">'+svg('mic')+'<span>말로 입력하기</span></button><span class="sub" style="font-size:12px">누르고 말한 뒤 한 번 더 누르면 멈춰요 글로 고쳐도 돼요</span></div>'}
+function vmicBind(root,id,ta){const b=root.querySelector('#'+id),el=root.querySelector('#'+ta);if(!b||!el)return;const lab=b.querySelector('span');b.onclick=()=>{const was=!!REC2;micInto(el,b,()=>{lab.textContent='말로 입력하기'});if(!was)lab.textContent='듣는 중 (누르면 멈춰요)'}}
 // ===== 본사 시연판 브랜드: 스마트해법수학 BI 와 마스코트 글로리 (본사 글로리 2.0 그림) =====
 const GL_POSES=['wave','wink','curious','wow','happy','heart','cheer','pencil','book','walk','tablet','paw'];
 const GL_COMMON=[{t:'스마트해법수학과 함께해요',p:'paw'},{t:'아이를 먼저 아는 하루 만들어요',p:'wink'},{t:'기록은 제가 같이 챙길게요',p:'pencil'}];
