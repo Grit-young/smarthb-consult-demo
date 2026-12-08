@@ -885,7 +885,7 @@ aside.side{width:296px}
 .hban small{display:block;font-size:11.5px;font-weight:800;color:#8a8576;margin-bottom:3px}.hb-v b{font-size:21px;display:block;color:#26231d;margin-bottom:4px}.hban.bad .hb-v b{color:#c0352f}.hban.mid .hb-v b{color:#a06a00}.hban.ok .hb-v b{color:#1f7a4d}.hban p{margin:2px 0;font-size:13px;line-height:1.55}.hb-a{font-weight:800}
 .hb-r ol{margin:0;padding-left:18px;display:grid;gap:3px;font-size:12.5px;line-height:1.5}
 .hleg{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;color:#6f6a5b;flex-wrap:wrap}.hleg span{font-weight:800;color:#26231d}.hleg .lgb{width:130px;height:10px;border-radius:99px;background:linear-gradient(90deg,#efebe4,rgba(31,134,203,.25),rgba(31,134,203,1))}.hleg i{font-style:normal}.hleg em{font-style:normal;margin-left:10px;color:#8a8576}
-@media(max-width:1250px){.hban{grid-template-columns:1fr}}.lvall{font-size:13px;padding:7px 10px;border-radius:99px;border:1px solid #cfc8b4;background:#fff;max-width:230px}</style>
+@media(max-width:1250px){.hban{grid-template-columns:1fr}}.lvall{font-size:13px;padding:7px 10px;border-radius:99px;border:1px solid #cfc8b4;background:#fff;max-width:230px}.sgg .sgsub{font-size:12.5px;font-weight:800;color:#6e5bbd;margin:12px 0 6px}.sggrow{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px dashed #d8d0f0;border-radius:12px;background:#faf8ff;margin-bottom:6px}.sgmain{min-width:0;flex:1}.sgmain b{font-size:14.5px}.sgwhy{font-size:12.5px;margin-top:3px;color:#26231d}.sgq{font-size:12px;color:#6f6a5b;margin-top:3px}.sgact{display:flex;gap:8px;align-items:center;flex-shrink:0}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -1141,7 +1141,7 @@ function bindMeta(root,get){
 function metaBadges(m){if(!m)return '';return '<span class="rdot" title="위험 신호 '+m.risk+'" style="background:'+RISKC[m.risk]+'"></span> '+(m.att&&m.att!=='출석'?'<span class="mb" style="background:#fcebea;color:#c4504a">'+m.att+'</span>':'')+(m.cond==='피곤'?'<span class="mb">피곤</span>':'')+(m.hw?'<span class="mb" style="'+(m.hw==='안 함'?'background:#fcebea;color:#c4504a':m.hw==='일부'?'background:#fbf2dc;color:#a07012':'background:#e6f4ec;color:#0089db')+'">숙제 '+m.hw+'</span>':'')+(m.score?'<span class="mb" style="background:#e8f0fb;color:#3d6fae">'+m.score.r+'/'+m.score.t+' 맞힘</span>':'')+(m.cause||[]).map(c=>'<span class="mb" style="background:#efecfa;color:#6e5bbd">'+c+'</span>').join('')+(m.sig||[]).map(x=>'<span class="mb" style="background:#e3f3ff;color:#0a78c2" title="'+esc(x.code)+'">유형 '+esc(x.name)+'</span>').join('')}
 // ===== 본사 신호등 유형 연결 =====
 let SIG=null;
-async function loadSig(){if(SIG)return SIG;try{SIG=await (await fetch('/signal.json')).json();softRender()}catch(e){}return SIG}
+async function loadSig(){if(SIG)return SIG;try{SIG=await (await fetch('signal.json')).json();softRender()}catch(e){}return SIG}
 const GRADES=['초1','초2','초3','초4','초5','초6','중1','중2','중3'];
 const gcode=g=>{const m=String(g||'').match(/^(초|중)(\d)/);return m?(m[1]==='초'?'e':'m')+m[2]:''};
 const big=s=>{s=String(s).replace(/[^가-힣a-zA-Z0-9]/g,'');const o=new Set();for(let i=0;i<s.length-1;i++)o.add(s.slice(i,i+2));return o};
@@ -1806,8 +1806,9 @@ async function kidDetail(kb,embed){
  b+='<div class="grid g4" style="margin-bottom:18px"><div class="stat">'+ring(A.wkDays?A.repDays/A.wkDays:0,60)+'<div><div class="k">보고된 날</div><div class="v">'+A.repDays+'<span style="font-size:13px;color:var(--sub)"> / '+A.wkDays+'일</span></div></div></div><div class="stat"><div class="ico" style="background:linear-gradient(180deg,#eaf6ef,#d6ecdf);color:var(--green)">'+svg('check')+'</div><div><div class="k">잘하는 것</div><div class="v" style="color:var(--green)">'+A.good.length+'</div></div></div><div class="stat"><div class="ico" style="background:linear-gradient(180deg,#fdeeed,#f8dcd9);color:var(--red)">'+svg('alert')+'</div><div><div class="k">연습 필요</div><div class="v" style="color:var(--red)">'+A.weak.length+'</div><div class="sub" style="font-size:11.5px">지난 같은 기간 '+A.prevWeak+'</div></div></div></div>';
  b+='<div class="grid g2"><div class="card"><h2>주별 기록 흐름</h2>'+weekBars(A,from,to)+'<h3>기록 종류</h3><div class="row" style="gap:18px">'+donut(cat)+'<div>'+legend(cat)+'</div></div></div><div class="card"><h2>연습이 필요한 개념</h2>'+(A.concepts.length?A.concepts.slice(0,6).map(c=>'<div class="box '+(c.status==='나아지는 중'?'good':'weak')+'" style="padding:10px 13px"><div class="row"><b>'+esc(c.concept)+'</b><span class="sub">'+esc(c.area)+'</span><span style="flex:1"></span><span class="chip '+(c.status==='나아지는 중'?'c-good':c.status==='새로 보임'?'c-ask':'c-weak')+'">'+c.status+'</span><b>'+c.count+'번</b></div><div class="sub" style="font-size:12px">'+c.list.map(i=>md(i.date)).join(' / ')+'</div></div>').join(''):'<div class="empty">이 기간에는 없어요</div>')+'<h3>영역별</h3>'+(Object.keys(A.areaCnt).length?Object.entries(A.areaCnt).sort((a,b)=>b[1]-a[1]).map(([a,n])=>'<div class="barrow"><span class="lb">'+a+'</span><div class="hbar warm"><i style="width:'+(n/mxA*100)+'%"></i></div><b>'+n+'번</b></div>').join(''):'<div class="sub">없음</div>')+'</div></div>';
  b+='<div class="grid g2"><div class="card"><h2>날짜별 기록</h2><div class="tl">'+(A.recs.length?[...A.recs].reverse().map(r=>'<div class="d">'+md(r.date)+' <span class="sub" style="font-weight:500">'+esc(tch(r.teacherId)?.name||'')+'</span> '+metaBadges(getMeta(r))+'</div>'+(r.items||[]).map(itLine).join('')+(getMeta(r).plan?'<div class="sub" style="font-size:12.5px;margin-left:4px">다음 수업 '+esc(getMeta(r).plan)+'</div>':'')).join(''):'<div class="empty">이 기간에 기록이 없어요</div>')+'</div></div><div class="card"><h2>지도 요청</h2>'+(S.orders.filter(o=>o.studentId===s.id).map(o=>'<div class="order '+(o.status==='완료'?'done':o.status==='확인'?'ok':'')+'"><div class="row"><span class="sub">'+md(o.date)+'</span>'+stChip(o.status)+'</div>'+esc(o.text)+(o.result?'<div style="margin-top:6px"><b>결과</b> '+esc(o.result)+'</div>':'')+'</div>').join('')||'<div class="empty">아직 없어요</div>')+'</div></div>';
+ {const g=sigGuessCard(s);if(g)b=b.replace('<div class="grid g4" style="margin-bottom:18px">',()=>g+'<div class="grid g4" style="margin-bottom:18px">')}
  {const dl=drillOf(s.id);if(dl.length)b=b.replace('<div class="grid g4" style="margin-bottom:18px">','<div class="card" style="'+(dl.some(x=>x.dates.length>=3)?'border-color:#f3c9c5;background:linear-gradient(180deg,#fff8f7,#fdeeec)':'')+'"><h2>신호등 세부 유형 기록 '+(dl.some(x=>x.dates.length>=3)?'<span class="chip c-weak">드릴 필요 '+dl.filter(x=>x.dates.length>=3).length+'개</span>':'')+'</h2><p class="sub" style="margin-top:-6px">같은 세부 유형이 3번 쌓이면 드릴 필요로 표시돼요 번호로 신호등 유형학습에서 바로 찾을 수 있어요</p>'+drillBox(dl)+'</div><div class="grid g4" style="margin-bottom:18px">')}
- kb.innerHTML=b;setRead(A.all.map(r=>r.id));bindPeriod();bindRec(kb);
+ kb.innerHTML=b;setRead(A.all.map(r=>r.id));bindPeriod();bindRec(kb);bindSigGuess(kb,s);
  if(isOwner()){kidNotesCard(s.id).then(h=>{if(h&&document.getElementById('kbody')===kb||h&&kb.isConnected){kb.insertAdjacentHTML('beforeend',h)}})}
  const tr=document.getElementById('toRep');if(tr)tr.onclick=()=>{V.view='report';render();window.scrollTo(0,0)};
 }
@@ -2839,9 +2840,9 @@ function drawLive(){
   let sg='';
   if((k==='weak'||k==='good')&&s&&SIG){
    const un=n.unit||guessUnit(s.grade,n.text)||guessUnit(s.grade,s.progress||'')||lastUnit(s.id);
-   const cs=un?sigCands(un,n.text):[];const picked=n.sig||[];
+   let cs=un?sigCands(un,n.text):[];if(!cs.length)cs=sigInfer(s.grade,n.text,3);const picked=n.sig||[];
    const sel='<select data-lun="'+n.id+'" style="flex:1;min-width:150px;font-size:13px;padding:8px"><option value="">지금 나가는 단원을 골라 주세요</option>'+unitsFor(s.grade).map(u=>'<option value="'+u.c+'" '+(u.c===un?'selected':'')+'>'+(termLab(u.t)?termLab(u.t)+' ':'')+esc(nmz(u.n))+'</option>').join('')+'</select>';
-   sg='<div class="lvq"><span>'+(k==='good'?'잘한 유형':'어떤 유형인가요')+'</span>'+(cs.length?cs.map(x=>'<button class="chipb sm '+(picked.some(y=>y.code===x.code)?'on':'')+'" data-lsg="'+n.id+'|'+x.code+'">'+esc(x.name)+'</button>').join(''):(un?'<span class="sub">맞는 후보가 없어요 단원을 바꿔 보세요</span>':''))+'</div><div class="lvq"><span>단원</span>'+sel+'</div>';
+   sg='<div class="lvq"><span>'+(k==='good'?'잘한 유형':'어떤 유형인가요 (추정)')+'</span>'+(cs.length?cs.map(x=>'<button class="chipb sm '+(picked.some(y=>y.code===x.code)?'on':'')+'" data-lsg="'+n.id+'|'+x.code+'">'+esc(x.name)+'</button>').join(''):(un?'<span class="sub">맞는 후보가 없어요 단원을 바꿔 보세요</span>':''))+'</div><div class="lvq"><span>단원</span>'+sel+'</div>';
   }
   return '<div class="lvit">'+'<div class="row" style="gap:8px;flex-wrap:nowrap">'+nameHtml+'<span class="chip c-'+(k==='note'?'grade':k)+'">'+(KIND_LB[k]||'메모')+'</span><span class="sub">'+esc(n.at||'')+'</span><span style="flex:1"></span><button class="qundo" data-lundo="'+n.id+'">취소</button></div><div class="lvtx">'+esc(n.text)+'</div>'+pick+guide+sg+'</div>';
  };
@@ -3680,6 +3681,51 @@ async function navBack(){
  NAVH.back=true;render();window.scrollTo(0,0);
 }
 window.addEventListener('popstate',()=>{if(NAVH.stack.length)navBack()});
+// ===== 선생님 말로 세부 유형 추정 (4201개 세부 유형과 맞춰 보기) =====
+const SYN=[['연산','계산 덧셈 뺄셈 곱셈 나눗셈 받아올림 받아내림'],['계산','연산 덧셈 뺄셈 곱셈 나눗셈'],['받아올림','덧셈 올림'],['받아내림','뺄셈 내림'],['구구단','곱셈 곱셈구구'],['분수','분수 분모 분자 약분 통분'],['통분','분수 분모 약분'],['소수','소수 소수점'],['도형','도형 각 변 삼각형 사각형 원'],['평행','평행선 평행 사각형 각도'],['문장제','문장제 식 세우기 문제 읽기'],['방정식','일차방정식 미지수 식 풀이'],['부호','정수 음수 부호 덧셈 뺄셈'],['비례','비 비율 비례식 비례'],['넓이','넓이 둘레 도형 공식'],['각도','각 각도 삼각형 사각형'],['나눗셈','나눗셈 몫 나머지 곱셈'],['자리','자릿값 자리 수'],['단위','단위 길이 무게 들이 시간']];
+function expandSyn(t){let o=String(t||'');SYN.forEach(([k,v])=>{if(o.includes(k))o+=' '+v});return o}
+function sigInfer(grade,text,n){
+ if(!SIG)return [];const gc=gcode(grade);const b=new Set([...big(expandSyn(text))].filter(x=>!SIGSTOP.has(x)));if(!b.size)return [];const all=[];
+ SIG.filter(u=>!gc||u.g===gc).forEach(u=>{let us=0;big(nmz(u.n)).forEach(x=>{if(b.has(x))us+=1});
+  u.ty.forEach(t=>{let ts=0;big(nmz(t.n)).forEach(x=>{if(b.has(x))ts+=1.5});
+   t.s.forEach(s=>{let sc=us+ts;big(nmz(s[1])).forEach(x=>{if(b.has(x))sc+=2.5});if(sc>=4)all.push({code:s[0],name:nmz(s[1]),type:nmz(t.n),unit:nmz(u.n),uc:u.c,sc})})})});
+ return all.sort((a,b)=>b.sc-a.sc).slice(0,n||3)
+}
+function sigEvidence(s){
+ const from=new Date(Date.now()-28*864e5).toISOString().slice(0,10);const out=[];
+ S.records.filter(r=>r.studentId===s.id&&r.date>=from).forEach(r=>(r.items||[]).filter(i=>i.cat==='weak').forEach(i=>out.push({date:r.date,text:i.text})));
+ S.notes.filter(n=>n.studentId===s.id&&n.kind==='weak'&&!n.hidden&&n.date>=from).forEach(n=>out.push({date:n.date,text:n.text}));
+ return out.sort((a,b)=>b.date.localeCompare(a.date));
+}
+function sigGuessData(s){
+ const ev=sigEvidence(s);const map={};
+ ev.forEach(e=>sigInfer(s.grade,e.text,2).forEach(c=>{const m=map[c.code]=map[c.code]||{c,n:0,dates:[],texts:[]};m.n++;m.dates.push(e.date);if(m.texts.length<2&&!m.texts.includes(e.text))m.texts.push(e.text)}));
+ return {ev,list:Object.values(map).sort((a,b)=>b.n-a.n||b.c.sc-a.c.sc).slice(0,4)};
+}
+function sigGuessCard(s){
+ if(!SIG){loadSig();return ''}
+ const d=sigGuessData(s);const ai=(V.sgAi||{})[s.id];const hasKey=!!(S.ai&&S.ai.key);
+ const head='<div class="card sgg"><h2>선생님 말로 추정한 세부 유형 <span class="chip c-grade">추정</span></h2><p class="sub" style="margin-top:-6px">선생님이 말한 막힌 점을 신호등 유형학습의 세부 유형 4201개와 맞춰 본 결과예요 문제를 직접 본 것이 아니라서 정확하지 않을 수 있어요</p>';
+ if(!d.ev.length)return head+'<div class="empty">최근 4주 동안 선생님이 막힌 점을 말한 기록이 없어요 음성 모드에서 이름과 막힌 점을 말하면 여기에 추정 유형이 나와요</div></div>';
+ const row=(name,path,sub,q,cnt,ordText,code)=>'<div class="sggrow"><div class="sgmain"><b>'+esc(name)+'</b><div class="sub">'+esc(path)+(code?' / 번호 '+esc(code):'')+'</div>'+(sub?'<div class="sgwhy">'+esc(sub)+'</div>':'')+(q?'<div class="sgq">선생님 말 "'+esc(q)+'"</div>':'')+'</div><div class="sgact">'+(cnt?'<span class="chip c-grade">'+cnt+'번 언급</span>':'')+'<button class="btn sm" data-sgord="'+esc(ordText)+'">지시로 보내기</button></div></div>';
+ let h=head;
+ if(ai&&ai.length)h+='<div class="sgsub">AI가 말뜻을 읽고 고른 유형 (추정)</div>'+ai.map(p=>row(p.name,p.unit+' / '+p.type,p.why,'',0,p.guide||('「'+p.name+'」 유형을 이번 주 수업에서 짚어서 지도해 주세요'),p.code)).join('');
+ h+='<div class="sgsub">'+(ai&&ai.length?'숫자 규칙으로 맞춘 후보':'이 아이가 부족해 보이는 유형')+'</div>'+(d.list.length?d.list.map(m=>row(m.c.name,m.c.unit+' / '+m.c.type,'',m.texts[0],m.n,'「'+m.c.name+'」 유형을 이번 주 수업에서 짚어서 지도해 주세요',m.c.code)).join(''):'<div class="sub" style="padding:6px 2px">말씀하신 내용만으로는 맞는 세부 유형을 찾지 못했어요 단원이나 문제 모양을 함께 말해 주세요</div>');
+ h+='<div class="row" style="margin-top:10px;gap:10px">'+(hasKey?'<button class="btn purple sm" id="sgAi">'+svg('spark')+'AI로 더 정확히 추정</button>':'<span class="sub" style="font-size:12px">설정에서 AI를 연결하면 말뜻을 더 깊게 읽어 유형을 골라 줘요</span>')+'</div></div>';
+ return h;
+}
+async function sigAiPick(s){
+ const ev=sigEvidence(s);const pool=sigInfer(s.grade,ev.map(e=>e.text).join(' '),25);
+ if(!pool.length)throw new Error('후보가 될 유형을 찾지 못했어요');
+ const sys='너는 초등과 중등 수학 학습 전문가다 선생님이 말한 막힌 점만 근거로 아이가 부족한 세부 유형을 고른다 문제는 보지 못했으므로 추정이라는 점을 지킨다 '+STYLE;
+ const prompt='학년 '+(s.grade||'')+'\n선생님이 말한 막힌 점\n'+ev.map(e=>e.date+' '+e.text).join('\n')+'\n\n후보 세부 유형\n'+pool.map(p=>p.code+' '+p.unit+' > '+p.type+' > '+p.name).join('\n')+'\n\nJSON으로만 답하세요 {"picks":[{"code":"후보 번호","why":"선생님 말과 이어지는 이유 한 문장","guide":"원장이 선생님께 줄 지도 방향 한 문장"}]} 후보에 없는 번호는 쓰지 말고 최대 3개만 고르세요';
+ const j=cleanDeep(jparse(await aiCall(prompt,sys)));
+ return (j.picks||[]).map(p=>{const f=pool.find(x=>x.code===p.code);return f?{code:f.code,name:f.name,unit:f.unit,type:f.type,why:p.why||'',guide:p.guide||''}:null}).filter(Boolean);
+}
+function bindSigGuess(root,s){
+ root.querySelectorAll('[data-sgord]').forEach(b=>b.onclick=()=>openOrder(s.id,b.dataset.sgord));
+ const a=root.querySelector('#sgAi');if(a)a.onclick=async()=>{a.disabled=true;a.innerHTML='<span class="spin"></span>AI가 읽는 중이에요';try{V.sgAi=V.sgAi||{};V.sgAi[s.id]=await sigAiPick(s);render()}catch(e){toast('AI 오류 '+e.message);a.disabled=false;a.innerHTML=svg('spark')+'AI로 더 정확히 추정'}};
+}
 // ===== 본사 시연판 브랜드: 스마트해법수학 BI 와 마스코트 글로리 (본사 글로리 2.0 그림) =====
 const GL_POSES=['wave','wink','curious','wow','happy','heart','cheer','pencil','book','walk','tablet','paw'];
 const GL_COMMON=[{t:'스마트해법수학과 함께해요',p:'paw'},{t:'아이를 먼저 아는 하루 만들어요',p:'wink'},{t:'기록은 제가 같이 챙길게요',p:'pencil'}];
