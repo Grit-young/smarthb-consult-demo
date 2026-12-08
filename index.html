@@ -3689,7 +3689,7 @@ function sigInfer(grade,text,n){
  SIG.filter(u=>!gc||u.g===gc).forEach(u=>{let us=0;big(nmz(u.n)).forEach(x=>{if(b.has(x))us+=1});
   u.ty.forEach(t=>{let ts=0;big(nmz(t.n)).forEach(x=>{if(b.has(x))ts+=1.5});
    t.s.forEach(s=>{let sc=us+ts;big(nmz(s[1])).forEach(x=>{if(b.has(x))sc+=2.5});if(sc>=4)all.push({code:s[0],name:nmz(s[1]),type:nmz(t.n),unit:nmz(u.n),uc:u.c,sc})})})});
- return all.sort((a,b)=>b.sc-a.sc).slice(0,n||3)
+ const cnt={};return all.sort((a,b)=>b.sc-a.sc).filter(x=>{cnt[x.type]=(cnt[x.type]||0)+1;return cnt[x.type]<=1||(n>3&&cnt[x.type]<=3)}).slice(0,n||3)
 }
 function sigEvidence(s){
  const from=new Date(Date.now()-28*864e5).toISOString().slice(0,10);const out=[];
