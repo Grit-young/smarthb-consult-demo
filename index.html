@@ -3104,10 +3104,10 @@ function heatGrid(all){
 }
 function heatCard(days){
  const all=heatDays();V._heat=all;if(!V.hEnd||!all.includes(V.hEnd))V.hEnd=V.dDate&&all.includes(V.dDate)?V.dDate:all[all.length-1];
- return '<div class="card heatc"><div class="row" style="margin-bottom:8px"><h2 style="margin:0;flex:1">최근 14일 보고 비율</h2><span class="heatrange" id="heatRange"></span></div><div class="heatw" id="heatw"><div class="heatg" id="heatg">'+heatGrid(all)+'</div></div><p class="sub" style="margin-top:8px">수강생 중 보고된 비율이에요 진할수록 많이 보고했어요 <b>좌우로 밀면 날짜가 굴러가요</b> 멈춘 날짜까지 14일을 보여 줘요</p></div>';
+ return '<div class="card heatc"><div class="row" style="margin-bottom:8px"><h2 style="margin:0;flex:1">최근 4주 보고 비율</h2><span class="heatrange" id="heatRange"></span></div><div class="heatw" id="heatw"><div class="heatg" id="heatg">'+heatGrid(all)+'</div></div><p class="sub" style="margin-top:8px">수강생 중 보고된 비율이에요 진할수록 많이 보고했어요 <b>좌우로 밀면 날짜가 굴러가요</b> 멈춘 날짜까지 4주(평일 20일)를 보여 줘요</p></div>';
 }
 function bindHeat(){
- const w=document.getElementById('heatw');if(!w)return;const g=document.getElementById('heatg');const all=V._heat;const NC=14,GAP=5,NAME=88;
+ const w=document.getElementById('heatw');if(!w)return;const g=document.getElementById('heatg');const all=V._heat;const NC=20,GAP=4,NAME=88;
  let cw=0,step=0,user=false,ut=0;
  const setup=()=>{const W=w.clientWidth;cw=Math.max(30,(W-NAME-GAP*NC)/NC);step=cw+GAP;g.style.gridTemplateColumns=NAME+'px repeat('+all.length+','+cw+'px)'};
  const idxEnd=()=>Math.max(0,all.indexOf(V.hEnd));
