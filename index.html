@@ -1461,7 +1461,7 @@ function render(){
  document.getElementById('topRight').innerHTML=(isOwner()&&!isSolo()&&V.view==='teach')?'<button class="btn gray sm" id="backToday">오늘 화면으로</button>':'';
  drawNav();
  ({teach:rTeach,today:rToday,kids:isOwner()?rStudents:rKids,insight:rMemoAna,team:rTeam,orders:rOrders,setup:rSetup,info:rInfo})[V.view]();
- if(!isOwner()||isSolo()){app().insertAdjacentHTML('afterbegin',modeBarHtml());bindModeBar()}
+ if(!isOwner()||isSolo()||V.view==='teach'||V.view==='today'){app().insertAdjacentHTML('afterbegin',modeBarHtml());bindModeBar()}
  {const bt=document.getElementById('backToday');if(bt)bt.onclick=()=>{V.view='today';render();window.scrollTo(0,0)}}
  {const ex=S.acad.expiresAt?.toDate();const left=ex?Math.ceil((ex-new Date())/864e5):99;if(isOwner()&&left>0&&left<=7)app().insertAdjacentHTML('afterbegin','<div class="lockbar"><b>사용 기간이 '+left+'일 남았어요 ('+md(ymd(ex))+'까지)</b> 계속 쓰시려면 지사에 연장을 신청해 주세요 기록은 그대로 이어져요</div>')}
  if(!isOwner()&&V.view!=='info'&&localStorage.getItem('cs_temp_'+S.aid)==='1'){app().insertAdjacentHTML('afterbegin','<div class="lockbar"><b>지금은 임시 비밀번호(0000)예요</b> 정보 변경에서 나만의 비밀번호로 바꿔 주세요 <button class="btn sm" id="goInfo">정보 변경으로 가기</button></div>');const gi=document.getElementById('goInfo');if(gi)gi.onclick=()=>{V.view='info';render();window.scrollTo(0,0)}}
