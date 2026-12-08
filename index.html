@@ -843,7 +843,7 @@ aside.side{width:296px}
 .hcl{top:6px!important;bottom:6px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;padding:6px 0 7px!important;transform-origin:center center}
 .hcl .wd{font-size:10.5px;font-weight:800;line-height:1;border-radius:99px;padding:3px 7px;background:rgba(255,255,255,.88);color:#4b473d}.hcl .wd.sat{color:#2f6fb5}.hcl .wd.sun{color:#d8453f}
 .hcl i{font-size:13px!important;font-weight:700;opacity:1!important;font-style:normal}.hcl b{font-size:17px!important}
-</style>
+.dial{width:450px!important}.dial::before,.dial::after{width:60px!important}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -3198,10 +3198,10 @@ function dialHtml(){
 function bindDial(){
  const el=document.getElementById('dial');if(!el)return;const ds=V._dial;const items=[...el.querySelectorAll('.dd')];const n=ds.length;
  let center=Math.max(0,ds.indexOf(V.dDate));let vel=0,drag=false,lastX=0,startX=0,raf=0,target=null,commitT=0,lastInt=Math.round(center);
- const STEP=34,R=168;const clamp=v=>Math.max(0,Math.min(n-1,v));
+ const STEP=28,R=252;const clamp=v=>Math.max(0,Math.min(n-1,v));
  const lay=()=>{
   const ci=Math.round(center);if(ci!==lastInt){lastInt=ci;rollTick(1)}
-  items.forEach((b,i)=>{const o=i-center;if(Math.abs(o)>2.7){b.style.display='none';return}b.style.display='';const a=o*STEP*Math.PI/180;const c=Math.cos(a);b.style.transform='translate(-50%,-50%) translateX('+(R*Math.sin(a)).toFixed(1)+'px) scale('+(0.88+0.12*c).toFixed(3)+') rotateY('+(-o*STEP*0.5).toFixed(1)+'deg)';b.style.opacity=Math.max(0.62,c).toFixed(2);b.style.zIndex=String(100-Math.round(Math.abs(o)*10));b.classList.toggle('cur',Math.abs(o)<0.5)})};
+  items.forEach((b,i)=>{const o=i-center;if(Math.abs(o)>2.45){b.style.display='none';return}b.style.display='';const a=o*STEP*Math.PI/180;const c=Math.cos(a);b.style.transform='translate(-50%,-50%) translateX('+(R*Math.sin(a)).toFixed(1)+'px) scale('+(0.88+0.12*c).toFixed(3)+') rotateY('+(-o*STEP*0.5).toFixed(1)+'deg)';b.style.opacity=Math.max(0.62,c).toFixed(2);b.style.zIndex=String(100-Math.round(Math.abs(o)*10));b.classList.toggle('cur',Math.abs(o)<0.5)})};
  const settle=()=>{const idx=Math.round(center);clearTimeout(commitT);commitT=setTimeout(async()=>{if(ds[idx]&&ds[idx]!==V.dDate){V.dDate=ds[idx];V.hEnd=null;V.hFocus=null;V.calSel=ds[idx];try{await loadRange(ds[idx])}catch(e){}if(V.view==='today')render()}},220)};
  const tick=()=>{if(drag)return;
   if(target!==null){const d=target-center;center+=d*0.22;if(Math.abs(d)<0.004){center=target;target=null;lay();settle();return}}
