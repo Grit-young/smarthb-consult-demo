@@ -745,7 +745,7 @@ aside.side{width:296px}
 .hwheel{position:relative;height:44px;overflow:hidden;perspective:700px;cursor:grab;touch-action:pan-y;user-select:none;border-radius:12px;background:linear-gradient(180deg,#f3efe4,#ebe6d8);box-shadow:inset 0 2px 5px rgba(0,0,0,.08)}.hwheel:active{cursor:grabbing}
 .hcl{position:absolute;left:0;top:4px;height:36px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;box-shadow:0 3px 6px -3px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.5) inset;will-change:transform,opacity}.hcl i{font-style:normal;font-size:9.5px;opacity:.85}.hcl b{font-size:12.5px}
 .hsnd,.hsync{border:1px solid #d9d2c0;background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-left:6px;color:#4b473d}.hsnd:hover,.hsync:hover{background:#f1ede2}
-.dial .dd.cur{background:transparent!important;box-shadow:none!important}.dial .dd{flex-direction:row!important}</style>
+.dial .dd.cur{background:transparent!important;box-shadow:none!important}.dial .dd{flex-direction:row!important}.dial::before,.dial::after{content:"";position:absolute;top:0;bottom:0;width:46px;z-index:300;pointer-events:none}.dial::before{left:0;background:linear-gradient(90deg,rgba(60,50,30,.16),rgba(60,50,30,0))}.dial::after{right:0;background:linear-gradient(270deg,rgba(60,50,30,.16),rgba(60,50,30,0))}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -3099,10 +3099,10 @@ function dialHtml(){
 function bindDial(){
  const el=document.getElementById('dial');if(!el)return;const ds=V._dial;const items=[...el.querySelectorAll('.dd')];const n=ds.length;
  let center=Math.max(0,ds.indexOf(V.dDate));let vel=0,drag=false,lastX=0,startX=0,raf=0,target=null,commitT=0,lastInt=Math.round(center);
- const STEP=26,R=150;const clamp=v=>Math.max(0,Math.min(n-1,v));
+ const STEP=34,R=168;const clamp=v=>Math.max(0,Math.min(n-1,v));
  const lay=()=>{
   const ci=Math.round(center);if(ci!==lastInt){lastInt=ci;rollTick(1)}
-  items.forEach((b,i)=>{const o=i-center;if(Math.abs(o)>3.4){b.style.display='none';return}b.style.display='';const a=o*STEP*Math.PI/180;const c=Math.cos(a);b.style.transform='translate(-50%,-50%) translateX('+(R*Math.sin(a)).toFixed(1)+'px) scale('+(0.78+0.22*c).toFixed(3)+') rotateY('+(-o*STEP*0.85).toFixed(1)+'deg)';b.style.opacity=Math.max(0.15,c*c).toFixed(2);b.style.zIndex=String(100-Math.round(Math.abs(o)*10));b.classList.toggle('cur',Math.abs(o)<0.5)})};
+  items.forEach((b,i)=>{const o=i-center;if(Math.abs(o)>2.7){b.style.display='none';return}b.style.display='';const a=o*STEP*Math.PI/180;const c=Math.cos(a);b.style.transform='translate(-50%,-50%) translateX('+(R*Math.sin(a)).toFixed(1)+'px) scale('+(0.78+0.22*c).toFixed(3)+') rotateY('+(-o*STEP*0.85).toFixed(1)+'deg)';b.style.opacity=Math.max(0.42,c).toFixed(2);b.style.zIndex=String(100-Math.round(Math.abs(o)*10));b.classList.toggle('cur',Math.abs(o)<0.5)})};
  const settle=()=>{const idx=Math.round(center);clearTimeout(commitT);commitT=setTimeout(async()=>{if(ds[idx]&&ds[idx]!==V.dDate){V.dDate=ds[idx];V.hEnd=null;V.calSel=ds[idx];try{await loadRange(ds[idx])}catch(e){}if(V.view==='today')render()}},220)};
  const tick=()=>{if(drag)return;
   if(target!==null){const d=target-center;center+=d*0.22;if(Math.abs(d)<0.004){center=target;target=null;lay();settle();return}}
