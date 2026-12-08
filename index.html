@@ -3254,7 +3254,7 @@ function bindDial(){
  if(window.__dnClose)document.removeEventListener('click',window.__dnClose);window.__dnClose=()=>{const p=document.getElementById('dnPop');if(p)p.hidden=true};document.addEventListener('click',window.__dnClose);
 }
 function heatDays(){return clsDays()}
-function heatNC(){const a=document.getElementById('app');const w=a?a.clientWidth:1300;return (w-600)/20<34?10:20}
+function heatNC(){const a=document.getElementById('app');const w=a?a.clientWidth:1300;return (w-680)/20<34?10:20}
 function heatData(all){
  const ts=activeTeachers();const idx={};all.forEach((d,i)=>idx[d]=i);
  return ts.map(t=>{const kids=kidsOf(t.id);const sets=all.map(()=>new Set());S.records.forEach(r=>{if(r.teacherId===t.id&&idx[r.date]!=null)sets[idx[r.date]].add(r.studentId)});return {t,p:sets.map(s=>kids.length?s.size/kids.length:0),c:sets.map(s=>s.size)}});
