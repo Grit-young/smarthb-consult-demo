@@ -3221,12 +3221,12 @@ function bindHeat(){
 }
 // ===== 선생님 한 분의 보고 흐름 (눌러서 들어가는 화면) =====
 function focusCard(r){
- const t=activeTeachers()[r];const sp=V.hSpan||8;
+ const t=activeTeachers()[r];const sp=V.hSpan||4;
  return '<div class="card heatc hfocus" id="hfocus"><div class="hf-head"><button class="hf-back" id="hfBack">‹ 전체 선생님으로</button><div class="hf-id">'+av(t.name)+'<div><b>'+esc(t.name)+' 보고 흐름</b><small id="hfSub"></small></div></div><span id="hfChip"></span><div class="seg hf-seg">'+[4,8,12].map(n=>'<button data-hsp="'+n+'" class="'+(sp===n?'on':'')+'">'+n+'주</button>').join('')+'</div></div><div class="hf-body" id="hfBody"><div class="empty">불러오는 중이에요</div></div></div>';
 }
 function mondayOf(ds){const d=new Date(ds+'T12:00:00');const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return d.toISOString().slice(0,10)}
 function focusData(r){
- const all=heatDays();const N=all.length;const d=heatData(all)[r];const e=Math.max(0,Math.min(N-1,V.hFocusEnd!=null?V.hFocusEnd:N-1));const sp=V.hSpan||8;
+ const all=heatDays();const N=all.length;const d=heatData(all)[r];const e=Math.max(0,Math.min(N-1,V.hFocusEnd!=null?V.hFocusEnd:N-1));const sp=V.hSpan||4;
  const keys=[];for(let i=e;i>=0;i--){const k=mondayOf(all[i]);if(!keys.includes(k)){if(keys.length>=sp)break;keys.push(k)}}keys.reverse();
  const t=d.t;const weeks=keys.map(k=>{const idx=[];all.forEach((x,i)=>{if(i<=e&&mondayOf(x)===k)idx.push(i)});const ps=idx.map(i=>d.p[i]*100);const avg=ps.reduce((a,b)=>a+b,0)/Math.max(1,ps.length);const cnt=idx.reduce((s,i)=>s+d.c[i],0);const act=ps.filter(x=>x>0).length;
   let items=0;S.records.forEach(rc=>{if(rc.teacherId===t.id&&mondayOf(rc.date)===k&&rc.date<=all[e])items+=(rc.items||[]).length});return {k,idx,avg,cnt,act,n:ps.length,items}});
