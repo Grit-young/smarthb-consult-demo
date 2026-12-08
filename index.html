@@ -4189,7 +4189,7 @@ function vvApConfirm(raw){
  const B=vcBuild(V.vday||lastSchoolDay());const st=vcDec(B.day);const t=clean(raw).replace(/\s+/g,'');const acts=[];
  const all=/(전부|모두|다)(승인|보내|좋아)/.test(t);
  if(all)B.dec.forEach((x,i)=>{if(!st[x.id])acts.push({x,i,a:'ok'})});
- else{const re=/([1-6일이삼사오육])번[^1-6일이삼사오육]{0,6}?(승인|보내|좋아|보류|미뤄|패스)/g;let m;while((m=re.exec(t))){const i=vvNum[m[1]]-1;const x=B.dec[i];if(x&&!st[x.id]&&!acts.some(a=>a.i===i))acts.push({x,i,a:/보류|미뤄|패스/.test(m[2])?'hold':'ok'})}}
+ else{const re=/([1-6일이삼사오육])번|(승인|보내|좋아|보류|미뤄|패스)/g;let m,pend=[];while((m=re.exec(t))){if(m[1]){pend.push(vvNum[m[1]]-1)}else{const act=/보류|미뤄|패스/.test(m[2])?'hold':'ok';pend.forEach(i=>{const x=B.dec[i];if(x&&!st[x.id]&&!acts.some(a=>a.i===i))acts.push({x,i,a:act})});pend=[]}}acts.sort((p,q)=>p.i-q.i)}
  const o=vvModal('<h2 style="margin:0 0 4px">제가 이렇게 이해했어요</h2><p class="sub" style="margin:0 0 12px">말씀하신 결재를 확인해 주세요</p><div class="vv-u"><small>원장님 말씀</small><p>'+esc(clean(raw))+'</p></div>'+
   (acts.length?acts.map(a=>'<div class="vv-t"><b>'+(a.i+1)+'번 '+esc(a.x.title)+'</b> <em style="color:'+(a.a==='ok'?'#1f7a4d':'#8a8576')+'">'+(a.a==='ok'?'승인하고 보내요':'보류해요')+'</em><p class="sub" style="margin:4px 0 0">'+esc(a.x.target)+' / '+esc(a.x.why)+'</p></div>').join(''):'<div class="vv-u warn"><small>알아듣지 못했어요</small><p>"1번 3번 승인 2번 보류" 또는 "전부 승인"처럼 말해 주세요</p></div>')+
   '<div class="row" style="gap:10px;margin-top:14px">'+(acts.length?'<button class="btn" id="vvOk" style="flex:1;justify-content:center;height:48px">맞아요 그대로 처리</button>':'')+'<button class="btn gray" id="vvRe" style="height:48px">다시 말할게요</button></div>');
