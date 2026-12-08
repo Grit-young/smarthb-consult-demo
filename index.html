@@ -4041,7 +4041,7 @@ function vcPeriod(kind,end){
  return {kind,label,unit,cur,prev,up,down,gAgg,ts,end,rA};
 }
 function vcPeriodPage(P){
- const prevHas=P.prev.n>0;const d=prevHas?P.cur.avg-P.prev.avg:0;const dd=Math.round(d*100);
+ const prevHas=P.prev.per.filter(p=>p.n>0).length>=Math.ceil(P.prev.per.length*0.6);const d=prevHas?P.cur.avg-P.prev.avg:0;const dd=Math.round(d*100);
  const weekly=P.kind==='week';const nm=weekly?'주':'달';
  const pw=weekly?'지난 주':'지난 달';const verdict=!prevHas?'비교할 '+pw+' 기록이 아직 없어요':dd>=3?pw+'보다 아이들을 더 지켜봤어요':dd<=-3?pw+'보다 지켜본 양이 줄었어요':pw+(weekly?'와':'과')+' 비슷한 흐름이에요';
  const hi=P.ts[0],lo=P.ts[P.ts.length-1];
