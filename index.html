@@ -695,7 +695,7 @@ aside.side{width:296px}
 .cev{margin-top:5px;font-size:11.5px;line-height:1.4}.cev i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
 .callg{flex-wrap:wrap;gap:3px 8px}
 #evForm input,#evForm textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
-</style>
+#evForm label.sub{display:block;margin-bottom:3px}.evtype{display:flex;width:max-content;max-width:100%}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -2938,7 +2938,7 @@ function setOrders(list){
 }
 function evGroups(){const m={};(S.events||[]).forEach(e=>{const g=e.evGroup||e.id;(m[g]=m[g]||{...e,rows:[]}).rows.push(e)});return Object.values(m)}
 function evOn(ds){return isOwner()?evGroups().filter(g=>g.evDate===ds):(S.events||[]).filter(e=>e.evDate===ds)}
-function evAckTxt(g){return g.rows.map(r=>esc((tch(r.teacherId)?.name||'').replace(' 선생님',''))+(r.ackAt?' <b class="evok">확인</b>':' <span class="evwait">아직</span>')).join(' / ')}
+function evAckTxt(g){return g.rows.filter(r=>r.teacherId!=='owner').map(r=>esc((tch(r.teacherId)?.name||'').replace(' 선생님',''))+(r.ackAt?' <b class="evok">확인</b>':' <span class="evwait">아직</span>')).join(' / ')}
 function evLine(e,own){
  const c=evColor(e.evType);
  return '<div class="evl"><span class="evt" style="background:'+c+'">'+esc(e.evType||'일정')+'</span><div style="flex:1"><b>'+esc(e.title)+'</b><span class="sub"> '+md(e.evDate)+(e.evTime?' '+esc(e.evTime):'')+'</span>'+(e.text?'<div class="sub">'+esc(e.text)+'</div>':'')+(own?'<div class="sub evack">'+evAckTxt(e)+'</div>':'')+'</div>'+(own?'<button class="btn gray sm" data-evcancel="'+e.evGroup+'">취소</button>':'')+'</div>';
@@ -2958,7 +2958,7 @@ function evBind(root){
 }
 function evForm(ds){
  let o=document.getElementById('evForm');if(o)o.remove();
- const ts=activeTeachers();let type='회의';
+ const ts=activeTeachers().filter(t=>t.id!=='owner');let type='회의';
  o=document.createElement('div');o.id='evForm';o.className='anamodal';
  o.innerHTML='<div class="anam-box" style="max-width:520px"><button class="anam-x">닫기</button><h2 style="margin:0 0 4px">학원 일정 올리기</h2><p class="sub" style="margin:0 0 14px">올리면 선택한 선생님 화면에 뜨고 휴대폰 알림도 가요 선생님이 확인하면 여기에 확인으로 표시돼요</p>'
  +'<div class="seg evtype" style="margin-bottom:12px">'+EV_TYPES.map((x,i)=>'<button data-evtype="'+x[0]+'" class="'+(i===0?'on':'')+'">'+x[0]+'</button>').join('')+'</div>'
