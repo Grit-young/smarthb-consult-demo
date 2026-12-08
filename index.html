@@ -863,7 +863,21 @@ aside.side{width:296px}
 .sg-line{margin:4px 0;font-size:13.5px;line-height:1.6}.sg-ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.6;font-weight:700}
 .sg-kids{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sg-kid{display:grid;grid-template-columns:30px 1fr auto auto;gap:10px;align-items:center;text-align:left;font:inherit;background:#fff;border:1px solid #ebe6d8;border-radius:14px;padding:11px 14px;cursor:pointer;box-shadow:0 6px 14px -12px rgba(0,0,0,.4)}.sg-kid:hover{background:#f4f9fe}.sg-kid .no{width:26px;height:26px;border-radius:50%;background:#0f2547;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}.sg-kid b{font-size:14.5px;display:block}.sg-kid small{color:#8a8576;font-size:11.5px}.sg-kid .rs{font-size:12px;font-weight:800;color:#c4632a;background:#fdece6;border-radius:99px;padding:3px 10px;white-space:nowrap}.sg-kid .go{font-size:12px;color:#1f6fb0;font-weight:800}
 @media(max-width:1100px){.sg-two,.sg-rm,.sg-kids{grid-template-columns:1fr}.sg-ch{grid-template-columns:1fr}.sg-ch i{display:none}}
-.hcl{box-shadow:0 2px 4px -2px rgba(0,0,0,.25)!important}.av{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:0!important;line-height:1}.av.lg{font-size:15px}</style>
+.hcl{box-shadow:0 2px 4px -2px rgba(0,0,0,.25)!important}.av{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:0!important;line-height:1}.av.lg{font-size:15px}
+.dnav{position:relative;display:flex;align-items:stretch;height:42px;border-radius:14px;background:#fff;border:1px solid #d9d2c0;box-shadow:0 6px 14px -10px rgba(0,0,0,.35),0 1px 0 #fff inset}
+.dn-a{width:46px;border:0;background:transparent;font-size:26px;line-height:1;color:#4b473d;cursor:pointer;border-radius:13px;font-family:inherit;padding:0 0 3px}.dn-a:hover{background:#f1ede2;color:#1f6fb0}
+.dn-c{min-width:170px;border:0;border-left:1px solid #ece6d6;border-right:1px solid #ece6d6;background:linear-gradient(180deg,#fff,#f6f3ec);font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}.dn-c:hover{background:#eef6fc}
+.dn-c span{font-size:16px;font-weight:800;color:#1b1f2a}.dn-c em{font-style:normal;font-size:13px;font-weight:800;color:#6a665e}.dn-c em.sat{color:#2f6fb5}.dn-c em.sun{color:#d8453f}.dn-c i{font-style:normal;font-size:11px;color:#8a8576}
+.dn-pop{position:absolute;right:0;top:48px;width:300px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 22px 50px -16px rgba(15,37,71,.45),0 0 0 1px #e6e1d3;z-index:80}.dn-pop[hidden]{display:none}
+.dph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.dph b{font-size:15px}.dph button{border:0;background:#f1ede2;border-radius:10px;width:32px;height:30px;font-size:19px;cursor:pointer;line-height:1}
+.dpw,.dpg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.dpw span{font-size:11.5px;color:#8a8576;padding:3px 0;font-weight:700}.dpw .sun,.dpd.sun{color:#d8453f}.dpw .sat,.dpd.sat{color:#2f6fb5}
+.dpd{position:relative;border:0;background:transparent;height:36px;border-radius:10px;font:inherit;font-size:13.5px;cursor:pointer}.dpd:hover{background:#eef6fc}.dpd.today{outline:1.5px solid #1f86cb}.dpd.sel{background:#1f86cb;color:#fff!important;font-weight:800}.dpd u{position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#2fa36b}.dpd.sel u{background:#fff}
+.dpf{display:flex;gap:6px;margin-top:10px;border-top:1px solid #f0ece0;padding-top:10px}.dpf button{flex:1;border:1px solid #d9d2c0;background:#fff;border-radius:99px;padding:6px 0;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.dpf button:hover{background:#f1ede2}
+/* 4주 보고 비율을 다시 평면으로 */
+.hwheel{perspective:none!important;min-height:108px!important}
+.hrn b{color:#3d3a33!important;font-size:17px!important}.hrn small{font-size:15px!important;color:#6f6a5b!important;font-weight:700!important}
+.hcols,.hcols span{color:#8a8576!important}
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -3213,30 +3227,26 @@ function sndOn(){return localStorage.getItem('cs_snd')!=='off'}
 function clsDays(){const rec=new Set(S.records.map(r=>r.date));const out=[];let d=today();for(let i=0;i<240&&out.length<150;i++){if(isWk(d)||rec.has(d))out.unshift(d);d=addDays(d,-1)}if(V.dDate&&!out.includes(V.dDate)){out.push(V.dDate);out.sort()}return out}
 function dialDays(){return clsDays()}
 function dialHtml(){
- const ds=dialDays();V._dial=ds;
- return '<div class="dial" id="dial" title="좌우로 밀어서 날짜를 돌려 보세요"><div class="dwin"></div>'+ds.map((x,i)=>'<button class="dd" data-i="'+i+'"><span>'+md(x)+'</span><em class="'+(new Date(x+'T12:00:00').getDay()===6?'sat':new Date(x+'T12:00:00').getDay()===0?'sun':'')+'">'+DAYS[new Date(x+'T12:00:00').getDay()]+'</em></button>').join('')+'</div>';
+ const d=V.dDate||today();const wn=new Date(d+'T12:00:00').getDay();const wc=wn===6?'sat':wn===0?'sun':'';
+ return '<div class="dnav" id="dial"><button class="dn-a" data-dstep="-1" aria-label="하루 전">&lsaquo;</button><button class="dn-c" id="dnCur" aria-label="달력 열기"><span>'+md(d)+'</span><em class="'+wc+'">'+DAYS[wn]+'</em><i>&#9662;</i></button><button class="dn-a" data-dstep="1" aria-label="하루 뒤">&rsaquo;</button><div class="dn-pop" id="dnPop" hidden></div></div>';
 }
 function bindDial(){
- const el=document.getElementById('dial');if(!el)return;const ds=V._dial;const items=[...el.querySelectorAll('.dd')];const n=ds.length;
- let center=Math.max(0,ds.indexOf(V.dDate));let vel=0,drag=false,lastX=0,startX=0,raf=0,target=null,commitT=0,lastInt=Math.round(center);
- const STEP=28,R=252;const clamp=v=>Math.max(0,Math.min(n-1,v));
- const lay=()=>{
-  const ci=Math.round(center);if(ci!==lastInt){lastInt=ci;rollTick(1)}
-  items.forEach((b,i)=>{const o=i-center;if(Math.abs(o)>2.45){b.style.display='none';return}b.style.display='';const a=o*STEP*Math.PI/180;const c=Math.cos(a);b.style.transform='translate(-50%,-50%) translateX('+(R*Math.sin(a)).toFixed(1)+'px) scale('+(0.88+0.12*c).toFixed(3)+') rotateY('+(-o*STEP*0.5).toFixed(1)+'deg)';b.style.opacity=Math.max(0.62,c).toFixed(2);b.style.zIndex=String(100-Math.round(Math.abs(o)*10));b.classList.toggle('cur',Math.abs(o)<0.5)})};
- const settle=()=>{const idx=Math.round(center);clearTimeout(commitT);commitT=setTimeout(async()=>{if(ds[idx]&&ds[idx]!==V.dDate){V.dDate=ds[idx];V.hEnd=null;V.hFocus=null;V.calSel=ds[idx];try{await loadRange(ds[idx])}catch(e){}if(V.view==='today')render()}},220)};
- const tick=()=>{if(drag)return;
-  if(target!==null){const d=target-center;center+=d*0.22;if(Math.abs(d)<0.004){center=target;target=null;lay();settle();return}}
-  else{center=clamp(center+vel);vel*=0.92;if(Math.abs(vel)<0.005){target=Math.round(center)}}
-  lay();raf=requestAnimationFrame(tick)};
- const go=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)};
- el.addEventListener('pointerdown',e=>{drag=true;lastX=startX=e.clientX;vel=0;target=null;cancelAnimationFrame(raf);clearTimeout(commitT);try{el.setPointerCapture(e.pointerId)}catch(x){}});
- el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX;lastX=e.clientX;center=clamp(center-dx/48);vel=-dx/48*0.9;lay()});
- const up=e=>{if(!drag)return;drag=false;if(Math.abs(e.clientX-startX)<5){const b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.dd');if(b){target=+b.dataset.i;vel=0}}go()};
- el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
- el.addEventListener('wheel',e=>{e.preventDefault();target=null;vel=0;center=clamp(center+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/90);lay();clearTimeout(el._wt);el._wt=setTimeout(()=>{target=Math.round(center);go()},90)},{passive:false});
- lay();
+ const el=document.getElementById('dial');if(!el)return;
+ const go=async ds=>{V.dDate=ds;V.hEnd=null;V.hFocus=null;V.calSel=ds;try{await loadRange(ds)}catch(e){}rollTick(.8);render()};
+ el.querySelectorAll('[data-dstep]').forEach(b=>b.onclick=()=>{const ds=clsDays();const cur=V.dDate||today();let i=ds.indexOf(cur);if(i<0){i=ds.findIndex(x=>x>=cur);if(i<0)i=ds.length-1}const n=Math.max(0,Math.min(ds.length-1,i+(+b.dataset.dstep)));if(ds[n]!==cur)go(ds[n])});
+ const pop=document.getElementById('dnPop');let month=(V.dDate||today()).slice(0,7);
+ const draw=()=>{
+  const [Y,M]=month.split('-').map(Number);const first=new Date(Y,M-1,1);const dim=new Date(Y,M,0).getDate();const lead=first.getDay();const rec=new Set(S.records.map(r=>r.date));const t0=today();const cur=V.dDate||t0;
+  let cells='';for(let i=0;i<lead;i++)cells+='<span></span>';
+  for(let d=1;d<=dim;d++){const ds=Y+'-'+String(M).padStart(2,'0')+'-'+String(d).padStart(2,'0');const w=new Date(Y,M-1,d).getDay();cells+='<button class="dpd'+(ds===cur?' sel':'')+(ds===t0?' today':'')+(w===0?' sun':w===6?' sat':'')+'" data-dp="'+ds+'">'+d+(rec.has(ds)?'<u></u>':'')+'</button>'}
+  pop.innerHTML='<div class="dph"><button data-dpm="-1">&lsaquo;</button><b>'+Y+'년 '+M+'월</b><button data-dpm="1">&rsaquo;</button></div><div class="dpw">'+['일','월','화','수','목','금','토'].map((x,i)=>'<span class="'+(i===0?'sun':i===6?'sat':'')+'">'+x+'</span>').join('')+'</div><div class="dpg">'+cells+'</div><div class="dpf"><button data-dpq="'+t0+'">오늘</button><button data-dpq="'+addDays(t0,-7)+'">일주 전</button><button data-dpq="'+addDays(t0,-14)+'">2주 전</button></div>';
+  pop.querySelectorAll('[data-dpm]').forEach(b=>b.onclick=e=>{e.stopPropagation();const d=new Date(Y,M-1+(+b.dataset.dpm),1);month=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');draw()});
+  pop.querySelectorAll('[data-dp],[data-dpq]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(b.dataset.dp||b.dataset.dpq)});
+ };
+ document.getElementById('dnCur').onclick=e=>{e.stopPropagation();pop.hidden=!pop.hidden;if(!pop.hidden)draw()};
+ pop.onclick=e=>e.stopPropagation();
+ if(window.__dnClose)document.removeEventListener('click',window.__dnClose);window.__dnClose=()=>{const p=document.getElementById('dnPop');if(p)p.hidden=true};document.addEventListener('click',window.__dnClose);
 }
-// ----- 선생님별 4주 보고 비율 (줄마다 따로 돌아가고 오른쪽에서 신호를 읽어 줘요) -----
 function heatDays(){return clsDays()}
 function heatData(all){
  const ts=activeTeachers();const idx={};all.forEach((d,i)=>idx[d]=i);
@@ -3299,7 +3309,7 @@ function bindHeat(){
  const build=()=>{R.forEach(o=>{const d=data[o.r];o.w.innerHTML=all.map((x,i)=>{const p=d.p[i];const bg=p===0?'#efebe4':'rgba(31,134,203,'+(0.2+p*.8).toFixed(2)+')';const first=i===0||all[i-1].slice(5,7)!==x.slice(5,7);const wdn=new Date(x+'T12:00:00').getDay();return '<div class="hcl" title="'+md(x)+' '+d.c[i]+'명" style="background:'+bg+';color:'+(p>.45?'#fff':'#3d3a33')+'"><span class="wd'+(wdn===6?' sat':wdn===0?' sun':'')+'">'+DAYS[wdn]+'</span><i class="'+(first?'m':'')+'">'+(first?(+x.slice(5,7))+'/':'')+(+x.slice(8))+'</i><b>'+Math.round(p*100)+'</b></div>'}).join('');o.cells=[...o.w.children]})};
  const lay=o=>{
   const W=o.w.clientWidth;const step=W/NC;const mid=o.e-(NC-1)/2;const ri=Math.round(o.e);if(ri!==o.lastInt){o.lastInt=ri;rollTick(.6)}
-  for(let i=0;i<N;i++){const c=o.cells[i];const u=(i-mid)/(NC/2);if(Math.abs(u)>1.03){c.style.display='none';continue}c.style.display='';const au=Math.abs(u);const sc=1-0.26*au*au;c.style.width=(step-3)+'px';c.style.transform='translateX('+((i-(o.e-(NC-1)))*step+1.5).toFixed(1)+'px) translateZ('+(-au*au*40).toFixed(1)+'px) scale('+sc.toFixed(3)+') rotateY('+(u*52).toFixed(1)+'deg)';c.style.opacity=Math.max(0.25,1-0.55*au*au*au).toFixed(2);c.style.zIndex=String(50-Math.round(au*20))}
+  for(let i=0;i<N;i++){const c=o.cells[i];const u=(i-mid)/(NC/2);if(Math.abs(u)>1.03){c.style.display='none';continue}c.style.display='';const au=Math.abs(u);c.style.width=(step-3)+'px';c.style.transform='translateX('+((i-(o.e-(NC-1)))*step+1.5).toFixed(1)+'px)';c.style.opacity=Math.max(0.6,1-0.4*au*au*au).toFixed(2);c.style.zIndex=String(50-Math.round(au*20))}
   const lab=box.querySelector('.hre[data-r="'+o.r+'"]');if(lab)lab.textContent='~ '+md(all[Math.max(0,Math.min(N-1,ri))])};
  const clamp=v=>Math.max(NC-1,Math.min(N-1,v));
  const tick=o=>{if(o.drag)return;if(o.target!==null){const d=o.target-o.e;o.e+=d*0.2;if(Math.abs(d)<0.004){o.e=o.target;o.target=null;lay(o);insight();return}}else{o.e=clamp(o.e+o.vel);o.vel*=0.93;if(Math.abs(o.vel)<0.004)o.target=Math.round(o.e)}lay(o);o.raf=requestAnimationFrame(()=>tick(o))};
