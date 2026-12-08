@@ -3728,7 +3728,7 @@ function bindSigGuess(root,s){
 }
 // ===== 말로 입력하기 (지시 보내기 창 공통) =====
 function vmicHtml(id){return '<div class="row" style="margin:0 0 8px;gap:10px;flex-wrap:nowrap"><button type="button" class="btn vmic" id="'+id+'">'+svg('mic')+'<span>말로 입력하기</span></button><span class="sub" style="font-size:12px">누르고 말한 뒤 한 번 더 누르면 멈춰요 글로 고쳐도 돼요</span></div>'}
-function vmicBind(root,id,ta){const b=root.querySelector('#'+id),el=root.querySelector('#'+ta);if(!b||!el)return;const lab=b.querySelector('span');b.onclick=()=>{const was=!!REC2;micInto(el,b,()=>{lab.textContent='말로 입력하기'});if(!was)lab.textContent='듣는 중 (누르면 멈춰요)'}}
+function vmicBind(root,id,ta){const b=root.querySelector('#'+id),el=root.querySelector('#'+ta);if(!b||!el)return;const lab=b.querySelector('span');b.onclick=()=>{const was=!!REC2;micInto(el,b,()=>{lab.textContent='말로 입력하기'});if(!was){lab.textContent='듣는 중 (누르면 멈춰요)';setTimeout(()=>{if(!REC2)lab.textContent='말로 입력하기'},1500)}}}
 // ===== 본사 시연판 브랜드: 스마트해법수학 BI 와 마스코트 글로리 (본사 글로리 2.0 그림) =====
 const GL_POSES=['wave','wink','curious','wow','happy','heart','cheer','pencil','book','walk','tablet','paw'];
 const GL_COMMON=[{t:'스마트해법수학과 함께해요',p:'paw'},{t:'아이를 먼저 아는 하루 만들어요',p:'wink'},{t:'기록은 제가 같이 챙길게요',p:'pencil'}];
