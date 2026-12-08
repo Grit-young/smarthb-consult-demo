@@ -877,7 +877,7 @@ aside.side{width:296px}
 .hwheel{perspective:none!important;min-height:108px!important}
 .hrn b{color:#3d3a33!important;font-size:17px!important}.hrn small{font-size:15px!important;color:#6f6a5b!important;font-weight:700!important}
 .hcols,.hcols span{color:#8a8576!important}
-.hcols,.hrow{grid-template-columns:100px minmax(0,1fr) 410px!important}.hrn small{white-space:nowrap!important;font-size:14.5px!important}.hcl{box-shadow:none!important;border:1px solid rgba(0,0,0,.05)}</style>
+.hcols,.hrow{grid-template-columns:100px minmax(0,1fr) 410px!important}.hrn small{white-space:nowrap!important;font-size:14.5px!important}.hcl{box-shadow:none!important;border:1px solid rgba(0,0,0,.05)}.sg-qi{grid-template-columns:48px 84px 1fr!important}.sg-qi b,.sg-tr b{font-variant-numeric:tabular-nums;white-space:nowrap}.sg-tr{grid-template-columns:48px 124px 1fr!important}.sg-svg{max-height:170px}.sg-head{font-size:17px!important}.sg-card{padding:16px 18px!important}.sg-qi .chip{white-space:nowrap;justify-self:start}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -3492,6 +3492,7 @@ function premiumDoc(P,T,period,AIR){
 }
 // ===== 신호 단계의 이유 여정 로드맵 (수강생 화면) =====
 const SG_ORD=['안정','관심','점검','집중','위험'];
+const sgD=ds=>String(ds).slice(5).replace('-','/');
 function sgKind(t){
  if(/퇴원|등원 거부/.test(t))return 'quit';
  if(/보고가 없어요|보고가 한 번도/.test(t))return 'obs';
@@ -3531,11 +3532,11 @@ function sgHist(s){
 }
 function sgJourney(s,hist){
  if(hist.length<2)return '<div class="sg-empty">기록이 더 쌓이면 이 아이의 단계 여정이 그려져요 (지금은 기록이 짧아요)</div>';
- const W=640,H=200,pl=58,pr=18,pt=14,pb=34;const n=hist.length;const x=i=>pl+(n===1?0:i/(n-1))*(W-pl-pr);const y=lv=>pt+(4-lv)/4*(H-pt-pb);
- const bands=SG_ORD.map((nm,i)=>'<rect x="'+pl+'" y="'+(y(i)-(H-pt-pb)/8).toFixed(1)+'" width="'+(W-pl-pr)+'" height="'+((H-pt-pb)/4).toFixed(1)+'" fill="'+LV[nm].c+'" opacity=".07"/><text x="'+(pl-8)+'" y="'+(y(i)+4).toFixed(1)+'" text-anchor="end" font-size="12" font-weight="800" fill="'+LV[nm].c+'">'+nm+'</text>').join('');
+ const W=760,H=150,pl=46,pr=16,pt=10,pb=26;const n=hist.length;const x=i=>pl+(n===1?0:i/(n-1))*(W-pl-pr);const y=lv=>pt+(4-lv)/4*(H-pt-pb);
+ const bands=SG_ORD.map((nm,i)=>'<rect x="'+pl+'" y="'+(y(i)-(H-pt-pb)/8).toFixed(1)+'" width="'+(W-pl-pr)+'" height="'+((H-pt-pb)/4).toFixed(1)+'" fill="'+LV[nm].c+'" opacity=".07"/><text x="'+(pl-8)+'" y="'+(y(i)+4).toFixed(1)+'" text-anchor="end" font-size="11" font-weight="800" fill="'+LV[nm].c+'">'+nm+'</text>').join('');
  let path='';hist.forEach((h,i)=>{path+=(i?' L ':'M ')+x(i).toFixed(1)+' '+y(h.i).toFixed(1)});
  const ords=S.orders.filter(o=>o.studentId===s.id);
- const dots=hist.map((h,i)=>{const L=LV[h.lv];const cur=i===n-1;return '<g><circle cx="'+x(i).toFixed(1)+'" cy="'+y(h.i).toFixed(1)+'" r="'+(cur?8:6)+'" fill="'+L.c+'" stroke="#fff" stroke-width="2.5">'+(cur?'<animate attributeName="r" values="8;10.5;8" dur="1.8s" repeatCount="indefinite"/>':'')+'</circle><text x="'+x(i).toFixed(1)+'" y="'+(H-pb+17)+'" text-anchor="middle" font-size="10.5" fill="#6f6a5b">'+md(h.ref).replace('월 ','/').replace('일','')+'</text></g>'}).join('');
+ const dots=hist.map((h,i)=>{const L=LV[h.lv];const cur=i===n-1;return '<g><circle cx="'+x(i).toFixed(1)+'" cy="'+y(h.i).toFixed(1)+'" r="'+(cur?7:5)+'" fill="'+L.c+'" stroke="#fff" stroke-width="2.5">'+(cur?'<animate attributeName="r" values="7;9;7" dur="1.8s" repeatCount="indefinite"/>':'')+'</circle><text x="'+x(i).toFixed(1)+'" y="'+(H-pb+17)+'" text-anchor="middle" font-size="10" fill="#6f6a5b">'+sgD(h.ref)+'</text></g>'}).join('');
  const marks=ords.map(o=>{let bi=0,bd=1e9;hist.forEach((h,i)=>{const d=Math.abs((new Date(o.date)-new Date(h.ref))/864e5);if(d<bd){bd=d;bi=i}});return bd<=7?'<g><path d="M'+x(bi).toFixed(1)+' '+(H-pb-8)+' l6 -10 l-12 0z" fill="#1f86cb"/></g>':''}).join('');
  return '<svg viewBox="0 0 '+W+' '+H+'" class="sg-svg">'+bands+'<path d="'+path+'" fill="none" stroke="#26231d" stroke-width="2.2" stroke-linejoin="round" opacity=".5"/>'+dots+marks+'</svg>';
 }
@@ -3560,7 +3561,7 @@ function sgStory(x,all){
  const recent=[...A.items].filter(i=>i.cat!=='learn').slice(-4).reverse();
  const catCl={weak:'c-weak',good:'c-good',hw:'c-hw',ask:'c-ask'};
  const evid='<div class="sg-evl">'+(x.why.length?x.why.slice(0,5).map(w=>'<div class="it '+(w[0]<0?'it-good':w[0]>=2?'it-weak':'it-hw')+'" style="margin:4px 0"><span class="chip '+(w[0]<0?'c-good':w[0]>=2?'c-weak':'c-hw')+'">'+(w[0]<0?'좋은 신호':w[0]>=2?'큰 신호':'작은 신호')+'</span><span>'+esc(w[1])+'</span></div>').join(''):'<div class="sub">특별한 신호가 없어요</div>')+'</div>'
-  +(recent.length?'<div class="sg-q"><div class="sg-qt">선생님이 남긴 기록 (근거)</div>'+recent.map(i=>'<div class="sg-qi"><b>'+md(i.date)+'</b><span class="chip '+(catCl[i.cat]||'c-note')+'">'+esc(CATS[i.cat]||'기록')+'</span><span>'+esc(prpClean(i.text))+'</span></div>').join('')+'</div>':'');
+  +(recent.length?'<div class="sg-q"><div class="sg-qt">선생님이 남긴 기록 (근거)</div>'+recent.map(i=>'<div class="sg-qi"><b>'+sgD(i.date)+'</b><span class="chip '+(catCl[i.cat]||'c-note')+'">'+esc(CATS[i.cat]||'기록')+'</span><span>'+esc(prpClean(i.text))+'</span></div>').join('')+'</div>':'');
  const chain=kinds.slice(0,3).map(o=>{const KK=SG_K[o.k];return '<div class="sg-ch"><div class="s1"><small>신호</small><b>'+esc(KK.lab)+'</b></div><i></i><div class="s2"><small>의미</small><p>'+esc(KK.mean(cn))+'</p></div><i></i><div class="s3"><small>이대로 두면</small><p>'+esc(KK.conseq)+'</p></div></div>'}).join('')||'<div class="sg-empty">지금은 특별한 신호가 없어요 꾸준히 이대로 유지해 주세요</div>';
  const pred=x.pred.length?'<div class="sg-pred"><b>미리 볼 것</b> '+x.pred.map(esc).join(' / ')+'</div>':'';
  // 여정
@@ -3568,7 +3569,7 @@ function sgStory(x,all){
  const ords=S.orders.filter(o=>o.studentId===s.id).sort((a,b)=>a.date.localeCompare(b.date));
  const lagTxt=trans.filter(t=>t.h.i>=2&&t.h.i>t.p.i).map(t=>{const o=ords.find(oo=>oo.date>=addDays(t.h.ref,-6));if(!o)return md(t.h.ref)+' '+SG_ORD[t.h.i]+' 단계로 올라간 뒤 아직 대응 기록이 없어요';const d=Math.round((new Date(o.date)-new Date(t.h.ref))/864e5);return md(t.h.ref)+' '+SG_ORD[t.h.i]+' 단계로 올라간 뒤 대응(지시)까지 '+Math.max(0,d)+'일 걸렸어요'});
  const stay=sgStayText(hist);
- const transHtml=trans.length?trans.slice(-4).reverse().map(t=>'<div class="sg-tr"><b>'+md(t.h.ref)+'</b><span class="mv"><em style="background:'+LV[t.p.lv].c+'">'+t.p.lv+'</em>→<em style="background:'+LV[t.h.lv].c+'">'+t.h.lv+'</em></span><span>'+esc(t.h.top)+'</span></div>').join(''):'<div class="sub">지금까지 단계가 바뀐 적이 없어요</div>';
+ const transHtml=trans.length?trans.slice(-4).reverse().map(t=>'<div class="sg-tr"><b>'+sgD(t.h.ref)+'</b><span class="mv"><em style="background:'+LV[t.p.lv].c+'">'+t.p.lv+'</em>→<em style="background:'+LV[t.h.lv].c+'">'+t.h.lv+'</em></span><span>'+esc(t.h.top)+'</span></div>').join(''):'<div class="sub">지금까지 단계가 바뀐 적이 없어요</div>';
  const dens='<div class="sg-dens"><b>관리 밀도</b> 이 아이에게 보낸 지도 요청 '+ords.length+'건 / 확인된 결과 '+ords.filter(o=>o.result).length+'건'+(lagTxt.length?'<ul>'+lagTxt.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+'<div class="sub" style="margin-top:4px">나중에 퇴원이나 휴원이 생기면 단계 변화와 대응 속도로 원인을 되짚어 볼 수 있어요</div></div>';
  // 로드맵
  const orderText=radarOrderText(x);const topA=x.topA;const help=topA&&AREA_HELP[topA]?AREA_HELP[topA]:null;
