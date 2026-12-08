@@ -759,6 +759,16 @@ aside.side{width:296px}
 .hsb{display:flex;gap:3px;height:9px;margin:8px 0 2px}.hsb i{display:block;border-radius:99px}.hsb i.ok{background:#2fa36b}.hsb i.flat{background:#6f8aa6}.hsb i.mid{background:#e8a21b}.hsb i.bad{background:#d8453f}
 .hsg ul{margin:0;padding-left:16px;display:grid;gap:3px;font-size:11.5px}
 @media(max-width:1250px){.hcols{display:none}.hrow{grid-template-columns:70px 1fr!important}.hri{grid-column:1/-1}.hsum{grid-template-columns:1fr 1fr}}
+
+.hrbtn{border:0;background:transparent;font:inherit;text-align:left;cursor:pointer;padding:4px 6px;border-radius:10px;transition:background .15s}.hrbtn:hover{background:#e6f2fc}.hrbtn b{text-decoration:underline;text-decoration-color:#9cc8ea;text-underline-offset:3px}
+.hfocus{animation:hfin .45s cubic-bezier(.2,.8,.2,1)}@keyframes hfin{from{opacity:0;transform:translateX(40px) scale(.97)}to{opacity:1;transform:none}}
+.hf-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.hf-back{border:1px solid #d9d2c0;background:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.hf-back:hover{background:#f1ede2}
+.hf-id{display:flex;gap:10px;align-items:center;flex:1}.hf-id b{font-size:18px;display:block}.hf-id small{color:#8a8576;font-size:12px}
+.hf-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.hf-svg{width:100%;height:auto;display:block}.hf-ct{font-weight:800;font-size:13.5px;margin-bottom:4px}.hf-ct small{font-weight:600;color:#8a8576;font-size:11.5px;margin-left:6px}
+.hf-tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}.hf-t{border-radius:13px;padding:10px 11px;background:#f4f1e8}.hf-t .l{font-size:11px;color:#6f6a5b;font-weight:700}.hf-t .b{font-size:22px;font-weight:800;line-height:1.2;margin:3px 0}.hf-t .s{font-size:11px;color:#6f6a5b;line-height:1.35}
+.hf-t.ok{background:#e0f3e8}.hf-t.ok .b{color:#1f7a4d}.hf-t.bad{background:#fde1df}.hf-t.bad .b{color:#c0352f}
+.hf-read{background:linear-gradient(180deg,#fbfaf6,#f3efe4);border-radius:14px;padding:13px 15px}.hf-rt{font-weight:800;font-size:13px;color:#1f6fb0;margin-bottom:6px}.hf-read ul,.hf-read ol{margin:0;padding-left:18px;display:grid;gap:5px;font-size:13px;line-height:1.55}.hf-read ol{font-weight:700}
+@media(max-width:1100px){.hf-grid{grid-template-columns:1fr}.hf-tiles{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -3117,7 +3127,7 @@ function bindDial(){
  const lay=()=>{
   const ci=Math.round(center);if(ci!==lastInt){lastInt=ci;rollTick(1)}
   items.forEach((b,i)=>{const o=i-center;if(Math.abs(o)>2.7){b.style.display='none';return}b.style.display='';const a=o*STEP*Math.PI/180;const c=Math.cos(a);b.style.transform='translate(-50%,-50%) translateX('+(R*Math.sin(a)).toFixed(1)+'px) scale('+(0.78+0.22*c).toFixed(3)+') rotateY('+(-o*STEP*0.85).toFixed(1)+'deg)';b.style.opacity=Math.max(0.42,c).toFixed(2);b.style.zIndex=String(100-Math.round(Math.abs(o)*10));b.classList.toggle('cur',Math.abs(o)<0.5)})};
- const settle=()=>{const idx=Math.round(center);clearTimeout(commitT);commitT=setTimeout(async()=>{if(ds[idx]&&ds[idx]!==V.dDate){V.dDate=ds[idx];V.hEnd=null;V.calSel=ds[idx];try{await loadRange(ds[idx])}catch(e){}if(V.view==='today')render()}},220)};
+ const settle=()=>{const idx=Math.round(center);clearTimeout(commitT);commitT=setTimeout(async()=>{if(ds[idx]&&ds[idx]!==V.dDate){V.dDate=ds[idx];V.hEnd=null;V.hFocus=null;V.calSel=ds[idx];try{await loadRange(ds[idx])}catch(e){}if(V.view==='today')render()}},220)};
  const tick=()=>{if(drag)return;
   if(target!==null){const d=target-center;center+=d*0.22;if(Math.abs(d)<0.004){center=target;target=null;lay();settle();return}}
   else{center=clamp(center+vel);vel*=0.92;if(Math.abs(vel)<0.005){target=Math.round(center)}}
@@ -3161,13 +3171,13 @@ function heatSpark(v,w,h,col){
  return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><polygon points="'+area+'" fill="'+col+'" opacity=".16"/><polyline points="'+line+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/><circle cx="'+l[0].toFixed(1)+'" cy="'+l[1].toFixed(1)+'" r="3" fill="'+col+'"/></svg>';
 }
 const HCOL={bad:'#d8453f',mid:'#e8a21b',ok:'#2fa36b',flat:'#6f8aa6'};
-function heatCard(days){
+function heatCard(days){if(V.hFocus!=null&&activeTeachers()[V.hFocus])return focusCard(V.hFocus);
  const all=heatDays();V._heat=all;if(!V.hEnd||!all.includes(V.hEnd))V.hEnd=V.dDate&&all.includes(V.dDate)?V.dDate:all[all.length-1];
  const rows=activeTeachers();
- return '<div class="card heatc"><div class="row" style="margin-bottom:10px"><h2 style="margin:0;flex:1">최근 4주 보고 비율</h2><button class="hsnd" id="hSnd">소리 '+(sndOn()?'켬':'끔')+'</button><button class="hsync" id="hSync">모든 줄 같은 날짜로</button></div><div class="hcols"><span>선생님</span><span>날짜별 보고 비율 (줄을 밀어 보세요)</span><span>이 숫자가 말하는 신호</span></div><div class="hrows" id="hrows">'+rows.map((t,r)=>'<div class="hrow"><div class="hrn"><b>'+esc(t.name.replace(' 선생님',''))+'</b><small class="hre" data-r="'+r+'"></small></div><div class="hwheel" data-r="'+r+'"></div><div class="hri" data-r="'+r+'"></div></div>').join('')+'</div><div class="hsum" id="hsum"></div></div>';
+ return '<div class="card heatc"><div class="row" style="margin-bottom:10px"><h2 style="margin:0;flex:1">최근 4주 보고 비율</h2><button class="hsnd" id="hSnd">소리 '+(sndOn()?'켬':'끔')+'</button><button class="hsync" id="hSync">모든 줄 같은 날짜로</button></div><div class="hcols"><span>선생님</span><span>날짜별 보고 비율 (줄을 밀어 보세요)</span><span>이 숫자가 말하는 신호</span></div><div class="hrows" id="hrows">'+rows.map((t,r)=>'<div class="hrow"><button class="hrn hrbtn" data-hf="'+r+'" title="이 선생님 흐름 자세히 보기"><b>'+esc(t.name.replace(' 선생님',''))+'</b><small class="hre" data-r="'+r+'"></small></button><div class="hwheel" data-r="'+r+'"></div><div class="hri" data-r="'+r+'"></div></div>').join('')+'</div><div class="hsum" id="hsum"></div></div>';
 }
 function bindHeat(){
- const box=document.getElementById('hrows');if(!box)return;const all=V._heat;const N=all.length;let data=heatData(all);const NC=20;
+ if(document.getElementById('hfocus')){bindFocus();return}const box=document.getElementById('hrows');if(!box)return;const all=V._heat;const N=all.length;let data=heatData(all);const NC=20;
  const wheels=[...box.querySelectorAll('.hwheel')];
  const R=wheels.map((w,r)=>({w,r,e:Math.max(NC-1,all.indexOf(V.hEnd)),vel:0,drag:false,lastX:0,target:null,raf:0,cells:[],lastInt:0}));R.forEach(o=>o.lastInt=Math.round(o.e));
  let focus=0;
@@ -3204,9 +3214,68 @@ function bindHeat(){
   o.w.addEventListener('wheel',e=>{e.preventDefault();focus=o.r;o.target=null;o.vel=0;o.e=clamp(o.e+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/60);lay(o);clearTimeout(o._wt);o._wt=setTimeout(()=>{o.target=Math.round(o.e);go(o)},90)},{passive:false});
  });
  build();R.forEach(lay);insight();
+ box.querySelectorAll('[data-hf]').forEach(b=>b.onclick=()=>{V.hFocus=+b.dataset.hf;V.hFocusEnd=Math.round(R[+b.dataset.hf].e);const y=scrollY;render();scrollTo(0,y)});
  const sy=document.getElementById('hSync');if(sy)sy.onclick=()=>{const t=Math.round(R[focus].e);R.forEach(o=>{o.target=t;o.vel=0;go(o)})};
  const sb=document.getElementById('hSnd');if(sb)sb.onclick=()=>{localStorage.setItem('cs_snd',sndOn()?'off':'on');sb.textContent='소리 '+(sndOn()?'켬':'끔');if(sndOn())rollTick(1.2)};
  loadRange(addDays(today(),-150)).then(()=>{if(V.view!=='today'||!document.getElementById('hrows'))return;data=heatData(all);build();R.forEach(lay);insight()}).catch(()=>{});
+}
+// ===== 선생님 한 분의 보고 흐름 (눌러서 들어가는 화면) =====
+function focusCard(r){
+ const t=activeTeachers()[r];const sp=V.hSpan||8;
+ return '<div class="card heatc hfocus" id="hfocus"><div class="hf-head"><button class="hf-back" id="hfBack">‹ 전체 선생님으로</button><div class="hf-id">'+av(t.name)+'<div><b>'+esc(t.name)+' 보고 흐름</b><small id="hfSub"></small></div></div><span id="hfChip"></span><div class="seg hf-seg">'+[4,8,12].map(n=>'<button data-hsp="'+n+'" class="'+(sp===n?'on':'')+'">'+n+'주</button>').join('')+'</div></div><div class="hf-body" id="hfBody"><div class="empty">불러오는 중이에요</div></div></div>';
+}
+function mondayOf(ds){const d=new Date(ds+'T12:00:00');const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return d.toISOString().slice(0,10)}
+function focusData(r){
+ const all=heatDays();const N=all.length;const d=heatData(all)[r];const e=Math.max(0,Math.min(N-1,V.hFocusEnd!=null?V.hFocusEnd:N-1));const sp=V.hSpan||8;
+ const keys=[];for(let i=e;i>=0;i--){const k=mondayOf(all[i]);if(!keys.includes(k)){if(keys.length>=sp)break;keys.push(k)}}keys.reverse();
+ const t=d.t;const weeks=keys.map(k=>{const idx=[];all.forEach((x,i)=>{if(i<=e&&mondayOf(x)===k)idx.push(i)});const ps=idx.map(i=>d.p[i]*100);const avg=ps.reduce((a,b)=>a+b,0)/Math.max(1,ps.length);const cnt=idx.reduce((s,i)=>s+d.c[i],0);const act=ps.filter(x=>x>0).length;
+  let items=0;S.records.forEach(rc=>{if(rc.teacherId===t.id&&mondayOf(rc.date)===k&&rc.date<=all[e])items+=(rc.items||[]).length});return {k,idx,avg,cnt,act,n:ps.length,items}});
+ const days=[];weeks.forEach(w=>w.idx.forEach(i=>days.push({i,date:all[i],v:d.p[i]*100})));
+ return {all,d,e,weeks,days,t};
+}
+function focusDraw(r){
+ const F=focusData(r);const {weeks,days,t,d,e,all}=F;const body=document.getElementById('hfBody');if(!body)return;
+ const W=640,H=210,pad={l:34,r:10,t:18,b:40};const mx=Math.max(40,...weeks.map(w=>w.avg))*1.15;const bw=(W-pad.l-pad.r)/Math.max(1,weeks.length);
+ const y=v=>H-pad.b-(v/mx)*(H-pad.t-pad.b);
+ const bars=weeks.map((w,i)=>{const x=pad.l+i*bw+bw*0.18;const h=(H-pad.b)-y(w.avg);const prev=i?weeks[i-1].avg:null;const dl=prev==null?null:w.avg-prev;const col=dl==null?'#6f8aa6':dl>=3?'#2fa36b':dl<=-3?'#d8453f':'#6f8aa6';const last=i===weeks.length-1;
+  return '<g><rect x="'+x.toFixed(1)+'" y="'+y(w.avg).toFixed(1)+'" width="'+(bw*0.64).toFixed(1)+'" height="'+Math.max(2,h).toFixed(1)+'" rx="7" fill="'+col+'" opacity="'+(last?1:.82)+'"><animate attributeName="height" from="0" to="'+Math.max(2,h).toFixed(1)+'" dur=".6s" fill="freeze"/><animate attributeName="y" from="'+(H-pad.b)+'" to="'+y(w.avg).toFixed(1)+'" dur=".6s" fill="freeze"/></rect><text x="'+(x+bw*0.32).toFixed(1)+'" y="'+(y(w.avg)-5).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#26231d">'+Math.round(w.avg)+'</text>'+(dl!=null?'<text x="'+(x+bw*0.32).toFixed(1)+'" y="'+(H-pad.b+14)+'" text-anchor="middle" font-size="10" font-weight="800" fill="'+col+'">'+(dl>=0?'+':'')+Math.round(dl)+'</text>':'')+'<text x="'+(x+bw*0.32).toFixed(1)+'" y="'+(H-pad.b+28)+'" text-anchor="middle" font-size="9.5" fill="#8a8576">'+md(w.k).replace('월 ','/').replace('일','')+'</text></g>'}).join('');
+ const pts=weeks.map((w,i)=>[pad.l+i*bw+bw*0.5,y(w.avg)]);const trendLine=pts.length>1?'<polyline points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="#1f2a44" stroke-width="2" stroke-dasharray="5 4" opacity=".55"/>':'';
+ const grid=[0,0.5,1].map(f=>{const v=mx*f/1.15;return '<line x1="'+pad.l+'" x2="'+(W-pad.r)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" stroke="#ece6d6"/><text x="'+(pad.l-6)+'" y="'+(y(v)+3).toFixed(1)+'" text-anchor="end" font-size="9.5" fill="#a8a293">'+Math.round(v)+'</text>'}).join('');
+ const chart1='<svg viewBox="0 0 '+W+' '+H+'" class="hf-svg">'+grid+bars+trendLine+'</svg>';
+ // 일별 흐름
+ const DH=110,dw=W-pad.l-pad.r,dn=Math.max(1,days.length-1);const dmx=Math.max(40,...days.map(x=>x.v))*1.1;const dy=v=>DH-12-(v/dmx)*(DH-24);
+ const dp=days.map((x,i)=>[pad.l+(i/dn)*dw,dy(x.v)]);const ma=days.map((x,i)=>{const s=days.slice(Math.max(0,i-4),i+1);return s.reduce((a,b)=>a+b.v,0)/s.length});const mp=ma.map((v,i)=>[pad.l+(i/dn)*dw,dy(v)]);
+ let runs='';let st=-1;days.forEach((x,i)=>{if(x.v===0&&st<0)st=i;if((x.v>0||i===days.length-1)&&st>=0){const en=x.v===0?i:i-1;if(en-st+1>=3){runs+='<rect x="'+(pad.l+(st/dn)*dw-3).toFixed(1)+'" y="8" width="'+(((en-st)/dn)*dw+6).toFixed(1)+'" height="'+(DH-20)+'" rx="6" fill="#d8453f" opacity=".12"/>'}st=-1}});
+ const chart2='<svg viewBox="0 0 '+W+' '+DH+'" class="hf-svg">'+runs+'<polygon points="'+pad.l+','+(DH-12)+' '+dp.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+' '+(W-pad.r)+','+(DH-12)+'" fill="#1f86cb" opacity=".13"/><polyline points="'+dp.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="#1f86cb" stroke-width="1.6" opacity=".6"/><polyline points="'+mp.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="#e8743b" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+ // 증감 타일
+ const L=weeks[weeks.length-1],P1=weeks[weeks.length-2],F0=weeks[0];const dd=(a,b)=>a==null||b==null?null:a-b;
+ const tile=(lab,big,sub,d,goodUp)=>{const cl=d==null?'flat':(goodUp?d>=3:d<=-3)?'ok':(goodUp?d<=-3:d>=3)?'bad':'flat';return '<div class="hf-t '+cl+'"><div class="l">'+lab+'</div><div class="b">'+big+'</div><div class="s">'+sub+'</div></div>'};
+ const dW=dd(L.avg,P1&&P1.avg),dS=dd(L.avg,F0.avg);const itDiff=P1?L.items-P1.items:null;
+ let mzAll=0,cur=0;days.forEach(x=>{if(x.v===0){cur++;mzAll=Math.max(mzAll,cur)}else cur=0});const act=days.filter(x=>x.v>0).length;
+ const tiles='<div class="hf-tiles">'+tile('이번 주 평균 보고 비율',Math.round(L.avg)+'%',P1?'지난 주 대비 '+(dW>=0?'+':'')+Math.round(dW)+'%p':'비교할 지난 주가 없어요',dW,true)+tile('기간 처음 대비',(dS>=0?'+':'')+Math.round(dS||0)+'%p',weeks.length+'주 동안의 변화',dS,true)+tile('보고한 날',act+'/'+days.length+'일','보고가 있었던 날',null,true)+tile('가장 긴 공백',mzAll+'일','연속으로 보고가 없던 기간',mzAll>=4?mzAll:0,false)+tile('올린 기록 줄 수',L.items+'줄',P1?'지난 주 '+P1.items+'줄 ('+(itDiff>=0?'+':'')+itDiff+')':'이번 주 기록',itDiff,true)+'</div>';
+ // 해석
+ const xs=weeks.map((w,i)=>i),ys=weeks.map(w=>w.avg);const mxx=xs.reduce((a,b)=>a+b,0)/xs.length,myy=ys.reduce((a,b)=>a+b,0)/ys.length;let nu=0,de=0;xs.forEach((x,i)=>{nu+=(x-mxx)*(ys[i]-myy);de+=(x-mxx)*(x-mxx)});const slope=de?nu/de:0;
+ const best=weeks.slice().sort((a,b)=>b.avg-a.avg)[0],worst=weeks.slice().sort((a,b)=>a.avg-b.avg)[0];
+ const sg=heatSignal(heatStat(d,e));const wkAvg=ys.reduce((a,b)=>a+b,0)/ys.length;
+ const lines=[];
+ lines.push(weeks.length+'주 평균은 '+Math.round(wkAvg)+'%이고 가장 높았던 주는 '+md(best.k)+' 주('+Math.round(best.avg)+'%) 가장 낮았던 주는 '+md(worst.k)+' 주('+Math.round(worst.avg)+'%)예요');
+ lines.push(Math.abs(slope)<2?'주마다 큰 오르내림 없이 비슷해요':(slope>0?'주마다 평균 '+slope.toFixed(1)+'%p씩 오르고 있어요 (좋아지는 흐름)':'주마다 평균 '+(-slope).toFixed(1)+'%p씩 줄고 있어요 (주의 신호)'));
+ if(mzAll>=3)lines.push('보고 없는 날이 최대 '+mzAll+'일 이어졌어요 공백 기간에 무슨 일이 있었는지 확인해 볼 만해요');
+ if(itDiff!=null&&Math.abs(itDiff)>=5)lines.push('기록 줄 수가 지난 주보다 '+(itDiff>0?'늘었어요':'줄었어요')+' ('+(itDiff>0?'+':'')+itDiff+'줄) 보고의 양과 자세함이 '+(itDiff>0?'올라가는 중이에요':'내려가는 중이에요 (추정)'));
+ const acts=[];acts.push(sg.a);
+ if(slope<=-3)acts.push('이번 주 안에 10분 면담으로 "요즘 가장 힘든 점"을 먼저 들어 주세요');
+ if(slope>=3)acts.push('무엇이 달라졌는지 물어 방법을 학원 표준으로 정리해 주세요');
+ if(mzAll>=4)acts.push('공백이 있던 날의 수업과 결근 여부를 달력에서 확인하세요');
+ if(acts.length<2)acts.push('다음 달 목표 하나를 선생님이 직접 정하게 해 보세요');
+ document.getElementById('hfSub').textContent=md(all[Math.max(0,e-weeks.reduce((s,w)=>s+w.n,0)+1)])+' ~ '+md(all[e])+' ('+weeks.length+'주)';
+ document.getElementById('hfChip').innerHTML='<span class="hch" style="background:'+HCOL[sg.cl]+'">'+sg.label+'</span>';
+ body.innerHTML='<div class="hf-grid"><div class="hf-left"><div class="hf-ct">주별 평균 보고 비율 <small>막대 아래 숫자는 지난 주 대비 변화(%p) / 점선은 흐름</small></div>'+chart1+'<div class="hf-ct" style="margin-top:6px">날짜별 흐름 <small>주황 선은 5일 평균 / 붉은 띠는 3일 이상 보고 없음</small></div>'+chart2+'</div><div class="hf-right">'+tiles+'<div class="hf-read"><div class="hf-rt">이렇게 읽어요</div><ul>'+lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="hf-rt" style="margin-top:12px">원장님이 할 일</div><ol>'+acts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div></div></div>';
+}
+function bindFocus(){
+ const r=V.hFocus;const back=document.getElementById('hfBack');if(back)back.onclick=()=>{V.hFocus=null;V.hFocusEnd=null;const y=scrollY;render();scrollTo(0,y)};
+ document.querySelectorAll('[data-hsp]').forEach(b=>b.onclick=()=>{V.hSpan=+b.dataset.hsp;const y=scrollY;render();scrollTo(0,y)});
+ rollTick(1);focusDraw(r);
+ loadRange(addDays(today(),-150)).then(()=>{if(document.getElementById('hfocus'))focusDraw(r)}).catch(()=>{});
 }
 // ===== 본사 시연판 브랜드: 스마트해법수학 BI 와 마스코트 글로리 (본사 글로리 2.0 그림) =====
 const GL_POSES=['wave','wink','curious','wow','happy','heart','cheer','pencil','book','walk','tablet','paw'];
