@@ -885,7 +885,7 @@ aside.side{width:296px}
 .hban small{display:block;font-size:11.5px;font-weight:800;color:#8a8576;margin-bottom:3px}.hb-v b{font-size:21px;display:block;color:#26231d;margin-bottom:4px}.hban.bad .hb-v b{color:#c0352f}.hban.mid .hb-v b{color:#a06a00}.hban.ok .hb-v b{color:#1f7a4d}.hban p{margin:2px 0;font-size:13px;line-height:1.55}.hb-a{font-weight:800}
 .hb-r ol{margin:0;padding-left:18px;display:grid;gap:3px;font-size:12.5px;line-height:1.5}
 .hleg{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;color:#6f6a5b;flex-wrap:wrap}.hleg span{font-weight:800;color:#26231d}.hleg .lgb{width:130px;height:10px;border-radius:99px;background:linear-gradient(90deg,#efebe4,rgba(31,134,203,.25),rgba(31,134,203,1))}.hleg i{font-style:normal}.hleg em{font-style:normal;margin-left:10px;color:#8a8576}
-@media(max-width:1250px){.hban{grid-template-columns:1fr}}</style>
+@media(max-width:1250px){.hban{grid-template-columns:1fr}}.lvall{font-size:13px;padding:7px 10px;border-radius:99px;border:1px solid #cfc8b4;background:#fff;max-width:230px}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -2832,7 +2832,7 @@ function drawLive(){
  const row=n=>{
   const s=n.studentId?stu(n.studentId):null;const k=n.kind||'note';
   const nameHtml=n.general&&!s?'<span class="lvnm all">수업 전반</span>':s?'<button class="lvnm" data-ledit="'+n.id+'">'+esc(callName(s.name))+'</button>'+(n.inh?'<span class="sub">앞 이름 이어서</span>':''):'<button class="lvnm none" data-ledit="'+n.id+'">누구 이야기인가요</button>';
-  const pick=(LIVE.edit===n.id||!s)&&!(n.general&&!s)?'<div class="lvchips">'+kids.slice(0,24).map(x=>'<button class="chipb" data-lsid="'+n.id+'|'+x.id+'">'+esc(callName(x.name))+'</button>').join('')+'<button class="chipb alt" data-lsid="'+n.id+'|__all">수업 전반</button></div>':'';
+  const pick=(LIVE.edit===n.id||!s)&&!(n.general&&!s)?'<div class="lvchips">'+kids.slice(0,24).map(x=>'<button class="chipb" data-lsid="'+n.id+'|'+x.id+'">'+esc(callName(x.name))+'</button>').join('')+'<button class="chipb alt" data-lsid="'+n.id+'|__all">수업 전반</button>'+(kids.length>24?'<select class="lvall" data-lpick="'+n.id+'"><option value="">다른 아이 찾기 ('+kids.length+'명)</option>'+kids.map(x=>'<option value="'+x.id+'">'+esc(x.name)+' '+esc(x.grade||'')+(isOwner()&&x.teacherId&&tch(x.teacherId)?' / '+esc(tch(x.teacherId).name)+' 반':'')+'</option>').join('')+'</select>':'')+'</div>':'';
   const guide=(k==='weak'||k==='attitude'||k==='hw')&&s?
    '<div class="lvq"><span>왜 그런가요</span>'+CAUSE.map(c=>'<button class="chipb sm '+(n.cause===c?'on':'')+'" data-lc="'+n.id+'|'+c+'">'+c+'</button>').join('')+'</div>'+
    '<div class="lvq"><span>어떻게 했나요</span>'+ACT.map(c=>'<button class="chipb sm '+(n.act===c?'on':'')+'" data-la="'+n.id+'|'+c+'">'+c+'</button>').join('')+'</div>':'';
@@ -2848,7 +2848,7 @@ function drawLive(){
  d.innerHTML='<div class="lvTop"><div><b>음성 모드</b><div class="sub">화면을 안 봐도 돼요 말만 하세요 "화면"이라고 말하면 돌아가요</div></div><div class="seg"><button id="lvEnd">화면 모드</button><button class="on">음성 모드</button></div></div>'+
   '<div class="lvMid"><button class="lvBig '+(LIVE.rec?'on':'')+'" id="lvBig">'+svg('mic')+'<span>'+(LIVE.rec?'듣는 중':'듣기 시작')+'</span></button><div class="lvSt" id="lvSt"></div>'+(LIVE.msg?'<div class="lvMsg">'+esc(LIVE.msg)+'</div>':'')+
   '<div class="lvIn"><input id="lvTx" placeholder="말하기 어려우면 여기에 적어도 돼요"><button class="btn" id="lvAdd">남기기</button></div></div>'+
-  '<div class="lvGuide"><b>이렇게 말하면 좋아요</b> 누가 + 무엇이 + 어떻게 했는지<br>'+ex.map(esc).join('<br>')+'</div>'+
+  '<div class="lvGuide"><b>이렇게 말하면 좋아요</b> 누가 + 무엇이 + 어떻게 했는지'+(isOwner()?'<br><b style="color:#1f6fb0">반을 가리지 않고 학원 전체 '+kids.length+'명 중에서 이름을 말하면 그 아이에게 바로 저장돼요</b>':'')+'<br>'+ex.map(esc).join('<br>')+'</div>'+
   '<div class="lvList">'+(items.length?'<div class="sub" style="margin:0 2px 6px">방금 남긴 말 '+items.length+'건 / 이름과 종류는 자동으로 붙였어요</div>'+items.slice(0,10).map(row).join(''):'')+'</div>'+
   '<div class="lvFoot"><label class="sub"><input type="checkbox" id="lvAuto" '+(localStorage.getItem('cs_live')==='1'?'checked':'')+'> 앱을 열 때 음성 모드로 바로 시작 (끄면 화면 모드로 시작)</label></div>';
  lvStatus();
@@ -2862,6 +2862,7 @@ function drawLive(){
  d.querySelectorAll('[data-lundo]').forEach(b=>b.onclick=async()=>{const id=b.dataset.lundo;const n=S.notes.find(x=>x.id===id);if(n)n.hidden=true;drawLive();try{await updateDoc(dref('notes',id),{hidden:true})}catch(e){}});
  const upd=async(id,f)=>{const n=S.notes.find(x=>x.id===id);if(n)Object.assign(n,f);drawLive();try{await updateDoc(dref('notes',id),f)}catch(e){}};
  d.querySelectorAll('[data-lsid]').forEach(b=>b.onclick=()=>{const [id,to]=b.dataset.lsid.split('|');LIVE.edit='';if(to==='__all'){const n=S.notes.find(x=>x.id===id);if(n){V.dnGen=(V.dnGen||[]).concat(n.text)}upd(id,{hidden:true,general:true})}else{LIVE.last={sid:to,at:Date.now()};upd(id,{studentId:to,inh:false})}});
+ d.querySelectorAll('[data-lpick]').forEach(el=>el.onchange=()=>{if(!el.value)return;LIVE.edit='';LIVE.last={sid:el.value,at:Date.now()};upd(el.dataset.lpick,{studentId:el.value,inh:false})});
  d.querySelectorAll('[data-lun]').forEach(el=>el.onchange=()=>{if(el.value)upd(el.dataset.lun,{unit:el.value})});
  d.querySelectorAll('[data-lsg]').forEach(b=>b.onclick=()=>{const [id,code]=b.dataset.lsg.split('|');const n=S.notes.find(x=>x.id===id);if(!n)return;let arr=(n.sig||[]).slice();if(arr.some(y=>y.code===code))arr=arr.filter(y=>y.code!==code);else{const f=sigFind(code);if(f)arr.push({code:f.code,name:f.name,type:f.type,unit:f.unit,k:n.kind==='good'?'good':'weak'})}upd(id,{sig:arr,unit:(arr[0]&&sigFind(arr[0].code)||{}).uc||n.unit||''})});
  d.querySelectorAll('[data-lc]').forEach(b=>b.onclick=()=>{const [id,v]=b.dataset.lc.split('|');const n=S.notes.find(x=>x.id===id);upd(id,{cause:n&&n.cause===v?'':v})});
