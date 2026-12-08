@@ -769,7 +769,20 @@ aside.side{width:296px}
 .hf-t.ok{background:#e0f3e8}.hf-t.ok .b{color:#1f7a4d}.hf-t.bad{background:#fde1df}.hf-t.bad .b{color:#c0352f}
 .hf-read{background:linear-gradient(180deg,#fbfaf6,#f3efe4);border-radius:14px;padding:13px 15px}.hf-rt{font-weight:800;font-size:13px;color:#1f6fb0;margin-bottom:6px}.hf-read ul,.hf-read ol{margin:0;padding-left:18px;display:grid;gap:5px;font-size:13px;line-height:1.55}.hf-read ol{font-weight:700}
 @media(max-width:1100px){.hf-grid{grid-template-columns:1fr}.hf-tiles{grid-template-columns:1fr 1fr}}
-.lmslink{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 2px 0;padding:9px 10px;border-radius:12px;background:linear-gradient(180deg,#2d94dc,#1f78bb);color:#fff!important;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 6px 14px -8px rgba(31,134,203,.9),0 1px 0 rgba(255,255,255,.35) inset}.lmslink:hover{filter:brightness(1.08)}.lmslink i{font-style:normal;font-size:14px}.lmslink.lg{display:inline-flex;margin:0 0 18px;padding:10px 18px}@media(max-width:860px){aside.side .lmslink{display:none}}</style>
+.lmslink{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 2px 0;padding:9px 10px;border-radius:12px;background:linear-gradient(180deg,#2d94dc,#1f78bb);color:#fff!important;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 6px 14px -8px rgba(31,134,203,.9),0 1px 0 rgba(255,255,255,.35) inset}.lmslink:hover{filter:brightness(1.08)}.lmslink i{font-style:normal;font-size:14px}.lmslink.lg{display:inline-flex;margin:0 0 18px;padding:10px 18px}@media(max-width:860px){aside.side .lmslink{display:none}}
+.hrow{gap:12px!important;grid-template-columns:70px minmax(0,1fr) 440px!important}.hrows{gap:6px!important}.hcols{grid-template-columns:70px minmax(0,1fr) 440px!important}
+.hwheel{height:auto!important;min-height:92px;align-self:stretch!important}.hcl{top:7px!important;bottom:7px!important;height:auto!important}.hcl i{font-size:10px!important}.hcl b{font-size:14px!important}
+.hri{min-height:92px;padding:10px 16px!important;grid-template-columns:104px 1fr!important}.hit p{font-size:12.5px!important;line-height:1.5!important}.hit .hch{font-size:12px!important;padding:3px 11px!important}.hsp small{font-size:11.5px!important}
+.hsel{margin-right:8px}.hsel button{padding:5px 11px;font-size:12.5px}
+.hcmp{margin-top:14px}.hcmp-in{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.hcmp-l,.hcmp-r{background:linear-gradient(180deg,#fbfaf6,#f3efe4);border-radius:14px;padding:14px 16px}.hcmp-r ul,.hcmp-r ol{margin:0;padding-left:18px;display:grid;gap:5px;font-size:12.5px;line-height:1.55}.hcmp-r ol{font-weight:700}
+.hcb{display:grid;grid-template-columns:44px 1fr 38px 78px 78px;gap:8px;align-items:center;margin:7px 0;font-size:12.5px}.hcn{font-weight:800}.hcbar{height:12px;background:#e6e0d1;border-radius:99px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}.hcbar i{display:block;height:100%;border-radius:99px}.hcv{font-weight:800;text-align:right}.hca b{font-size:11.5px;color:#6f6a5b}.hca b.up{color:#1f7a4d}.hca b.dn{color:#c0352f}
+.hf-detail{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.hf-dp{background:linear-gradient(180deg,#fbfaf6,#f3efe4);border-radius:14px;padding:13px 15px;min-height:130px}.hf-dp .hst{font-size:12px;font-weight:800;color:#1f6fb0;margin-bottom:8px}
+.hcb2{display:grid;grid-template-columns:62px 1fr 36px;gap:8px;align-items:center;margin:7px 0;font-size:12.5px}.hcb2 b{text-align:right}
+.hwd{display:flex;gap:8px;align-items:flex-end;height:90px}.hwd>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px}.hwd i{display:block;width:100%;background:linear-gradient(180deg,#43a5e6,#1f86cb);border-radius:6px 6px 3px 3px}.hwd b{font-size:11px}.hwd span{font-size:11px;color:#8a8576}
+.hf-grid{grid-template-columns:1.4fr 1fr!important}
+@media(max-width:1250px){.hcmp-in,.hf-detail{grid-template-columns:1fr 1fr}.hcb{grid-template-columns:44px 1fr 38px}.hcb .hca,.hcb .hch{display:none}}
+@media(max-width:900px){.hcmp-in,.hf-detail{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -3174,7 +3187,7 @@ const HCOL={bad:'#d8453f',mid:'#e8a21b',ok:'#2fa36b',flat:'#6f8aa6'};
 function heatCard(days){if(V.hFocus!=null&&activeTeachers()[V.hFocus])return focusCard(V.hFocus);
  const all=heatDays();V._heat=all;if(!V.hEnd||!all.includes(V.hEnd))V.hEnd=V.dDate&&all.includes(V.dDate)?V.dDate:all[all.length-1];
  const rows=activeTeachers();
- return '<div class="card heatc"><div class="row" style="margin-bottom:10px"><h2 style="margin:0;flex:1">최근 4주 보고 비율</h2><button class="hsnd" id="hSnd">소리 '+(sndOn()?'켬':'끔')+'</button><button class="hsync" id="hSync">모든 줄 같은 날짜로</button></div><div class="hcols"><span>선생님</span><span>날짜별 보고 비율 (줄을 밀어 보세요)</span><span>이 숫자가 말하는 신호</span></div><div class="hrows" id="hrows">'+rows.map((t,r)=>'<div class="hrow"><button class="hrn hrbtn" data-hf="'+r+'" title="이 선생님 흐름 자세히 보기"><b>'+esc(t.name.replace(' 선생님',''))+'</b><small class="hre" data-r="'+r+'"></small></button><div class="hwheel" data-r="'+r+'"></div><div class="hri" data-r="'+r+'"></div></div>').join('')+'</div><div class="hsum" id="hsum"></div></div>';
+ return '<div class="card heatc"><div class="row" style="margin-bottom:10px"><h2 style="margin:0;flex:1">최근 4주 보고 비율</h2>'+hSelHtml()+'<button class="hsnd" id="hSnd">소리 '+(sndOn()?'켬':'끔')+'</button><button class="hsync" id="hSync">모든 줄 같은 날짜로</button></div><div class="hcols"><span>선생님</span><span>날짜별 보고 비율 (줄을 밀어 보세요)</span><span>이 숫자가 말하는 신호</span></div><div class="hrows" id="hrows">'+rows.map((t,r)=>'<div class="hrow"><button class="hrn hrbtn" data-hf="'+r+'" title="이 선생님 흐름 자세히 보기"><b>'+esc(t.name.replace(' 선생님',''))+'</b><small class="hre" data-r="'+r+'"></small></button><div class="hwheel" data-r="'+r+'"></div><div class="hri" data-r="'+r+'"></div></div>').join('')+'</div><div class="hsum" id="hsum"></div><div class="hcmp" id="hcmp"></div></div>';
 }
 function bindHeat(){
  if(document.getElementById('hfocus')){bindFocus();return}const box=document.getElementById('hrows');if(!box)return;const all=V._heat;const N=all.length;let data=heatData(all);const NC=20;
@@ -3192,6 +3205,7 @@ function bindHeat(){
   const best=R.map((o,i)=>({o,sg:sgs[i],st:sts[i]})).sort((a,b)=>b.st.avg-a.st.avg)[0];
   const tn=o=>data[o.o.r].t.name.replace(' 선생님','');
   const cnt=k=>sgs.filter(x=>x.cl===k).length;
+  V._rowE=R.map(o=>Math.round(o.e));const cp=document.getElementById('hcmp');if(cp)cp.innerHTML=heatCompare(sts,sgs,all,data);
   const sm=document.getElementById('hsum');if(sm)sm.innerHTML=
    '<div class="hs hs1"><div class="hst">학원 전체 한눈에</div><div class="hsn"><b>'+Math.round(acad)+'<small>%</small></b><span>평균 보고 비율</span></div><div class="hsb"><i class="ok" style="flex:'+Math.max(cnt('ok'),0.01)+'"></i><i class="flat" style="flex:'+Math.max(cnt('flat'),0.01)+'"></i><i class="mid" style="flex:'+Math.max(cnt('mid'),0.01)+'"></i><i class="bad" style="flex:'+Math.max(cnt('bad'),0.01)+'"></i></div><p>좋음 '+cnt('ok')+' 보통 '+cnt('flat')+' 주의 '+cnt('mid')+' 위험 '+cnt('bad')+'</p></div>'
    +'<div class="hs"><div class="hst">먼저 볼 선생님</div><p class="hsbig">'+esc(tn(worst))+' <span class="hch" style="background:'+HCOL[worst.sg.cl]+'">'+worst.sg.label+'</span></p><p>'+esc(worst.sg.t)+'</p><p class="hia">'+esc(worst.sg.a)+'</p></div>'
@@ -3213,7 +3227,7 @@ function bindHeat(){
   const up=()=>{if(!o.drag)return;o.drag=false;go(o)};o.w.addEventListener('pointerup',up);o.w.addEventListener('pointercancel',up);
   o.w.addEventListener('wheel',e=>{e.preventDefault();focus=o.r;o.target=null;o.vel=0;o.e=clamp(o.e+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/60);lay(o);clearTimeout(o._wt);o._wt=setTimeout(()=>{o.target=Math.round(o.e);go(o)},90)},{passive:false});
  });
- build();R.forEach(lay);insight();
+ build();R.forEach(lay);insight();bindHsel();
  box.querySelectorAll('[data-hf]').forEach(b=>b.onclick=()=>{V.hFocus=+b.dataset.hf;V.hFocusEnd=Math.round(R[+b.dataset.hf].e);const y=scrollY;render();scrollTo(0,y)});
  const sy=document.getElementById('hSync');if(sy)sy.onclick=()=>{const t=Math.round(R[focus].e);R.forEach(o=>{o.target=t;o.vel=0;go(o)})};
  const sb=document.getElementById('hSnd');if(sb)sb.onclick=()=>{localStorage.setItem('cs_snd',sndOn()?'off':'on');sb.textContent='소리 '+(sndOn()?'켬':'끔');if(sndOn())rollTick(1.2)};
@@ -3222,7 +3236,7 @@ function bindHeat(){
 // ===== 선생님 한 분의 보고 흐름 (눌러서 들어가는 화면) =====
 function focusCard(r){
  const t=activeTeachers()[r];const sp=V.hSpan||4;
- return '<div class="card heatc hfocus" id="hfocus"><div class="hf-head"><button class="hf-back" id="hfBack">‹ 전체 선생님으로</button><div class="hf-id">'+av(t.name)+'<div><b>'+esc(t.name)+' 보고 흐름</b><small id="hfSub"></small></div></div><span id="hfChip"></span><div class="seg hf-seg">'+[4,8,12].map(n=>'<button data-hsp="'+n+'" class="'+(sp===n?'on':'')+'">'+n+'주</button>').join('')+'</div></div><div class="hf-body" id="hfBody"><div class="empty">불러오는 중이에요</div></div></div>';
+ return '<div class="card heatc hfocus" id="hfocus"><div class="hf-head">'+hSelHtml()+'<div class="hf-id">'+av(t.name)+'<div><b>'+esc(t.name)+' 보고 흐름</b><small id="hfSub"></small></div></div><span id="hfChip"></span><div class="seg hf-seg">'+[4,8,12].map(n=>'<button data-hsp="'+n+'" class="'+(sp===n?'on':'')+'">'+n+'주</button>').join('')+'</div></div><div class="hf-body" id="hfBody"><div class="empty">불러오는 중이에요</div></div></div>';
 }
 function mondayOf(ds){const d=new Date(ds+'T12:00:00');const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return d.toISOString().slice(0,10)}
 function focusData(r){
@@ -3269,13 +3283,50 @@ function focusDraw(r){
  if(acts.length<2)acts.push('다음 달 목표 하나를 선생님이 직접 정하게 해 보세요');
  document.getElementById('hfSub').textContent=md(all[Math.max(0,e-weeks.reduce((s,w)=>s+w.n,0)+1)])+' ~ '+md(all[e])+' ('+weeks.length+'주)';
  document.getElementById('hfChip').innerHTML='<span class="hch" style="background:'+HCOL[sg.cl]+'">'+sg.label+'</span>';
- body.innerHTML='<div class="hf-grid"><div class="hf-left"><div class="hf-ct">주별 평균 보고 비율 <small>막대 아래 숫자는 지난 주 대비 변화(%p) / 점선은 흐름</small></div>'+chart1+'<div class="hf-ct" style="margin-top:6px">날짜별 흐름 <small>주황 선은 5일 평균 / 붉은 띠는 3일 이상 보고 없음</small></div>'+chart2+'</div><div class="hf-right">'+tiles+'<div class="hf-read"><div class="hf-rt">이렇게 읽어요</div><ul>'+lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="hf-rt" style="margin-top:12px">원장님이 할 일</div><ol>'+acts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div></div></div>';
+ body.innerHTML='<div class="hf-grid"><div class="hf-left"><div class="hf-ct">주별 평균 보고 비율 <small>막대 아래 숫자는 지난 주 대비 변화(%p) / 점선은 흐름</small></div>'+chart1+'<div class="hf-ct" style="margin-top:6px">날짜별 흐름 <small>주황 선은 5일 평균 / 붉은 띠는 3일 이상 보고 없음</small></div>'+chart2+'</div><div class="hf-right">'+tiles+'<div class="hf-read"><div class="hf-rt">이렇게 읽어요</div><ul>'+lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="hf-rt" style="margin-top:12px">원장님이 할 일</div><ol>'+acts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div></div></div>'+focusClass(F);
 }
 function bindFocus(){
  const r=V.hFocus;const back=document.getElementById('hfBack');if(back)back.onclick=()=>{V.hFocus=null;V.hFocusEnd=null;const y=scrollY;render();scrollTo(0,y)};
  document.querySelectorAll('[data-hsp]').forEach(b=>b.onclick=()=>{V.hSpan=+b.dataset.hsp;const y=scrollY;render();scrollTo(0,y)});
- rollTick(1);focusDraw(r);
+ bindHsel();rollTick(1);focusDraw(r);
  loadRange(addDays(today(),-150)).then(()=>{if(document.getElementById('hfocus'))focusDraw(r)}).catch(()=>{});
+}
+// ===== 보고 비율 화면: 선생님 고르기와 반별 비교 =====
+function hSelHtml(){
+ const ts=activeTeachers();const cur=V.hFocus==null?'all':String(V.hFocus);
+ return '<div class="seg hsel" id="hSel"><button data-hsel="all" class="'+(cur==='all'?'on':'')+'">전체</button>'+ts.map((t,i)=>'<button data-hsel="'+i+'" class="'+(cur===String(i)?'on':'')+'">'+esc(t.name.replace(' 선생님',''))+'</button>').join('')+'</div>';
+}
+function bindHsel(){
+ document.querySelectorAll('[data-hsel]').forEach(b=>b.onclick=()=>{const v=b.dataset.hsel;const y=scrollY;if(v==='all'){V.hFocus=null;V.hFocusEnd=null}else{V.hFocus=+v;V.hFocusEnd=(V._rowE&&V._rowE[+v]!=null)?V._rowE[+v]:V.hFocusEnd}rollTick(1);render();scrollTo(0,y)});
+}
+function heatCompare(sts,sgs,all,data){
+ const ts=data.map(d=>d.t);const idx=ts.map((t,i)=>i).sort((a,b)=>sts[b].avg-sts[a].avg);const mx=Math.max(20,...sts.map(s=>s.avg));
+ const hi=idx[0],lo=idx[idx.length-1];const gap=Math.round(sts[hi].avg-sts[lo].avg);const mean=sts.reduce((s,x)=>s+x.avg,0)/sts.length;const sd=Math.sqrt(sts.reduce((s,x)=>s+(x.avg-mean)*(x.avg-mean),0)/sts.length);
+ const freq={};sgs.forEach(s=>freq[s.label]=(freq[s.label]||0)+1);const topSig=Object.entries(freq).sort((a,b)=>b[1]-a[1])[0];
+ const cm={};data.forEach((d,i)=>{const st=sts[i];const from=all[st.s],to=all[st.e];const set=new Set();S.records.forEach(r=>{if(r.teacherId===d.t.id&&r.date>=from&&r.date<=to)(r.items||[]).filter(it=>it.cat==='weak').forEach(it=>(it.tags||[]).forEach(g=>set.add(g.concept)))});set.forEach(c=>{(cm[c]=cm[c]||[]).push(d.t.name.replace(' 선생님',''))})});
+ const common=Object.entries(cm).filter(([k,v])=>v.length>=2).sort((a,b)=>b[1].length-a[1].length)[0];
+ const lines=[];
+ lines.push('가장 높은 '+ts[hi].name.replace(' 선생님','')+'('+Math.round(sts[hi].avg)+'%)과 가장 낮은 '+ts[lo].name.replace(' 선생님','')+'('+Math.round(sts[lo].avg)+'%)의 차이는 '+gap+'%p예요');
+ lines.push(sd>=10?'선생님마다 보고 습관 차이가 커요 학원 표준이 아직 자리 잡지 못했다는 신호예요 (추정)':'선생님 간 차이가 크지 않아요 보고 습관이 비슷하게 유지되고 있어요');
+ if(topSig&&topSig[1]>=2)lines.push('"'+topSig[0]+'" 신호가 '+topSig[1]+'명에게 같이 나타나요 개인 문제가 아니라 학원 운영 문제일 수 있어요 (추정)');
+ if(common)lines.push('"'+common[0]+'"이 '+common[1].join(' ')+' 반에서 같이 막혔어요 공통 보충 자료가 필요해요');
+ const acts=[];if(gap>=15)acts.push('가장 높은 선생님의 보고 방식을 정리해 낮은 선생님과 나누세요');if(topSig&&topSig[1]>=2)acts.push('같은 신호가 많으면 개별 면담보다 전체 회의에서 기준(보고 시간 보고 방식)을 먼저 정하세요');if(common)acts.push(common[0]+' 공통 보충 시간을 이번 주 안에 잡으세요');if(!acts.length)acts.push('지금 기준을 유지하고 다음 주 같은 화면으로 변화만 확인하세요');
+ return '<div class="hcmp-in"><div class="hcmp-l"><div class="hst">반별 비교 (평균 보고 비율 순)</div>'+idx.map(i=>{const st=sts[i],sg=sgs[i];const col=HCOL[sg.cl];const arrow=st.trend>=3?'<b class="up">상승 +'+Math.round(st.trend)+'</b>':st.trend<=-3?'<b class="dn">하락 '+Math.round(st.trend)+'</b>':'<b>변화 작음</b>';return '<div class="hcb"><span class="hcn">'+esc(ts[i].name.replace(' 선생님',''))+'</span><div class="hcbar"><i style="width:'+Math.max(2,st.avg/mx*100)+'%;background:'+col+'"></i></div><span class="hcv">'+Math.round(st.avg)+'%</span><span class="hca">'+arrow+'</span><span class="hch" style="background:'+col+'">'+sg.label+'</span></div>'}).join('')+'</div><div class="hcmp-r"><div class="hst">비교해서 읽은 신호</div><ul>'+lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="hst" style="margin-top:10px">원장님이 할 일</div><ol>'+acts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div></div>';
+}
+function focusClass(F){
+ const {days,t,d}=F;const from=days[0].date,to=days[days.length-1].date;const recs=S.records.filter(r=>r.teacherId===t.id&&r.date>=from&&r.date<=to);
+ const cc={};recs.forEach(r=>(r.items||[]).filter(i=>i.cat==='weak').forEach(i=>(i.tags||[]).forEach(g=>{(cc[g.concept]=cc[g.concept]||new Set()).add(r.studentId)})));
+ const top=Object.entries(cc).map(([k,v])=>[k,v.size]).sort((a,b)=>b[1]-a[1]).slice(0,4);const tmx=Math.max(1,...top.map(x=>x[1]));
+ const cz={};recs.forEach(r=>{(getMeta(r).cause||[]).forEach(c=>cz[c]=(cz[c]||0)+1)});const cl=Object.entries(cz).sort((a,b)=>b[1]-a[1]);const ct=cl.reduce((s,x)=>s+x[1],0);
+ const kids=kidsOf(t.id);const per={};recs.forEach(r=>{const o=per[r.studentId]=per[r.studentId]||{w:0,g:0};(r.items||[]).forEach(i=>{if(i.cat==='weak')o.w++;if(i.cat==='good')o.g++})});
+ const care=Object.entries(per).filter(([id,o])=>o.w>=3).sort((a,b)=>b[1].w-a[1].w).map(([id,o])=>({k:stu(id),w:o.w})).filter(x=>x.k);
+ const quiet=kids.filter(k=>!per[k.id]);
+ const wd=[[],[],[],[],[],[]];days.forEach(x=>{const w=new Date(x.date+'T12:00:00').getDay();if(w>=1&&w<=5)wd[w].push(x.v)});const wa=[1,2,3,4,5].map(w=>({w,m:wd[w].length?wd[w].reduce((a,b)=>a+b,0)/wd[w].length:0}));const wmx=Math.max(10,...wa.map(x=>x.m));const DN=['일','월','화','수','목','금','토'];
+ const cols={'개념 부족':'#e8743b','계산 실수':'#7a5af8','문제 읽기':'#1f86cb'};
+ return '<div class="hf-detail"><div class="hf-dp"><div class="hst">이 반에서 많이 막힌 개념</div>'+(top.length?top.map(([k,n])=>'<div class="barrow"><span class="lb">'+esc(k)+'</span><div class="hbar warm"><i style="width:'+(n/tmx*100)+'%"></i></div><b>'+n+'명</b></div>').join(''):'<p class="sub">이 기간에 막힌 개념 기록이 없어요</p>')+'</div>'
+ +'<div class="hf-dp"><div class="hst">선생님이 본 막힌 원인</div>'+(ct?cl.slice(0,4).map(([k,n])=>'<div class="hcb2"><span>'+esc(k)+'</span><div class="hcbar"><i style="width:'+(n/ct*100)+'%;background:'+(cols[k]||'#8a8576')+'"></i></div><b>'+Math.round(n/ct*100)+'%</b></div>').join(''):'<p class="sub">원인 표시가 없어요</p>')+'</div>'
+ +'<div class="hf-dp"><div class="hst">요일별 평균 보고 비율</div><div class="hwd">'+wa.map(x=>'<div><i style="height:'+Math.max(4,x.m/wmx*54)+'px"></i><b>'+Math.round(x.m)+'</b><span>'+DN[x.w]+'</span></div>').join('')+'</div></div>'
+ +'<div class="hf-dp"><div class="hst">먼저 살펴볼 수강생</div>'+(care.length?'<div class="row" style="gap:6px">'+care.slice(0,6).map(c=>'<span class="chip c-weak">'+esc(c.k.name)+' '+c.w+'</span>').join('')+'</div>':'<p class="sub">없어요</p>')+(quiet.length?'<p class="sub" style="margin-top:8px">이 기간 기록이 없는 수강생 '+quiet.length+'명</p>':'')+'</div></div>';
 }
 // ===== 본사 시연판 브랜드: 스마트해법수학 BI 와 마스코트 글로리 (본사 글로리 2.0 그림) =====
 const GL_POSES=['wave','wink','curious','wow','happy','heart','cheer','pencil','book','walk','tablet','paw'];
