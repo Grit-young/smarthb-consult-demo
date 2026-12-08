@@ -3082,7 +3082,7 @@ function heatCard(days){
 function bindHeat(){
  const w=document.getElementById('heatw');if(!w)return;const g=document.getElementById('heatg');const all=V._heat;const NC=14,GAP=5,NAME=88;
  let cw=0,step=0,user=false,ut=0;
- const setup=()=>{const W=w.clientWidth;cw=Math.max(30,(W-NAME-GAP*(NC+1))/NC);step=cw+GAP;g.style.gridTemplateColumns=NAME+'px repeat('+all.length+','+cw+'px)'};
+ const setup=()=>{const W=w.clientWidth;cw=Math.max(30,(W-NAME-GAP*NC)/NC);step=cw+GAP;g.style.gridTemplateColumns=NAME+'px repeat('+all.length+','+cw+'px)'};
  const idxEnd=()=>Math.max(0,all.indexOf(V.hEnd));
  const startIdx=()=>Math.max(0,Math.min(all.length-NC,Math.round(w.scrollLeft/step)));
  const label=()=>{const s=startIdx();const r=document.getElementById('heatRange');if(r)r.textContent=md(all[s])+' ~ '+md(all[Math.min(all.length-1,s+NC-1)])};
