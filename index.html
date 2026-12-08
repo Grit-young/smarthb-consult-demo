@@ -4132,20 +4132,26 @@ function vvIntent(t){
  if(/확인|살펴|지켜/.test(t))return ['상태 확인','내일 수업에서 상태를 먼저 살펴봐 주세요'];
  return ['전달','내일 수업에 반영해 주세요'];
 }
+function vvTidy(s){return s.replace(/^\s*(그리고|그런데|그래서|또)\s+/,'').replace(/^\s*(께서는|께는|께|에게는|에게|한테는|한테)\s+/,'').replace(/\s*달라고\s*(전해|말해|알려|부탁해)\s*(줘요|줘|주세요|드려)?/g,' 주세요').replace(/\s*(전해|말해|알려|시켜)\s*(줘요|줘|주세요)\s*$/,'').replace(/\s*줘(요)?$/,' 주세요').replace(/\s+/g,' ').trim()}
 function vvParse(raw){
  const text=clean(raw);const teachers=S.teachers.filter(t=>!t.archived&&t.id!=='owner');const pool=S.students.filter(s=>s.active!==false);
- const tset=new Set(teachers.filter(t=>text.includes(vcNm(t))).map(t=>t.id));
+ const names=teachers.map(t=>vcNm(t)).filter(Boolean);const nre=names.length?new RegExp('('+names.join('|')+')( 선생님)?(께서는|께는|께|에게는|에게|한테는|한테|은|는|이|가)?','g'):null;
+ const clauses=text.split(/\s+(?=그리고|그런데|그래서|또 )/);
+ const tset=new Set(),sids=[];const tClauses=[],pClauses=[];
+ clauses.forEach(c=>{const hasT=teachers.some(t=>c.includes(vcNm(t)));const toks=c.split(/ +/);const cs=[];toks.forEach(tok=>{const sid=matchName(tok,pool);if(sid&&!cs.includes(sid))cs.push(sid)});
+  if(!hasT&&!cs.length&&/(학부모|어머님|아버님|어머니|아버지)/.test(c)){pClauses.push(vvTidy(c));return}
+  tClauses.push(c);teachers.forEach(t=>{if(c.includes(vcNm(t)))tset.add(t.id)});cs.forEach(id=>{if(!sids.includes(id))sids.push(id)})});
  const all=/(모든|전체|모두|다들)\s*선생님|선생님들/.test(text);
- const sids=[];text.split(/ +/).forEach(tok=>{const sid=matchName(tok,pool);if(sid&&!sids.includes(sid))sids.push(sid)});
- const todos=[];const byT={};
- sids.forEach(sid=>{const s=stu(sid);const t=tch(s.teacherId);if(!t||t.id==='owner'){todos.push('원장님이 직접 지도할 아이 '+s.name);return}(byT[t.id]=byT[t.id]||{tid:t.id,sids:[]}).sids.push(sid)});
+ const todos=[],warns=[];const byT={};
+ sids.forEach(sid=>{const s=stu(sid);const t=tch(s.teacherId);if(!t||t.id==='owner'){todos.push('원장님이 직접 지도할 아이 '+s.name);return}if(tset.size&&!tset.has(t.id)){warns.push(s.name+' 아이는 '+vcNm(t)+' 선생님 반이에요 말씀하신 선생님과 달라요 아이 이름이 맞는지 확인해 주세요');return}(byT[t.id]=byT[t.id]||{tid:t.id,sids:[]}).sids.push(sid)});
  tset.forEach(id=>{byT[id]=byT[id]||{tid:id,sids:[]}});
  if(!Object.keys(byT).length&&all)teachers.forEach(t=>{byT[t.id]={tid:t.id,sids:[]}});
- const [label,tail]=vvIntent(text);
- let body=text;if(teachers.length)body=body.replace(new RegExp('('+teachers.map(t=>vcNm(t)).join('|')+')( 선생님)?','g'),'').replace(/\s+/g,' ').trim();
- const mk=o=>({tid:o.tid,sid:o.sids.length===1?o.sids[0]:'',text:(o.sids.length?o.sids.map(id=>callName(stu(id).name)).join(' ')+' 관련해서 ':'')+'원장님 말씀 전달드려요 '+body+' '+tail+' 수업 끝에 어떻게 했는지 한 줄 남겨 주세요'});
- if(/학부모|어머님|아버님|전화|연락/.test(text))todos.push('학부모 연락은 원장님이 직접 해요 (통화 대본은 보고서 2장에 있어요)');
- return {raw:text,label,body,tail,items:Object.values(byT).map(mk),todos,mk,ai:false};
+ let core=vvTidy(tClauses.join(' ').replace(nre||/$^/,' ').replace(/\s+/g,' '));
+ const [label,tail]=vvIntent(core||text);
+ const mk=o=>({tid:o.tid,sid:o.sids.length===1?o.sids[0]:'',text:'원장님 말씀 전달드려요 '+core+(/주세요$/.test(core)?'':' '+tail)+' 수업 끝에 어떻게 했는지 한 줄 남겨 주세요'});
+ pClauses.forEach(c=>todos.push('학부모 연락은 원장님이 직접 해요 (말씀 '+c+')'));
+ if(!pClauses.length&&/(학부모|어머님|아버님|전화|연락)/.test(text)&&!todos.some(t=>/학부모/.test(t)))todos.push('학부모 연락은 원장님이 직접 해요 (통화 대본은 보고서 2장에 있어요)');
+ return {raw:text,label,body:core,tail,items:Object.values(byT).map(mk),todos,warns,mk,ai:false};
 }
 async function vvAI(raw){
  const teachers=S.teachers.filter(t=>!t.archived&&t.id!=='owner');const pool=S.students.filter(s=>s.active!==false);
@@ -4167,7 +4173,7 @@ function vvConfirm(d){
  const pick=!d.items.length?'<div class="vv-u warn"><small>받는 분을 알 수 없어요</small><p>선생님 이름이나 아이 이름이 없어서 누구에게 보낼지 모르겠어요 보낼 선생님을 골라 주세요</p><div class="vv-pk">'+teachers.map(t=>'<label><input type="checkbox" data-vvt="'+t.id+'"> '+esc(vcNm(t))+' 선생님</label>').join('')+'</div></div>':'';
  const rows=d.items.map((it,i)=>{const t=tch(it.tid)||{name:''};const s=it.sid?stu(it.sid):null;return '<div class="vv-t"><b>'+esc(vcNm(t))+' 선생님'+(s?' <em>('+esc(s.name)+')</em>':'')+'</b><textarea data-vvx="'+i+'" rows="3">'+esc(it.text)+'</textarea></div>'}).join('');
  const o=vvModal('<h2 style="margin:0 0 4px">제가 이렇게 이해했어요</h2><p class="sub" style="margin:0 0 12px">맞으면 보내고 다르면 고치거나 다시 말해 주세요'+(d.ai?' (AI가 읽었어요)':' (말에서 이름과 목적을 찾았어요 추정)')+'</p>'+
-  '<div class="vv-u"><small>원장님 말씀</small><p>'+esc(d.raw)+'</p></div><div class="vv-u"><small>제가 읽은 목적</small><p>'+esc(d.label)+'</p></div>'+pick+rows+
+  '<div class="vv-u"><small>원장님 말씀</small><p>'+esc(d.raw)+'</p></div><div class="vv-u"><small>제가 읽은 목적</small><p>'+esc(d.label)+'</p></div>'+(d.warns&&d.warns.length?'<div class="vv-u warn"><small>확인이 필요해요</small>'+d.warns.map(w=>'<p>'+esc(w)+'</p>').join('')+'</div>':'')+pick+rows+
   (d.todos.length?'<div class="vv-u"><small>원장님이 직접 할 일</small>'+d.todos.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>':'')+
   '<div class="row" style="gap:10px;margin-top:14px"><button class="btn" id="vvOk" style="flex:1;justify-content:center;height:48px">맞아요 선생님께 보내기</button><button class="btn gray" id="vvRe" style="height:48px">다시 말할게요</button></div>');
  o.querySelector('#vvRe').onclick=()=>{o.remove();const t=document.getElementById('vvTx');if(t)t.focus()};
@@ -4187,8 +4193,12 @@ function vvApConfirm(raw){
  const o=vvModal('<h2 style="margin:0 0 4px">제가 이렇게 이해했어요</h2><p class="sub" style="margin:0 0 12px">말씀하신 결재를 확인해 주세요</p><div class="vv-u"><small>원장님 말씀</small><p>'+esc(clean(raw))+'</p></div>'+
   (acts.length?acts.map(a=>'<div class="vv-t"><b>'+(a.i+1)+'번 '+esc(a.x.title)+'</b> <em style="color:'+(a.a==='ok'?'#1f7a4d':'#8a8576')+'">'+(a.a==='ok'?'승인하고 보내요':'보류해요')+'</em><p class="sub" style="margin:4px 0 0">'+esc(a.x.target)+' / '+esc(a.x.why)+'</p></div>').join(''):'<div class="vv-u warn"><small>알아듣지 못했어요</small><p>"1번 3번 승인 2번 보류" 또는 "전부 승인"처럼 말해 주세요</p></div>')+
   '<div class="row" style="gap:10px;margin-top:14px">'+(acts.length?'<button class="btn" id="vvOk" style="flex:1;justify-content:center;height:48px">맞아요 그대로 처리</button>':'')+'<button class="btn gray" id="vvRe" style="height:48px">다시 말할게요</button></div>');
- o.querySelector('#vvRe').onclick=()=>{o.remove();document.getElementById('vvAp')&&document.getElementById('vvAp').click()};
+ o.querySelector('#vvRe').onclick=()=>{o.remove();vvApOpen()};
  const ok=o.querySelector('#vvOk');if(ok)ok.onclick=async()=>{ok.disabled=true;for(const a of acts){if(a.a==='ok')await vcApprove(B,a.x.id,true);else vcSetDec(B.day,a.x.id,'hold')}o.remove();toast('말씀하신 대로 처리했어요');render()};
+}
+function vvApOpen(){
+ const o=vvModal('<h2 style="margin:0 0 4px">말로 결재하기</h2><p class="sub" style="margin:0 0 10px">결재함의 번호를 말하거나 적어 주세요 예 1번 3번 승인 2번 보류 또는 전부 승인</p>'+vmicHtml('vvApMic')+'<textarea id="vvApTx" rows="2" style="width:100%;box-sizing:border-box;font:inherit;border:1px solid #ddd6c2;border-radius:12px;padding:10px 12px"></textarea><button class="btn" id="vvApGo" style="width:100%;justify-content:center;height:48px;margin-top:12px">이해한 내용 확인</button>');
+ vmicBind(o,'vvApMic','vvApTx');o.querySelector('#vvApGo').onclick=()=>{const v=o.querySelector('#vvApTx').value.trim();if(!v){toast('먼저 말하거나 적어 주세요');return}try{stopMic2()}catch(e){}o.remove();vvApConfirm(v)};
 }
 function vvListen(onDone,hint){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('이 기기에서는 화면 마이크가 안 돼요 아래 칸에 적어 주세요');return false}
@@ -4201,7 +4211,7 @@ function vvBind(B){
  const mic=document.getElementById('vvMic'),tx=document.getElementById('vvTx');if(mic&&tx)vmicBind(document,'vvMic','vvTx');
  const go=document.getElementById('vvGo');if(go)go.onclick=()=>{const v=tx.value.trim();if(!v){toast('먼저 말하거나 적어 주세요');return}try{stopMic2()}catch(e){}vvConfirm(vvParse(v))};
  const ai=document.getElementById('vvGoAI');if(ai)ai.onclick=async()=>{const v=tx.value.trim();if(!v){toast('먼저 말하거나 적어 주세요');return}ai.disabled=true;ai.innerHTML='<span class="spin"></span>AI가 읽는 중이에요';try{const d=await vvAI(v);ai.disabled=false;ai.innerHTML=svg('spark')+'AI로 이해하기';vvConfirm(d.items.length?d:vvParse(v))}catch(e){toast('AI 오류 '+e.message+' 기본 방식으로 읽어요');ai.disabled=false;ai.innerHTML=svg('spark')+'AI로 이해하기';vvConfirm(vvParse(v))}};
- const ap=document.getElementById('vvAp');if(ap)ap.onclick=()=>{vvListen(raw=>vvApConfirm(raw),'결재할 번호를 말씀하세요 예 1번 승인 2번 보류');};
+ const ap=document.getElementById('vvAp');if(ap)ap.onclick=vvApOpen;
 }
 
 (function(){try{if(/[?&]go=vice/.test(location.search)){let n=0;const t=setInterval(()=>{n++;if(typeof isOwner==='function'&&S&&S.acad&&isOwner()&&document.getElementById('app')){clearInterval(t);VC.tab='day';V.view='vice';render()}if(n>60)clearInterval(t)},500)}}catch(e){}})();
