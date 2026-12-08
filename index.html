@@ -745,7 +745,21 @@ aside.side{width:296px}
 .hwheel{position:relative;height:44px;overflow:hidden;perspective:700px;cursor:grab;touch-action:pan-y;user-select:none;border-radius:12px;background:linear-gradient(180deg,#f3efe4,#ebe6d8);box-shadow:inset 0 2px 5px rgba(0,0,0,.08)}.hwheel:active{cursor:grabbing}
 .hcl{position:absolute;left:0;top:4px;height:36px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;box-shadow:0 3px 6px -3px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.5) inset;will-change:transform,opacity}.hcl i{font-style:normal;font-size:9.5px;opacity:.85}.hcl b{font-size:12.5px}
 .hsnd,.hsync{border:1px solid #d9d2c0;background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-left:6px;color:#4b473d}.hsnd:hover,.hsync:hover{background:#f1ede2}
-.dial .dd.cur{background:transparent!important;box-shadow:none!important}.dial .dd{flex-direction:row!important}.dial::before,.dial::after{content:"";position:absolute;top:0;bottom:0;width:46px;z-index:300;pointer-events:none}.dial::before{left:0;background:linear-gradient(90deg,rgba(60,50,30,.16),rgba(60,50,30,0))}.dial::after{right:0;background:linear-gradient(270deg,rgba(60,50,30,.16),rgba(60,50,30,0))}</style>
+.dial .dd.cur{background:transparent!important;box-shadow:none!important}.dial .dd{flex-direction:row!important}.dial::before,.dial::after{content:"";position:absolute;top:0;bottom:0;width:46px;z-index:300;pointer-events:none}.dial::before{left:0;background:linear-gradient(90deg,rgba(60,50,30,.16),rgba(60,50,30,0))}.dial::after{right:0;background:linear-gradient(270deg,rgba(60,50,30,.16),rgba(60,50,30,0))}
+.hcols{display:grid;grid-template-columns:70px minmax(0,1fr) 410px;gap:10px;font-size:11px;font-weight:800;color:#8a8576;margin:0 0 4px}
+.hrow{grid-template-columns:70px minmax(0,1fr) 410px!important;align-items:stretch!important}
+.hwheel{height:54px!important;align-self:center}.hcl{top:5px!important;height:44px!important}.hcl i{font-size:9px!important}.hcl b{font-size:11.5px!important}
+.hri{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:6px 12px;border:1px solid #ece6d6;border-left:5px solid var(--sc,#6f8aa6);box-shadow:0 6px 14px -12px rgba(0,0,0,.35)}
+.hsp{display:flex;flex-direction:column;align-items:flex-start}.hsp small{font-size:10.5px;color:#6f6a5b;margin-top:1px}
+.hit p{margin:2px 0 0;font-size:11.5px;line-height:1.4}.hit .hia{font-weight:800;color:#26231d}.hch{display:inline-block;color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:2px 9px}
+.hsum{display:grid;grid-template-columns:1.1fr 1.2fr 1.1fr 1.1fr 1.3fr;gap:10px;margin-top:14px}
+.hs{background:linear-gradient(180deg,#fbfaf6,#f3efe4);border-radius:14px;padding:12px 14px;box-shadow:0 1px 0 #fff inset,0 8px 16px -14px rgba(0,0,0,.4)}.hst{font-size:11.5px;font-weight:800;color:#1f6fb0;margin-bottom:6px}
+.hs p{margin:3px 0 0;font-size:12px;line-height:1.45}.hs .hia{font-weight:800}.hsbig{font-size:14px!important;font-weight:800}
+.hsn{display:flex;align-items:baseline;gap:8px}.hsn b{font-size:30px;line-height:1}.hsn small{font-size:14px}.hsn span{font-size:11.5px;color:#6f6a5b}
+.hsb{display:flex;gap:3px;height:9px;margin:8px 0 2px}.hsb i{display:block;border-radius:99px}.hsb i.ok{background:#2fa36b}.hsb i.flat{background:#6f8aa6}.hsb i.mid{background:#e8a21b}.hsb i.bad{background:#d8453f}
+.hsg ul{margin:0;padding-left:16px;display:grid;gap:3px;font-size:11.5px}
+@media(max-width:1250px){.hcols{display:none}.hrow{grid-template-columns:70px 1fr!important}.hri{grid-column:1/-1}.hsum{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -3116,29 +3130,72 @@ function bindDial(){
  el.addEventListener('wheel',e=>{e.preventDefault();target=null;vel=0;center=clamp(center+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/90);lay();clearTimeout(el._wt);el._wt=setTimeout(()=>{target=Math.round(center);go()},90)},{passive:false});
  lay();
 }
-// ----- 선생님별 4주 보고 비율 (줄마다 따로 돌아가요) -----
-function heatDays(){const out=[];let d=lastSchoolDay();for(let i=0;i<150;i++){if(isWk(d))out.unshift(d);d=addDays(d,-1)}if(V.dDate&&!out.includes(V.dDate))out.push(V.dDate),out.sort();return out}
+// ----- 선생님별 4주 보고 비율 (줄마다 따로 돌아가고 오른쪽에서 신호를 읽어 줘요) -----
+function heatDays(){const out=[];let d=lastSchoolDay();for(let i=0;i<150;i++){if(isWk(d))out.unshift(d);d=addDays(d,-1)}if(V.dDate&&!out.includes(V.dDate)){out.push(V.dDate);out.sort()}return out}
 function heatData(all){
  const ts=activeTeachers();const idx={};all.forEach((d,i)=>idx[d]=i);
  return ts.map(t=>{const kids=kidsOf(t.id);const sets=all.map(()=>new Set());S.records.forEach(r=>{if(r.teacherId===t.id&&idx[r.date]!=null)sets[idx[r.date]].add(r.studentId)});return {t,p:sets.map(s=>kids.length?s.size/kids.length:0),c:sets.map(s=>s.size)}});
 }
+function heatStat(d,e){
+ const s=Math.max(0,e-19);const v=[];for(let i=s;i<=e;i++)v.push(d.p[i]*100);
+ const n=v.length;const avg=v.reduce((a,b)=>a+b,0)/Math.max(1,n);const act=v.filter(x=>x>0).length;
+ let tz=0;for(let i=n-1;i>=0&&v[i]===0;i--)tz++;
+ let mz=0,cur=0;v.forEach(x=>{if(x===0){cur++;mz=Math.max(mz,cur)}else cur=0});
+ const h=Math.floor(n/2);const a1=v.slice(0,h).reduce((a,b)=>a+b,0)/Math.max(1,h),a2=v.slice(h).reduce((a,b)=>a+b,0)/Math.max(1,n-h);
+ const nz=v.filter(x=>x>0);const mean=nz.length?nz.reduce((a,b)=>a+b,0)/nz.length:0;const sd=nz.length>1?Math.sqrt(nz.reduce((a,b)=>a+(b-mean)*(b-mean),0)/nz.length):0;
+ return {v,s,e,avg,act,n,tz,mz,trend:a2-a1,sd,mean};
+}
+function heatSignal(st,acad){
+ if(st.act===0)return {pr:0,cl:'bad',label:'기록 없음',t:'이 기간에 보고가 한 번도 없어요',a:'수업이 있었는지부터 확인하세요'};
+ if(st.tz>=3)return {pr:0,cl:'bad',label:'최근 멈춤',t:'최근 '+st.tz+'일째 보고가 없어요 (그 전에는 평균 '+Math.round(st.mean)+'%)',a:'오늘 안에 안부를 물어 결근인지 보고 누락인지 확인하세요'};
+ if(st.trend<=-8)return {pr:1,cl:'mid',label:'점점 줄어요',t:'뒤쪽이 앞쪽보다 '+Math.round(-st.trend)+'%p 낮아요',a:'지치거나 바빠졌을 수 있어요 (추정) 부담 덜어 주는 대화부터 하세요'};
+ if(st.mz>=4)return {pr:1,cl:'mid',label:'띄엄띄엄',t:'보고 없는 날이 최대 '+st.mz+'일 이어져요 (보고한 날 '+st.act+'/'+st.n+')',a:'수업 끝 5분 전을 보고 시간으로 고정해 주세요'};
+ if(st.sd>=16)return {pr:1,cl:'mid',label:'들쭉날쭉',t:'보고한 날 비율 편차가 커요 (평균 '+Math.round(st.mean)+'% / 편차 '+Math.round(st.sd)+')',a:'몰아서 쓰는 습관일 수 있어요 (추정) 매일 3명만 하도록 줄여 주세요'};
+ if(st.trend>=8)return {pr:3,cl:'ok',label:'좋아지는 중',t:'뒤쪽이 앞쪽보다 '+Math.round(st.trend)+'%p 높아요',a:'바뀐 점을 물어 칭찬하고 다른 선생님과 나누세요'};
+ if(st.avg>=25&&st.sd<16)return {pr:3,cl:'ok',label:'꾸준해요',t:'보고한 날 '+st.act+'/'+st.n+' / 평균 '+Math.round(st.avg)+'%',a:'이 방식을 학원 표준 사례로 삼아 보세요'};
+ return {pr:2,cl:'flat',label:'보통',t:'큰 변화 없이 평균 '+Math.round(st.avg)+'%예요',a:'다음 목표 한 가지만 같이 정해 보세요'};
+}
+function heatSpark(v,w,h,col){
+ const mx=Math.max(30,...v);const n=v.length;const pts=v.map((x,i)=>[(i/(n-1||1))*(w-6)+3,h-3-(x/mx)*(h-8)]);
+ const line=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');const area='3,'+(h-3)+' '+line+' '+(w-3)+','+(h-3);const l=pts[pts.length-1];
+ return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><polygon points="'+area+'" fill="'+col+'" opacity=".16"/><polyline points="'+line+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/><circle cx="'+l[0].toFixed(1)+'" cy="'+l[1].toFixed(1)+'" r="3" fill="'+col+'"/></svg>';
+}
+const HCOL={bad:'#d8453f',mid:'#e8a21b',ok:'#2fa36b',flat:'#6f8aa6'};
 function heatCard(days){
  const all=heatDays();V._heat=all;if(!V.hEnd||!all.includes(V.hEnd))V.hEnd=V.dDate&&all.includes(V.dDate)?V.dDate:all[all.length-1];
  const rows=activeTeachers();
- return '<div class="card heatc"><div class="row" style="margin-bottom:10px"><h2 style="margin:0;flex:1">최근 4주 보고 비율</h2><button class="hsnd" id="hSnd">소리 '+(sndOn()?'켬':'끔')+'</button><button class="hsync" id="hSync">모든 줄 같은 날짜로</button></div><div class="hrows" id="hrows">'+rows.map((t,r)=>'<div class="hrow"><div class="hrn"><b>'+esc(t.name.replace(' 선생님',''))+'</b><small class="hre" data-r="'+r+'"></small></div><div class="hwheel" data-r="'+r+'"></div></div>').join('')+'</div><p class="sub" style="margin-top:10px">칸마다 날짜와 보고 비율이에요 <b>줄을 좌우로 밀면 그 선생님 줄만 돌아가요</b> 진할수록 많이 보고했어요</p></div>';
+ return '<div class="card heatc"><div class="row" style="margin-bottom:10px"><h2 style="margin:0;flex:1">최근 4주 보고 비율</h2><button class="hsnd" id="hSnd">소리 '+(sndOn()?'켬':'끔')+'</button><button class="hsync" id="hSync">모든 줄 같은 날짜로</button></div><div class="hcols"><span>선생님</span><span>날짜별 보고 비율 (줄을 밀어 보세요)</span><span>이 숫자가 말하는 신호</span></div><div class="hrows" id="hrows">'+rows.map((t,r)=>'<div class="hrow"><div class="hrn"><b>'+esc(t.name.replace(' 선생님',''))+'</b><small class="hre" data-r="'+r+'"></small></div><div class="hwheel" data-r="'+r+'"></div><div class="hri" data-r="'+r+'"></div></div>').join('')+'</div><div class="hsum" id="hsum"></div></div>';
 }
 function bindHeat(){
  const box=document.getElementById('hrows');if(!box)return;const all=V._heat;const N=all.length;let data=heatData(all);const NC=20;
- const wheels=[...box.querySelectorAll('.hwheel')];const ends=wheels.map(()=>Math.max(NC-1,all.indexOf(V.hEnd)));
- const R=wheels.map((w,r)=>({w,r,e:ends[r],vel:0,drag:false,lastX:0,target:null,raf:0,cells:[],lastInt:Math.round(ends[r])}));
+ const wheels=[...box.querySelectorAll('.hwheel')];
+ const R=wheels.map((w,r)=>({w,r,e:Math.max(NC-1,all.indexOf(V.hEnd)),vel:0,drag:false,lastX:0,target:null,raf:0,cells:[],lastInt:0}));R.forEach(o=>o.lastInt=Math.round(o.e));
  let focus=0;
+ const insight=()=>{
+  const sts=R.map(o=>heatStat(data[o.r],Math.round(o.e)));const acad=sts.reduce((s,x)=>s+x.avg,0)/Math.max(1,sts.length);const sgs=sts.map(heatSignal);
+  R.forEach(o=>{const st=sts[o.r],sg=sgs[o.r];const col=HCOL[sg.cl];const el=box.querySelector('.hri[data-r="'+o.r+'"]');if(el){el.style.setProperty('--sc',col);const gap=Math.round(st.avg-acad);el.innerHTML='<div class="hsp">'+heatSpark(st.v,84,34,col)+'<small>평균 '+Math.round(st.avg)+'% <b style="color:'+(gap>=0?'#1f7a4d':'#c0352f')+'">'+(gap>=0?'+':'')+gap+'</b></small></div><div class="hit"><span class="hch" style="background:'+col+'">'+sg.label+'</span><p>'+esc(sg.t)+'</p><p class="hia">'+esc(sg.a)+'</p></div>'}});
+  // 전체 요약
+  const wd=[[],[],[],[],[],[],[]];R.forEach(o=>{const st=sts[o.r];for(let i=0;i<st.v.length;i++){const d=new Date(all[st.s+i]+'T12:00:00').getDay();wd[d].push(st.v[i])}});
+  const wa=wd.map((a,d)=>({d,m:a.length?a.reduce((x,y)=>x+y,0)/a.length:null})).filter(x=>x.m!==null&&x.d>=1&&x.d<=5);
+  const lo=wa.slice().sort((a,b)=>a.m-b.m)[0],hi=wa.slice().sort((a,b)=>b.m-a.m)[0];const DN=['일','월','화','수','목','금','토'];
+  const worst=R.map((o,i)=>({o,sg:sgs[i],st:sts[i]})).sort((a,b)=>a.sg.pr-b.sg.pr||a.st.avg-b.st.avg)[0];
+  const best=R.map((o,i)=>({o,sg:sgs[i],st:sts[i]})).sort((a,b)=>b.st.avg-a.st.avg)[0];
+  const tn=o=>data[o.o.r].t.name.replace(' 선생님','');
+  const cnt=k=>sgs.filter(x=>x.cl===k).length;
+  const sm=document.getElementById('hsum');if(sm)sm.innerHTML=
+   '<div class="hs hs1"><div class="hst">학원 전체 한눈에</div><div class="hsn"><b>'+Math.round(acad)+'<small>%</small></b><span>평균 보고 비율</span></div><div class="hsb"><i class="ok" style="flex:'+Math.max(cnt('ok'),0.01)+'"></i><i class="flat" style="flex:'+Math.max(cnt('flat'),0.01)+'"></i><i class="mid" style="flex:'+Math.max(cnt('mid'),0.01)+'"></i><i class="bad" style="flex:'+Math.max(cnt('bad'),0.01)+'"></i></div><p>좋음 '+cnt('ok')+' 보통 '+cnt('flat')+' 주의 '+cnt('mid')+' 위험 '+cnt('bad')+'</p></div>'
+   +'<div class="hs"><div class="hst">먼저 볼 선생님</div><p class="hsbig">'+esc(tn(worst))+' <span class="hch" style="background:'+HCOL[worst.sg.cl]+'">'+worst.sg.label+'</span></p><p>'+esc(worst.sg.t)+'</p><p class="hia">'+esc(worst.sg.a)+'</p></div>'
+   +'<div class="hs"><div class="hst">본받을 선생님</div><p class="hsbig">'+esc(tn(best))+' <span class="hch" style="background:'+HCOL[best.sg.cl]+'">평균 '+Math.round(best.st.avg)+'%</span></p><p>이 선생님의 보고 습관이 학원에서 가장 높아요</p><p class="hia">비결을 물어 다른 선생님과 나누세요</p></div>'
+   +'<div class="hs"><div class="hst">요일 패턴</div>'+(lo&&hi?'<p class="hsbig">'+DN[lo.d]+'요일이 가장 낮아요</p><p>'+DN[hi.d]+'요일 '+Math.round(hi.m)+'% / '+DN[lo.d]+'요일 '+Math.round(lo.m)+'%</p><p class="hia">'+DN[lo.d]+'요일에 보고 알림이나 시간 확보를 해 주세요</p>':'<p>데이터가 더 쌓이면 보여요</p>')+'</div>'
+   +'<div class="hs hsg"><div class="hst">숫자 읽는 법</div><ul><li><b>높고 꾸준</b> 보고 습관이 자리 잡았어요</li><li><b>들쭉날쭉</b> 몰아서 쓰는 경우가 많아요</li><li><b>서서히 하락</b> 피로나 의욕 저하 신호예요</li><li><b>갑자기 0</b> 결근이나 보고 누락이에요</li></ul></div>';
+ };
  const build=()=>{R.forEach(o=>{const d=data[o.r];o.w.innerHTML=all.map((x,i)=>{const p=d.p[i];const bg=p===0?'#efebe4':'rgba(31,134,203,'+(0.2+p*.8).toFixed(2)+')';const first=i===0||all[i-1].slice(5,7)!==x.slice(5,7);return '<div class="hcl" title="'+md(x)+' '+d.c[i]+'명" style="background:'+bg+';color:'+(p>.45?'#fff':'#5f5a4c')+'"><i>'+(first?(+x.slice(5,7))+'/':'')+(+x.slice(8))+'</i><b>'+Math.round(p*100)+'</b></div>'}).join('');o.cells=[...o.w.children]})};
  const lay=o=>{
-  const W=o.w.clientWidth;const step=W/NC;const mid=o.e-(NC-1)/2;const ri=Math.round(o.e);if(ri!==o.lastInt){o.lastInt=ri;rollTick(.8)}
-  for(let i=0;i<N;i++){const c=o.cells[i];const u=(i-mid)/(NC/2);if(Math.abs(u)>1.12){c.style.display='none';continue}c.style.display='';const au=Math.abs(u);const sc=1-0.2*au*au;const ry=-u*34;c.style.width=(step-4)+'px';c.style.transform='translateX('+((i-(o.e-(NC-1)))*step+2).toFixed(1)+'px) translateZ(0) scale('+sc.toFixed(3)+') rotateY('+ry.toFixed(1)+'deg)';c.style.opacity=Math.max(0.25,1-0.55*au*au*au).toFixed(2);c.style.zIndex=String(50-Math.round(au*20))}
+  const W=o.w.clientWidth;const step=W/NC;const mid=o.e-(NC-1)/2;const ri=Math.round(o.e);if(ri!==o.lastInt){o.lastInt=ri;rollTick(.6)}
+  for(let i=0;i<N;i++){const c=o.cells[i];const u=(i-mid)/(NC/2);if(Math.abs(u)>1.12){c.style.display='none';continue}c.style.display='';const au=Math.abs(u);const sc=1-0.2*au*au;c.style.width=(step-3)+'px';c.style.transform='translateX('+((i-(o.e-(NC-1)))*step+1.5).toFixed(1)+'px) scale('+sc.toFixed(3)+') rotateY('+(-u*34).toFixed(1)+'deg)';c.style.opacity=Math.max(0.25,1-0.55*au*au*au).toFixed(2);c.style.zIndex=String(50-Math.round(au*20))}
   const lab=box.querySelector('.hre[data-r="'+o.r+'"]');if(lab)lab.textContent='~ '+md(all[Math.max(0,Math.min(N-1,ri))])};
  const clamp=v=>Math.max(NC-1,Math.min(N-1,v));
- const tick=o=>{if(o.drag)return;if(o.target!==null){const d=o.target-o.e;o.e+=d*0.2;if(Math.abs(d)<0.004){o.e=o.target;o.target=null;lay(o);return}}else{o.e=clamp(o.e+o.vel);o.vel*=0.93;if(Math.abs(o.vel)<0.004)o.target=Math.round(o.e)}lay(o);o.raf=requestAnimationFrame(()=>tick(o))};
+ const tick=o=>{if(o.drag)return;if(o.target!==null){const d=o.target-o.e;o.e+=d*0.2;if(Math.abs(d)<0.004){o.e=o.target;o.target=null;lay(o);insight();return}}else{o.e=clamp(o.e+o.vel);o.vel*=0.93;if(Math.abs(o.vel)<0.004)o.target=Math.round(o.e)}lay(o);o.raf=requestAnimationFrame(()=>tick(o))};
  const go=o=>{cancelAnimationFrame(o.raf);o.raf=requestAnimationFrame(()=>tick(o))};
  R.forEach(o=>{
   o.w.addEventListener('pointerdown',e=>{o.drag=true;o.lastX=e.clientX;o.vel=0;o.target=null;focus=o.r;cancelAnimationFrame(o.raf);try{o.w.setPointerCapture(e.pointerId)}catch(x){}});
@@ -3146,10 +3203,10 @@ function bindHeat(){
   const up=()=>{if(!o.drag)return;o.drag=false;go(o)};o.w.addEventListener('pointerup',up);o.w.addEventListener('pointercancel',up);
   o.w.addEventListener('wheel',e=>{e.preventDefault();focus=o.r;o.target=null;o.vel=0;o.e=clamp(o.e+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/60);lay(o);clearTimeout(o._wt);o._wt=setTimeout(()=>{o.target=Math.round(o.e);go(o)},90)},{passive:false});
  });
- build();R.forEach(lay);
+ build();R.forEach(lay);insight();
  const sy=document.getElementById('hSync');if(sy)sy.onclick=()=>{const t=Math.round(R[focus].e);R.forEach(o=>{o.target=t;o.vel=0;go(o)})};
  const sb=document.getElementById('hSnd');if(sb)sb.onclick=()=>{localStorage.setItem('cs_snd',sndOn()?'off':'on');sb.textContent='소리 '+(sndOn()?'켬':'끔');if(sndOn())rollTick(1.2)};
- loadRange(addDays(today(),-150)).then(()=>{if(V.view!=='today'||!document.getElementById('hrows'))return;data=heatData(all);build();R.forEach(lay)}).catch(()=>{});
+ loadRange(addDays(today(),-150)).then(()=>{if(V.view!=='today'||!document.getElementById('hrows'))return;data=heatData(all);build();R.forEach(lay);insight()}).catch(()=>{});
 }
 // ===== 본사 시연판 브랜드: 스마트해법수학 BI 와 마스코트 글로리 (본사 글로리 2.0 그림) =====
 const GL_POSES=['wave','wink','curious','wow','happy','heart','cheer','pencil','book','walk','tablet','paw'];
