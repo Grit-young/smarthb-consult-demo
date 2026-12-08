@@ -3516,7 +3516,7 @@ function sgKindsOf(x){const seen=[];x.why.filter(w=>w[0]>0).forEach(w=>{const k=
 function sgHist(s){
  const mine=S.records.filter(r=>r.studentId===s.id).map(r=>r.date).sort();if(!mine.length)return [];
  const first=mine[0];const out=[];
- for(let k=9;k>=0;k--){const ref=addDays(today(),-7*k);if(ref<addDays(first,6))continue;const r=radarKid(s,ref);out.push({ref,lv:r.lv,i:STGI[r.lv],top:r.why[0]?r.why[0][1]:'특별한 신호가 없어요',sc:r.sc})}
+ for(let k=13;k>=0;k--){const ref=addDays(today(),-3*k);if(ref<addDays(first,6))continue;const r=radarKid(s,ref);out.push({ref,lv:r.lv,i:STGI[r.lv],top:r.why[0]?r.why[0][1]:'특별한 신호가 없어요',sc:r.sc})}
  return out;
 }
 function sgJourney(s,hist){
@@ -3532,8 +3532,8 @@ function sgJourney(s,hist){
 function sgStayText(hist){
  if(!hist.length)return '';const cur=hist[hist.length-1];let w=1;for(let i=hist.length-2;i>=0&&hist[i].lv===cur.lv;i--)w++;
  const prev=hist.length>w?hist[hist.length-1-w]:null;
- if(!prev)return w+'주째 '+cur.lv+' 단계예요';
- const up=cur.i>prev.i;return md(hist[hist.length-w].ref)+'에 '+prev.lv+'에서 '+cur.lv+'로 '+(up?'올라왔고':'내려왔고')+' '+w+'주째 머물러 있어요';
+ const days=(w-1)*3+1;if(!prev)return '최근 '+days+'일 이상 '+cur.lv+' 단계예요';
+ const up=cur.i>prev.i;return md(hist[hist.length-w].ref)+'에 '+prev.lv+'에서 '+cur.lv+'로 '+(up?'올라왔고':'내려왔고')+' 약 '+days+'일째 머물러 있어요';
 }
 function sgSendOpen(sid,tid,text){
  let o=document.getElementById('sgSend');if(o)o.remove();const s=stu(sid);
@@ -3572,7 +3572,7 @@ function sgStory(x,all){
  const tid=s.teacherId;
  return '<div class="sg">'+back
   +'<div class="card sg-card" style="border-top:5px solid '+L.c+'"><div class="sg-h"><span class="sg-n">1</span><div><b>왜 '+x.lv+' 단계인가요</b><small>근거와 해석</small></div></div><p class="sg-head">'+esc(head)+'</p><div class="sg-two"><div>'+evid+'</div><div class="sg-chains">'+chain+pred+'</div></div></div>'
-  +'<div class="card sg-card"><div class="sg-h"><span class="sg-n">2</span><div><b>이 아이의 단계 여정</b><small>최근 10주 / 파란 삼각형은 원장님 대응(지시)</small></div></div><p class="sg-head" style="font-size:15px">'+esc(stay||'기록이 더 쌓이면 여정이 보여요')+'</p>'+sgJourney(s,hist)+'<div class="sg-two" style="margin-top:8px"><div><div class="sg-qt">단계가 바뀐 순간과 이유</div>'+transHtml+'</div><div>'+dens+'</div></div></div>'
+  +'<div class="card sg-card"><div class="sg-h"><span class="sg-n">2</span><div><b>이 아이의 단계 여정</b><small>최근 6주 (3일 간격) / 파란 삼각형은 원장님 대응(지시)</small></div></div><p class="sg-head" style="font-size:15px">'+esc(stay||'기록이 더 쌓이면 여정이 보여요')+'</p>'+sgJourney(s,hist)+'<div class="sg-two" style="margin-top:8px"><div><div class="sg-qt">단계가 바뀐 순간과 이유</div>'+transHtml+'</div><div>'+dens+'</div></div></div>'
   +'<div class="card sg-card"><div class="sg-h"><span class="sg-n">3</span><div><b>이렇게 따라가세요</b><small>역할과 순서와 성공 기준</small></div></div>'+rmHtml+'<div class="row" style="margin-top:12px;gap:10px"><button class="btn" data-sgsend="'+s.id+'" data-sgtid="'+tid+'" data-sgtext="'+esc(orderText)+'" style="height:46px">선생님께 지시로 보내기</button><span class="sub">보내기 초안: '+esc(orderText)+'</span></div></div></div>';
 }
 function sgGroup(list,all,label){
