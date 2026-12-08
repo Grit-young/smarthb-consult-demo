@@ -735,7 +735,17 @@ aside.side{width:296px}
 .cr-card.on{background:linear-gradient(180deg,#f0fbf5,#e1f4ea);border-color:#a9dcc0}.cr-card.on .ck{background:#2fa36b;color:#fff}.cr-card.on .cd1 b{background:#2fa36b}
 .cr-foot{margin:6px 26px 0;font-size:12px;color:#8a8576;text-align:center}
 @media(max-width:860px){.cr-g4,.cr-g2,.cr-g3,.cr-steps{grid-template-columns:1fr}.cr-hero{padding:22px 18px}.cr-sec{margin:12px 12px}.cr-one{margin:-14px 12px 0}}
-.cr-send{margin-top:10px;width:100%;border:1px solid #1f86cb;background:#1f86cb;color:#fff;border-radius:11px;padding:9px 10px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.cr-send:hover{background:#176fae}.cr-send.sent{background:#e6f5ec;border-color:#9fd5b6;color:#1f7a4d}.cr-sendall{margin-top:12px;width:100%;border:2px dashed #1f86cb;background:#f4f9fe;color:#1f6fb0;border-radius:13px;padding:11px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}.cr-sendall:hover{background:#e6f2fc}.cr-own{margin-top:10px;text-align:center;font-size:12.5px;font-weight:800;color:#6f6a5b;background:#eceae3;border-radius:11px;padding:8px}</style>
+.cr-send{margin-top:10px;width:100%;border:1px solid #1f86cb;background:#1f86cb;color:#fff;border-radius:11px;padding:9px 10px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.cr-send:hover{background:#176fae}.cr-send.sent{background:#e6f5ec;border-color:#9fd5b6;color:#1f7a4d}.cr-sendall{margin-top:12px;width:100%;border:2px dashed #1f86cb;background:#f4f9fe;color:#1f6fb0;border-radius:13px;padding:11px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}.cr-sendall:hover{background:#e6f2fc}.cr-own{margin-top:10px;text-align:center;font-size:12.5px;font-weight:800;color:#6f6a5b;background:#eceae3;border-radius:11px;padding:8px}
+.dial{position:relative;width:360px;height:34px;border-radius:12px;background:#fff;border:1px solid #d9d2c0;box-shadow:inset 0 2px 5px rgba(0,0,0,.08),0 1px 0 #fff;perspective:420px;overflow:hidden;cursor:grab;touch-action:none;user-select:none}.dial:active{cursor:grabbing}
+.dial .dwin{position:absolute;left:50%;top:3px;bottom:3px;width:94px;transform:translateX(-50%);border-radius:9px;background:#1f86cb;box-shadow:0 3px 8px -2px rgba(31,134,203,.7);pointer-events:none}
+.dial .dd{position:absolute;left:50%;top:50%;border:0;background:transparent;font:inherit;font-size:12.5px;color:#4b473d;white-space:nowrap;padding:0 4px;display:flex;align-items:baseline;gap:4px;line-height:1;cursor:inherit;will-change:transform,opacity}.dial .dd em{font-style:normal;font-size:11px;color:#8a8576}
+.dial .dd.cur{color:#fff;font-weight:800;font-size:13.5px}.dial .dd.cur em{color:#cfe8fa}
+.dfade,.dhint,.dial small{display:none}
+.hrows{display:grid;gap:8px}.hrow{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:center}.hrn{display:flex;flex-direction:column;line-height:1.2}.hrn b{font-size:13px}.hrn small{font-size:10.5px;color:#1f6fb0;font-weight:700}
+.hwheel{position:relative;height:44px;overflow:hidden;perspective:700px;cursor:grab;touch-action:pan-y;user-select:none;border-radius:12px;background:linear-gradient(180deg,#f3efe4,#ebe6d8);box-shadow:inset 0 2px 5px rgba(0,0,0,.08)}.hwheel:active{cursor:grabbing}
+.hcl{position:absolute;left:0;top:4px;height:36px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;box-shadow:0 3px 6px -3px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.5) inset;will-change:transform,opacity}.hcl i{font-style:normal;font-size:9.5px;opacity:.85}.hcl b{font-size:12.5px}
+.hsnd,.hsync{border:1px solid #d9d2c0;background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-left:6px;color:#4b473d}.hsnd:hover,.hsync:hover{background:#f1ede2}
+.dial .dd.cur{background:transparent!important;box-shadow:none!important}.dial .dd{flex-direction:row!important}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -3071,17 +3081,28 @@ function ntBind(){
  b.onclick=async()=>{try{const p=await Notification.requestPermission();if(p==='granted'){b.style.display='none';toast('알림을 켰어요 새 지시나 일정이 오면 알려 드려요')}else toast('알림이 막혀 있어요 브라우저 설정에서 허용해 주세요')}catch(e){toast('알림을 켜지 못했어요')}};
 }
 
-// ===== 날짜 돌림판과 14일 보고 비율 (밀어서 날짜를 돌려 고르는 화면) =====
+// ===== 날짜 돌림판 (위쪽 날짜 선택 / 선생님별 4주 보고 비율) =====
+const RS={ac:null};
+function rollTick(power){
+ if(localStorage.getItem('cs_snd')==='off')return;
+ try{RS.ac=RS.ac||new (window.AudioContext||window.webkitAudioContext)();const ac=RS.ac;if(ac.state==='suspended')ac.resume();const t=ac.currentTime;
+  const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type='square';o.frequency.setValueAtTime(950+Math.random()*260,t);f.type='bandpass';f.frequency.value=1500;
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(0.05*(power||1),t+0.002);g.gain.exponentialRampToValueAtTime(0.0001,t+0.03);
+  o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+0.035)}catch(e){}
+}
+function sndOn(){return localStorage.getItem('cs_snd')!=='off'}
 function dialDays(){const out=[];let d=lastSchoolDay();for(let i=0;i<150;i++){if(isWk(d))out.unshift(d);d=addDays(d,-1)}if(V.dDate&&!out.includes(V.dDate)){out.push(V.dDate);out.sort()}return out}
 function dialHtml(){
  const ds=dialDays();V._dial=ds;
- return '<div class="dial" id="dial" title="좌우로 밀어서 날짜를 돌려 보세요"><div class="dfade l"></div><div class="dfade r"></div>'+ds.map((x,i)=>'<button class="dd" data-i="'+i+'">'+md(x)+'<small>'+DAYS[new Date(x+'T12:00:00').getDay()]+'</small></button>').join('')+'<div class="dhint">좌우로 밀어 보세요</div></div>';
+ return '<div class="dial" id="dial" title="좌우로 밀어서 날짜를 돌려 보세요"><div class="dwin"></div>'+ds.map((x,i)=>'<button class="dd" data-i="'+i+'"><span>'+md(x)+'</span><em>'+DAYS[new Date(x+'T12:00:00').getDay()]+'</em></button>').join('')+'</div>';
 }
 function bindDial(){
  const el=document.getElementById('dial');if(!el)return;const ds=V._dial;const items=[...el.querySelectorAll('.dd')];const n=ds.length;
- let center=Math.max(0,ds.indexOf(V.dDate));let vel=0,drag=false,lastX=0,startX=0,raf=0,target=null,commitT=0;
- const STEP=24,R=200;const clamp=v=>Math.max(0,Math.min(n-1,v));
- const lay=()=>{items.forEach((b,i)=>{const o=i-center;if(Math.abs(o)>3.6){b.style.display='none';return}b.style.display='';const a=o*STEP*Math.PI/180;const c=Math.cos(a);b.style.transform='translate(-50%,-50%) translateX('+(R*Math.sin(a)).toFixed(1)+'px) scale('+(0.55+0.45*c).toFixed(3)+') rotateY('+(-o*STEP*0.9).toFixed(1)+'deg)';b.style.opacity=Math.max(0,c*c*1.05-.05).toFixed(2);b.style.zIndex=String(100-Math.round(Math.abs(o)*10));b.classList.toggle('cur',Math.abs(o)<0.5)})};
+ let center=Math.max(0,ds.indexOf(V.dDate));let vel=0,drag=false,lastX=0,startX=0,raf=0,target=null,commitT=0,lastInt=Math.round(center);
+ const STEP=26,R=150;const clamp=v=>Math.max(0,Math.min(n-1,v));
+ const lay=()=>{
+  const ci=Math.round(center);if(ci!==lastInt){lastInt=ci;rollTick(1)}
+  items.forEach((b,i)=>{const o=i-center;if(Math.abs(o)>3.4){b.style.display='none';return}b.style.display='';const a=o*STEP*Math.PI/180;const c=Math.cos(a);b.style.transform='translate(-50%,-50%) translateX('+(R*Math.sin(a)).toFixed(1)+'px) scale('+(0.78+0.22*c).toFixed(3)+') rotateY('+(-o*STEP*0.85).toFixed(1)+'deg)';b.style.opacity=Math.max(0.15,c*c).toFixed(2);b.style.zIndex=String(100-Math.round(Math.abs(o)*10));b.classList.toggle('cur',Math.abs(o)<0.5)})};
  const settle=()=>{const idx=Math.round(center);clearTimeout(commitT);commitT=setTimeout(async()=>{if(ds[idx]&&ds[idx]!==V.dDate){V.dDate=ds[idx];V.hEnd=null;V.calSel=ds[idx];try{await loadRange(ds[idx])}catch(e){}if(V.view==='today')render()}},220)};
  const tick=()=>{if(drag)return;
   if(target!==null){const d=target-center;center+=d*0.22;if(Math.abs(d)<0.004){center=target;target=null;lay();settle();return}}
@@ -3089,169 +3110,47 @@ function bindDial(){
   lay();raf=requestAnimationFrame(tick)};
  const go=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)};
  el.addEventListener('pointerdown',e=>{drag=true;lastX=startX=e.clientX;vel=0;target=null;cancelAnimationFrame(raf);clearTimeout(commitT);try{el.setPointerCapture(e.pointerId)}catch(x){}});
- el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX;lastX=e.clientX;center=clamp(center-dx/62);vel=-dx/62*0.9;lay()});
+ el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX;lastX=e.clientX;center=clamp(center-dx/48);vel=-dx/48*0.9;lay()});
  const up=e=>{if(!drag)return;drag=false;if(Math.abs(e.clientX-startX)<5){const b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.dd');if(b){target=+b.dataset.i;vel=0}}go()};
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
- el.addEventListener('wheel',e=>{e.preventDefault();target=null;vel=0;center=clamp(center+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/110);lay();clearTimeout(el._wt);el._wt=setTimeout(()=>{target=Math.round(center);go()},90)},{passive:false});
+ el.addEventListener('wheel',e=>{e.preventDefault();target=null;vel=0;center=clamp(center+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/90);lay();clearTimeout(el._wt);el._wt=setTimeout(()=>{target=Math.round(center);go()},90)},{passive:false});
  lay();
 }
-function heatDays(){const out=[];let d=lastSchoolDay();for(let i=0;i<150;i++){if(isWk(d))out.unshift(d);d=addDays(d,-1)}if(V.dDate&&!out.includes(V.dDate)){out.push(V.dDate);out.sort()}return out}
-function heatGrid(all){
- const ts=activeTeachers();const N=all.length;
- const head='<div class="hn"></div>'+all.map((x,i)=>{const m=+x.slice(5,7);const first=i===0||all[i-1].slice(5,7)!==x.slice(5,7);return '<div class="hh">'+(first?'<em>'+m+'월</em>':'')+(+x.slice(8))+'일</div>'}).join('');
- const rows=ts.map(t=>{const kids=kidsOf(t.id);return '<div class="hn">'+esc(t.name.replace(' 선생님',''))+'</div>'+all.map(x=>{const c=new Set(S.records.filter(r=>r.date===x&&r.teacherId===t.id).map(r=>r.studentId)).size;const p=kids.length?c/kids.length:0;const bg=p===0?'#efebe4':'rgba(31,134,203,'+(0.18+p*.82).toFixed(2)+')';return '<div class="hc" style="background:'+bg+';color:'+(p>.45?'#fff':'#6a665e')+'" title="'+md(x)+' '+c+'명">'+Math.round(p*100)+'</div>'}).join('')}).join('');
- return head+rows;
+// ----- 선생님별 4주 보고 비율 (줄마다 따로 돌아가요) -----
+function heatDays(){const out=[];let d=lastSchoolDay();for(let i=0;i<150;i++){if(isWk(d))out.unshift(d);d=addDays(d,-1)}if(V.dDate&&!out.includes(V.dDate))out.push(V.dDate),out.sort();return out}
+function heatData(all){
+ const ts=activeTeachers();const idx={};all.forEach((d,i)=>idx[d]=i);
+ return ts.map(t=>{const kids=kidsOf(t.id);const sets=all.map(()=>new Set());S.records.forEach(r=>{if(r.teacherId===t.id&&idx[r.date]!=null)sets[idx[r.date]].add(r.studentId)});return {t,p:sets.map(s=>kids.length?s.size/kids.length:0),c:sets.map(s=>s.size)}});
 }
 function heatCard(days){
  const all=heatDays();V._heat=all;if(!V.hEnd||!all.includes(V.hEnd))V.hEnd=V.dDate&&all.includes(V.dDate)?V.dDate:all[all.length-1];
- return '<div class="card heatc"><div class="row" style="margin-bottom:8px"><h2 style="margin:0;flex:1">최근 4주 보고 비율</h2><span class="heatrange" id="heatRange"></span></div><div class="heatw" id="heatw"><div class="heatg" id="heatg">'+heatGrid(all)+'</div></div><p class="sub" style="margin-top:8px">수강생 중 보고된 비율이에요 진할수록 많이 보고했어요 <b>좌우로 밀면 날짜가 굴러가요</b> 멈춘 날짜까지 4주(평일 20일)를 보여 줘요</p></div>';
+ const rows=activeTeachers();
+ return '<div class="card heatc"><div class="row" style="margin-bottom:10px"><h2 style="margin:0;flex:1">최근 4주 보고 비율</h2><button class="hsnd" id="hSnd">소리 '+(sndOn()?'켬':'끔')+'</button><button class="hsync" id="hSync">모든 줄 같은 날짜로</button></div><div class="hrows" id="hrows">'+rows.map((t,r)=>'<div class="hrow"><div class="hrn"><b>'+esc(t.name.replace(' 선생님',''))+'</b><small class="hre" data-r="'+r+'"></small></div><div class="hwheel" data-r="'+r+'"></div></div>').join('')+'</div><p class="sub" style="margin-top:10px">칸마다 날짜와 보고 비율이에요 <b>줄을 좌우로 밀면 그 선생님 줄만 돌아가요</b> 진할수록 많이 보고했어요</p></div>';
 }
 function bindHeat(){
- const w=document.getElementById('heatw');if(!w)return;const g=document.getElementById('heatg');const all=V._heat;const NC=20,GAP=4,NAME=88;
- let cw=0,step=0,user=false,ut=0;
- const setup=()=>{const W=w.clientWidth;cw=Math.max(30,(W-NAME-GAP*NC)/NC);step=cw+GAP;g.style.gridTemplateColumns=NAME+'px repeat('+all.length+','+cw+'px)'};
- const idxEnd=()=>Math.max(0,all.indexOf(V.hEnd));
- const startIdx=()=>Math.max(0,Math.min(all.length-NC,Math.round(w.scrollLeft/step)));
- const label=()=>{const s=startIdx();const r=document.getElementById('heatRange');if(r)r.textContent=md(all[s])+' ~ '+md(all[Math.min(all.length-1,s+NC-1)])};
- const pos=i=>{w.scrollTo({left:Math.max(0,(i+1-NC)*step),behavior:'auto'});label()};
- setup();pos(idxEnd());
- const touchUser=()=>{user=true;clearTimeout(ut)};
- let drag=false,sx=0,sl=0,vel=0,lastX=0,raf=0,st=0;
- const snap=()=>{if(!user)return;const s=startIdx();V.hEnd=all[Math.min(all.length-1,s+NC-1)];w.scrollTo({left:s*step,behavior:'smooth'});label();ut=setTimeout(()=>{user=false},500)};
- const fling=()=>{if(drag)return;w.scrollLeft-=vel;vel*=0.93;label();if(Math.abs(vel)>0.4){raf=requestAnimationFrame(fling)}else snap()};
- w.addEventListener('pointerdown',e=>{touchUser();if(e.pointerType==='touch')return;drag=true;sx=lastX=e.clientX;sl=w.scrollLeft;vel=0;cancelAnimationFrame(raf);w.classList.add('drag');try{w.setPointerCapture(e.pointerId)}catch(x){}});
- w.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX;lastX=e.clientX;vel=dx;w.scrollLeft=sl-(e.clientX-sx);label()});
- const up=()=>{if(!drag)return;drag=false;w.classList.remove('drag');raf=requestAnimationFrame(fling)};
- w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
- w.addEventListener('wheel',touchUser,{passive:true});w.addEventListener('touchstart',touchUser,{passive:true});
- w.addEventListener('scroll',()=>{label();if(!user)return;clearTimeout(st);st=setTimeout(()=>{if(!drag)snap()},140)},{passive:true});
- loadRange(addDays(today(),-150)).then(()=>{if(V.view!=='today'||!document.getElementById('heatg'))return;g.innerHTML=heatGrid(all);setup();pos(idxEnd())}).catch(()=>{});
+ const box=document.getElementById('hrows');if(!box)return;const all=V._heat;const N=all.length;let data=heatData(all);const NC=20;
+ const wheels=[...box.querySelectorAll('.hwheel')];const ends=wheels.map(()=>Math.max(NC-1,all.indexOf(V.hEnd)));
+ const R=wheels.map((w,r)=>({w,r,e:ends[r],vel:0,drag:false,lastX:0,target:null,raf:0,cells:[],lastInt:Math.round(ends[r])}));
+ let focus=0;
+ const build=()=>{R.forEach(o=>{const d=data[o.r];o.w.innerHTML=all.map((x,i)=>{const p=d.p[i];const bg=p===0?'#efebe4':'rgba(31,134,203,'+(0.2+p*.8).toFixed(2)+')';const first=i===0||all[i-1].slice(5,7)!==x.slice(5,7);return '<div class="hcl" title="'+md(x)+' '+d.c[i]+'명" style="background:'+bg+';color:'+(p>.45?'#fff':'#5f5a4c')+'"><i>'+(first?(+x.slice(5,7))+'/':'')+(+x.slice(8))+'</i><b>'+Math.round(p*100)+'</b></div>'}).join('');o.cells=[...o.w.children]})};
+ const lay=o=>{
+  const W=o.w.clientWidth;const step=W/NC;const mid=o.e-(NC-1)/2;const ri=Math.round(o.e);if(ri!==o.lastInt){o.lastInt=ri;rollTick(.8)}
+  for(let i=0;i<N;i++){const c=o.cells[i];const u=(i-mid)/(NC/2);if(Math.abs(u)>1.12){c.style.display='none';continue}c.style.display='';const au=Math.abs(u);const sc=1-0.2*au*au;const ry=-u*34;c.style.width=(step-4)+'px';c.style.transform='translateX('+((i-(o.e-(NC-1)))*step+2).toFixed(1)+'px) translateZ(0) scale('+sc.toFixed(3)+') rotateY('+ry.toFixed(1)+'deg)';c.style.opacity=Math.max(0.25,1-0.55*au*au*au).toFixed(2);c.style.zIndex=String(50-Math.round(au*20))}
+  const lab=box.querySelector('.hre[data-r="'+o.r+'"]');if(lab)lab.textContent='~ '+md(all[Math.max(0,Math.min(N-1,ri))])};
+ const clamp=v=>Math.max(NC-1,Math.min(N-1,v));
+ const tick=o=>{if(o.drag)return;if(o.target!==null){const d=o.target-o.e;o.e+=d*0.2;if(Math.abs(d)<0.004){o.e=o.target;o.target=null;lay(o);return}}else{o.e=clamp(o.e+o.vel);o.vel*=0.93;if(Math.abs(o.vel)<0.004)o.target=Math.round(o.e)}lay(o);o.raf=requestAnimationFrame(()=>tick(o))};
+ const go=o=>{cancelAnimationFrame(o.raf);o.raf=requestAnimationFrame(()=>tick(o))};
+ R.forEach(o=>{
+  o.w.addEventListener('pointerdown',e=>{o.drag=true;o.lastX=e.clientX;o.vel=0;o.target=null;focus=o.r;cancelAnimationFrame(o.raf);try{o.w.setPointerCapture(e.pointerId)}catch(x){}});
+  o.w.addEventListener('pointermove',e=>{if(!o.drag)return;const dx=e.clientX-o.lastX;o.lastX=e.clientX;const step=o.w.clientWidth/NC;o.e=clamp(o.e-dx/step);o.vel=-dx/step*0.9;lay(o)});
+  const up=()=>{if(!o.drag)return;o.drag=false;go(o)};o.w.addEventListener('pointerup',up);o.w.addEventListener('pointercancel',up);
+  o.w.addEventListener('wheel',e=>{e.preventDefault();focus=o.r;o.target=null;o.vel=0;o.e=clamp(o.e+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/60);lay(o);clearTimeout(o._wt);o._wt=setTimeout(()=>{o.target=Math.round(o.e);go(o)},90)},{passive:false});
+ });
+ build();R.forEach(lay);
+ const sy=document.getElementById('hSync');if(sy)sy.onclick=()=>{const t=Math.round(R[focus].e);R.forEach(o=>{o.target=t;o.vel=0;go(o)})};
+ const sb=document.getElementById('hSnd');if(sb)sb.onclick=()=>{localStorage.setItem('cs_snd',sndOn()?'off':'on');sb.textContent='소리 '+(sndOn()?'켬':'끔');if(sndOn())rollTick(1.2)};
+ loadRange(addDays(today(),-150)).then(()=>{if(V.view!=='today'||!document.getElementById('hrows'))return;data=heatData(all);build();R.forEach(lay)}).catch(()=>{});
 }
-// ===== 선생님 코칭 리포트 (신호 의미 행동 실행 점검) =====
-const CO_KEY=(x,k)=>'cs_'+k+'_'+S.aid+'_'+x.t.id;
-function coWeek(){const d=new Date(today()+'T12:00:00');const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toISOString().slice(0,10)}
-function coSnapTake(x){
- const k=CO_KEY(x,'snap');let a=[];try{a=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}
- const cur={date:today(),rate:Math.round(x.rate*100),weak:Math.round(x.weakRatio*100),care:x.care.length,quiet:x.quiet.length,red:x.redKids};
- const old=a.filter(s=>s.date<=addDays(today(),-5)).pop();
- const recent=a.find(s=>s.date>addDays(today(),-6));
- if(!recent){a.push(cur);a=a.slice(-6);try{localStorage.setItem(k,JSON.stringify(a))}catch(e){}}
- return {cur,old,first:a.length<=1&&!old};
-}
-function coTrend(label,now,was,good){const d=now-was;if(d===0)return '<span class="cot flat">'+label+' 그대로 '+now+'</span>';const better=good==='down'?d<0:d>0;return '<span class="cot '+(better?'up':'dn')+'">'+label+' '+was+' → '+now+(better?' 좋아졌어요':' 살펴보세요')+'</span>'}
-function coKidTop(x,key){const m={};x.recs.forEach(r=>(r.items||[]).forEach(i=>{if(i.cat===key)m[r.studentId]=(m[r.studentId]||0)+1}));return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([id,n])=>({k:stu(id),n})).filter(o=>o.k)}
-function coStyle(x,stats){
- const avg=anaAvg(stats);const ax=anaAxes(x,stats);const n=Math.max(1,x.kids.length);const cr=x.care.length/n,qr=x.quiet.length/n;
- const avgRate=avg[0],avgDepth=avg[1];
- if(cr>=0.3||x.redKids>=3)return 'crisis';
- if(x.rate<=avgRate*0.7&&ax[1].v<=avgDepth*1.05)return 'quiet';
- if(ax[3].v<0.6)return 'cause';
- if(qr>=0.2)return 'skew';
- if(x.rate>=avgRate*1.15&&ax[1].v>=avgDepth)return 'steady';
- return 'stable';
-}
-function coPlan(x,sty,stats){
- const top=x.top[0]?x.top[0][0]:'막힌 개념';const names=x.care.slice(0,3).map(c=>c.k.name);const nm=names.join(' ')||'우선 아이';const t=x.t.name.replace(' 선생님','');
- const tc=Object.entries(x.cz).sort((p,q)=>q[1]-p[1])[0];const tcn=tc?tc[0]:'원인 표시';
- const tgt=Math.max(0,x.care.length-2);
- const D=(key)=>({
-  crisis:{label:'지금 도움이 필요한 반',def:t+' 선생님 반은 살필 수강생이 '+x.care.length+'명으로 많아요 혼자 감당하기 어려운 양일 수 있어요 의욕은 있는데 방법이 막힌 상태로 읽어요 (추정)',
-   say:'"'+t+' 선생님 반에서 '+x.care.length+'명이 연습 필요로 올라와 있어요 혼자 안고 가시지 않게 이번 주는 '+nm+' 세 명만 같이 보죠 학부모 연락은 제가 먼저 할게요"',
-   dont:'숫자만 보여 주면서 왜 이렇게 됐는지 묻는 것 (방어하게 만들어요)',reduce:'해야 할 일을 3명으로 줄여 주고 학부모 연락을 원장이 맡아요',
-   steps:[['월','10분 면담','질문은 두 개만 이번 주 가장 힘든 아이는 누구인가요 제가 도와드릴 수 있는 것은 무엇인가요','우선 케어 3명이 정해져요'],['수','우선 3명 수업 시작 5분','수업 시작에 '+top+' 한 문제씩 풀게 하고 막히면 보고에 한 줄로 남겨요 원장은 해당 학부모께 안내 문자를 보내요','3명 중 2명 이상 보고에 '+top+' 기록이 남아요'],['금','5분 재점검','이 화면을 다시 열어 살필 수강생 숫자와 위험 신호를 같이 봐요 줄었으면 칭찬부터 해요','살필 수강생 '+x.care.length+'명에서 '+(tgt)+'명 이하']]},
-  quiet:{label:'기록이 아직 어려운 선생님',def:t+' 선생님은 보고 꾸준함 '+Math.round(x.rate*100)+'%로 학원 평균보다 낮아요 수업은 해도 말로 남기는 습관이 아직 안 붙은 상태로 읽어요 (추정) 기록이 적으면 반의 문제도 안 보여요',
-   say:'"선생님 수업이 궁금해서 그래요 수업 끝나고 30초만 말로 남겨 주시면 제가 정리해서 도움이 될 것만 돌려 드릴게요"',
-   dont:'기록이 적다고 지적하거나 횟수를 채우라고 압박하는 것 (더 안 하게 돼요)',reduce:'한 번에 한 아이 한 문장만 해도 된다고 말해 줘요 보고 시간을 수업 끝 5분 전으로 고정해요',
-   steps:[['월','가볍게 요청','수업 끝나기 5분 전을 음성 보고 시간으로 정해요 목표는 하루 3명 한 문장씩','이번 주 보고 꾸준함 '+Math.round(x.rate*100)+'%에서 +10%포인트'],['수','작은 칭찬','남긴 기록 중 좋았던 한 줄을 골라 읽어 주며 이 한 줄이 도움이 됐다고 말해요','선생님이 먼저 한 번 더 남겨요'],['금','돌려주기','이번 주 기록으로 만든 반 요약을 선생님께 보여 줘요 쓸모를 느끼게 해요','다음 주 목표를 선생님이 직접 정해요']]},
-  cause:{label:'막힌 곳은 보는데 원인은 약한 선생님',def:t+' 선생님은 막힌 곳은 잘 남기는데 원인 표시가 비어 있어요 (원인 짚는 힘 '+Math.round(anaAxes(x,stats)[3].v*100)+'%) 무엇이 문제인지 구분하는 힘을 키워 주면 수업 처방이 정확해져요 (추정)',
-   say:'"막힌 곳을 꼼꼼히 남겨 주셔서 도움이 많이 돼요 한 가지만 더 부탁드려요 막힌 이유가 개념인지 계산 실수인지 문제 읽기인지 한 단어만 붙여 주세요"',
-   dont:'기록 양을 더 늘리라고 하는 것 (이미 충분해요 방향만 바꿔요)',reduce:'원인은 세 단어 중 고르기만 하면 되게 해요 (개념 부족 계산 실수 문제 읽기)',
-   steps:[['월','원인 단어 3개 알려 주기','개념 부족 계산 실수 문제 읽기 세 단어만 붙이면 된다고 설명해요','이번 주 막힘 기록 중 원인 표시 80% 이상'],['수','같이 한 건 해 보기','가장 막힌 아이 한 명을 놓고 원인이 무엇이었는지 같이 짚어 봐요','선생님이 원인을 직접 말해요'],['금','처방 연결','원인별로 다음 수업에서 할 한 가지를 정해요 ('+tcn+'이면 그에 맞는 한 문제)','원인과 처방이 짝지어 남아요']]},
-  skew:{label:'일부 아이만 보는 선생님',def:t+' 선생님 반은 기록이 한 번도 없는 아이가 '+x.quiet.length+'명이에요 눈에 잘 띄는 아이 위주로 보고 있을 수 있어요 (추정) 조용한 아이가 학부모 불만이 되기 쉬워요',
-   say:'"우리 반에서 이번 기간 기록이 없는 친구가 '+x.quiet.length+'명이에요 일부러 안 본 게 아니라 눈에 안 띄었을 거예요 이번 주는 그 친구들 이름 한 번씩만 불러 주세요"',
-   dont:'기록 없는 아이를 선생님 잘못으로 말하는 것',reduce:'기록 없는 아이 이름을 대신 뽑아서 주고 한 줄씩만 남기게 해요',
-   steps:[['월','명단 건네기','기록 없는 '+x.quiet.length+'명 이름을 선생님께 전달해요','이번 주 안에 모두 한 줄 기록'],['수','조용한 아이 3명 먼저','오늘 수업에서 세 명에게 질문을 한 번씩 건네고 반응을 한 줄로 남겨요','3명 기록 완료'],['금','남은 명단 확인','이 화면에서 기록 없음 숫자를 봐요','기록 없음 '+x.quiet.length+'명에서 '+Math.max(0,x.quiet.length-3)+'명 이하']]},
-  steady:{label:'믿고 맡기며 키우는 선생님',def:t+' 선생님은 보고 꾸준함 '+Math.round(x.rate*100)+'%로 학원에서 높은 편이고 기록도 자세해요 이 선생님의 방식이 학원 표준이 될 수 있어요',
-   say:'"선생님 기록이 학원에서 제일 도움이 돼요 이 방식을 다른 선생님들과 나누고 싶은데 10분만 소개해 주실 수 있을까요"',
-   dont:'잘한다고 일을 더 얹기만 하는 것 (인정과 권한을 같이 주세요)',reduce:'발표는 선택으로 하고 준비는 원장이 도와요',
-   steps:[['월','먼저 인정','구체적으로 칭찬해요 (어떤 기록이 어떤 도움이 되었는지 한 줄)','선생님이 반응해요'],['수','방식 정리','이 선생님의 보고 방식을 세 줄로 정리해요 원장이 대신 써도 돼요','표준 초안 완성'],['금','나눔 시간','다른 선생님들께 5분 소개 선생님 이름으로 해요','다음 주 다른 선생님 보고 꾸준함 +5%포인트']]},
-  stable:{label:'안정적으로 가는 선생님',def:t+' 선생님은 눈에 띄는 문제가 없고 고르게 가고 있어요 지금은 한 단계 더 성장할 목표 한 가지를 같이 정할 때예요',
-   say:'"요즘 잘 가고 있어요 다음 한 달 동안 선생님이 더 키우고 싶은 것 하나만 정해 볼까요"',
-   dont:'문제가 없다고 관심을 끊는 것 (신뢰가 식어요)',reduce:'목표는 선생님이 고르게 해요 원장은 확인만 해요',
-   steps:[['월','목표 묻기','더 키우고 싶은 것 하나를 묻고 적어 둬요','목표 한 줄 정해요'],['수','작은 시도','목표에 맞는 한 가지를 수업에 넣어요','시도 기록 1건'],['금','가볍게 확인','결과를 3분 대화로 확인해요','다음 달 목표 확정']]}
- })[key];
- return D(sty);
-}
-function anaReport(x,stats,aud){aud=aud||CO_AUDIENCE;const OWN=aud==='owner';
- const d=anaDeep(x,stats);const sty=coStyle(x,stats);const P=coPlan(x,sty,stats);const snap=coSnapTake(x);const pc=v=>Math.round(v*100);
- const ax=d.ax;const avg=d.avg;
- const score=Math.round((ax.reduce((s,a)=>s+a.v,0)/ax.length)*100);
- const lv=d.j.lv;const ringCol=['#2fa36b','#e8a21b','#d8453f'][lv];
- const n=Math.max(1,x.kids.length);const goods=coKidTop(x,'good').slice(0,2);
- const wk=coWeek();const doneKey=CO_KEY(x,'plan')+'_'+wk;let done={};try{done=JSON.parse(localStorage.getItem(doneKey)||'{}')}catch(e){}
- const doneN=P.steps.filter((s,i)=>done[i]).length;let sent={};try{sent=JSON.parse(localStorage.getItem(CO_KEY(x,'sent')+'_'+wk)||'{}')}catch(e){}
- const tr=snap.old?'<div class="cotrow">'+coTrend('살필 수강생',snap.cur.care,snap.old.care,'down')+coTrend('보고 꾸준함',snap.cur.rate,snap.old.rate,'up')+coTrend('보고 없는 수강생',snap.cur.quiet,snap.old.quiet,'down')+'<span class="sub">비교 기준 '+md(snap.old.date)+'</span></div>':'<div class="cotrow"><span class="cot flat">첫 점검이에요 오늘 숫자를 기준으로 저장했어요 다음 주부터 변화가 나와요</span></div>';
- const good=d.good.length?d.good:[];const bad=d.bad;
- const four=[
-  ['good','잘하고 있어요',good.length?good.map(g=>'<li>'+esc(g)+'</li>').join(''):'<li>아직 눈에 띄는 강점이 없어요 기록이 쌓이면 보여요</li>','먼저 칭찬으로 시작하세요'],
-  ['grow','보완하면 좋아요',bad.length?bad.map(g=>'<li>'+esc(g)+'</li>').join(''):'<li>평균보다 낮은 항목이 없어요</li>','한 번에 하나만 요청하세요'],
-  ['think','함께 고민할 점',(d.read?'<li>'+esc(d.read)+'</li>':'')+(d.sharedTxt?'<li>'+esc(d.sharedTxt)+'</li>':''),'원인이 선생님인지 교재인지 먼저 가려요'],
-  ['risk','지금 위험한 신호',x.redKids>=1||x.care.length>=3?'<li>살필 수강생 '+x.care.length+'명'+(x.redKids?' / 빨강 신호 '+x.redKids+'명':'')+'</li><li>이 아이들의 학부모 연락이 이번 주 안에 필요해요</li>':'<li>당장 위험한 신호는 없어요</li>',x.care.length>=3?'이번 주 안에 행동하세요':'지켜보면 돼요']
- ];
- const parents=x.care.slice(0,2);
- return '<div class="cr">'
- +'<div class="cr-hero"><div class="cr-id">'+av(x.t.name)+'<div><div class="cr-nm">'+esc(x.t.name)+' 코칭 리포트</div><div class="cr-sub">기록 '+x.recs.length+'건과 반 전체 숫자를 비교해 읽었어요</div></div></div><div class="cr-score" style="--c:'+ringCol+';--p:'+score+'"><div><b>'+score+'</b><small>종합</small></div></div></div>'
- +'<div class="cr-one"><span class="jb '+d.j.cl+'">'+d.j.nm+'</span> '+esc(d.j.sum)+'</div>'
- +'<div class="cr-step"><b>1</b>신호 <i></i><b>2</b>의미 <i></i><b>3</b>행동 <i></i><b>4</b>점검</div>'
- // 1 신호
- +'<div class="cr-sec"><div class="cr-h"><span>1</span>신호 <small>숫자가 말하는 것</small></div><div class="cr-g4">'+ax.map((a,i)=>{const gap=a.v-avg[i];return '<div class="cr-gauge"><div class="gl">'+a.k+'</div><div class="gv">'+pc(a.v)+'<small>%</small></div><div class="gb"><i style="width:'+pc(a.v)+'%;background:'+(gap>=0.04?'linear-gradient(90deg,#43c08a,#1f9d6a)':gap<=-0.04?'linear-gradient(90deg,#f4a06d,#e8743b)':'linear-gradient(90deg,#8dbbe0,#1f86cb)')+'"></i><u style="left:'+pc(avg[i])+'%"></u></div><div class="gs">학원 평균 '+pc(avg[i])+'% '+(gap>=0.04?'위':gap<=-0.04?'아래':'비슷')+'</div><div class="gt">'+a.tip+'</div></div>'}).join('')+'</div>'+tr+'</div>'
- // 2 의미
- +'<div class="cr-sec"><div class="cr-h"><span>2</span>의미 <small>그래서 무슨 뜻인가</small></div><div class="cr-g2">'+four.map(f=>'<div class="cr-tile '+f[0]+'"><div class="tt">'+f[1]+'</div><ul>'+(f[2]||'<li>해당 없음</li>')+'</ul><div class="tg">'+f[3]+'</div></div>').join('')+'</div></div>'
- // 관리 스타일
- +(OWN?'<div class="cr-sec cr-style"><div class="cr-h"><span>★</span>이 선생님을 대하는 법 <small>'+esc(P.label)+'</small></div><p class="cr-def">'+esc(P.def)+'</p><div class="cr-g3"><div class="cr-say"><div class="tt">이렇게 말해 보세요</div><p>'+esc(P.say)+'</p></div><div class="cr-dont"><div class="tt">이건 피하세요</div><p>'+esc(P.dont)+'</p></div><div class="cr-ease"><div class="tt">부담을 줄이는 법</div><p>'+esc(P.reduce)+'</p></div></div></div>':'')
- // 3 행동
- +(OWN?'<div class="cr-sec"><div class="cr-h"><span>3</span>이번 주 실행 플랜 <small>누르면 완료 표시 '+doneN+'/3</small></div><div class="cr-prog"><i style="width:'+(doneN/3*100)+'%"></i></div><div class="cr-steps">'+P.steps.map((s,i)=>'<div class="cr-card'+(done[i]?' on':'')+'" data-copl="'+i+'" role="button" tabindex="0"><div class="cd1"><b>'+s[0]+'요일</b><em>'+esc(s[1])+'</em><span class="ck">'+(done[i]?'완료':'하기')+'</span></div><p>'+esc(s[2])+'</p><div class="ok"><b>성공 기준</b> '+esc(s[3])+'</div>'+(coTeacherMsg(x,sty,i)&&x.t.id!=='owner'?'<button class="cr-send'+(sent[i]?' sent':'')+'" data-cosend="'+i+'">'+(sent[i]?'지시로 보냄 (다시 보내기)':'선생님께 지시로 보내기')+'</button>':(coTeacherMsg(x,sty,i)?'':'<div class="cr-own">원장님이 직접 하는 일이에요</div>'))+'</div>').join('')+'</div>'+(x.t.id!=='owner'?'<button class="cr-sendall" data-cosend="all">선생님이 할 일을 한 번에 지시로 보내기</button>':'')+'</div>':'')
- // 학부모
- +(OWN?'<div class="cr-sec"><div class="cr-h"><span>♥</span>학부모 신뢰와 수강 유지 <small>이 반에서 연락할 곳</small></div><div class="cr-g2">'
- +'<div class="cr-tile risk"><div class="tt">먼저 걱정 해소가 필요한 곳</div><ul>'+(parents.length?parents.map(c=>'<li><b>'+esc(c.k.name)+'</b> 연습 필요 '+c.w+'건 / 이번 주 안에 원장이 먼저 안내해요</li>').join(''):'<li>지금은 없어요</li>')+'</ul><div class="tg">문자 예시 "이번 주 '+esc(parents[0]?parents[0].k.name:'아이')+'의 '+esc(x.top[0]?x.top[0][0]:'연습 부분')+'을 같이 보고 있어요 집에서는 한 문제만 확인해 주세요"</div></div>'
- +'<div class="cr-tile good"><div class="tt">좋은 소식을 먼저 보낼 곳</div><ul>'+(goods.length?goods.map(g=>'<li><b>'+esc(g.k.name)+'</b> 잘하는 기록 '+g.n+'건 / 칭찬 문자로 신뢰를 쌓아요</li>').join(''):'<li>잘하는 기록이 더 쌓이면 보여요</li>')+'</ul><div class="tg">걱정만 알리면 불안해져요 좋은 소식과 같이 보내세요</div></div></div></div>':'')
- +'<div class="cr-foot">숫자 규칙으로 읽은 비서 브리핑이에요 단정이 아니라 추정이고 선생님과 대화로 확인하세요</div></div>';
-}
-
-// 누르면 완료 표시 / 지시로 보내기 (원장님 판단을 거쳐 선생님께 전달)
-const CO_AUDIENCE='owner';
-// 선생님 화면에도 코칭을 열 때: CO_TEACHER_VIEW 를 true 로 바꾸고 선생님 메뉴에 한 줄을 넣으면 된다 (docs/COACH-AUDIENCE.md)
-// 선생님에게는 신호와 의미만 보이고 행동 코칭(대하는 법 실행 플랜 학부모 연락)은 anaReport 의 aud 값으로 가려진다
-const CO_TEACHER_VIEW=false;
-function coFind(m){return (V.anaStats||[]).find(s=>m.innerText.includes(s.t.name+' 코칭 리포트'))}
-function coTeacherMsg(x,sty,i){
- const top=x.top[0]?x.top[0][0]:'막힌 개념';const nm=x.care.slice(0,3).map(c=>c.k.name).join(' ')||'우선 아이';const qn=x.quiet.slice(0,6).map(c=>c.k.name).join(' ');const q3=x.quiet.slice(0,3).map(c=>c.k.name).join(' ');
- const M={crisis:[null,'이번 주 '+nm+' 세 명은 수업 시작할 때 '+top+' 한 문제씩만 풀게 해 주세요 막히면 보고에 한 줄만 남겨 주세요 학부모 안내는 제가 할게요',null],
-  quiet:['수업 끝나기 5분 전에 하루 3명만 한 문장씩 말로 남겨 주세요 길게 안 하셔도 괜찮아요',null,null],
-  cause:['막힌 이유를 한 단어만 붙여 주세요 개념 부족 계산 실수 문제 읽기 중에 고르시면 돼요','이번 주 가장 막힌 아이 한 명은 왜 막혔는지 한 줄로 남겨 주세요','원인별로 다음 수업에서 해 볼 한 가지를 보고에 같이 남겨 주세요'],
-  skew:['이번 기간 기록이 없는 친구예요 '+qn+' 이번 주 안에 한 줄씩만 남겨 주세요 일부러 안 본 게 아니라 눈에 안 띄었을 거예요','오늘 수업에서 '+q3+' 에게 질문을 한 번씩 건네 보시고 반응을 한 줄 남겨 주세요',null],
-  steady:[null,null,'다른 선생님들께 보고 방식을 5분만 소개해 주실 수 있을까요 부담되시면 편하게 말씀 주세요'],
-  stable:[null,'더 키우고 싶은 것 하나를 수업에 넣어 보시고 해 본 것을 한 줄 남겨 주세요',null]}[sty];
- return M?M[i]:null;
-}
-function coSendOpen(x,which){
- let o=document.getElementById('coSend');if(o)o.remove();
- const sty0=coStyle(x,V.anaStats);const t=x.t.name.replace(' 선생님','');
- const one=i=>'선생님 이번 주 부탁드려요 '+coTeacherMsg(x,sty0,i);
- const text=which==='all'?[0,1,2].filter(i=>coTeacherMsg(x,sty0,i)).map(i=>'['+['월','수','금'][i]+'요일] '+coTeacherMsg(x,sty0,i)).join('\n'):one(+which);
- o=document.createElement('div');o.id='coSend';o.className='anamodal';o.style.zIndex='10001';
- o.innerHTML='<div class="anam-box" style="max-width:560px;padding:22px 24px!important"><button class="anam-x">닫기</button><h2 style="margin:0 0 4px">'+esc(x.t.name)+'께 지시로 보내기</h2><p class="sub" style="margin:0 0 12px">비서가 쓴 초안이에요 원장님 생각과 경험을 덧붙여 고친 뒤 보내세요 보내면 선생님 화면과 알림으로 가요</p><textarea id="coTx" rows="'+(which==='all'?9:5)+'" style="width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px 13px">'+esc(text)+'</textarea><button class="btn" id="coGo" style="width:100%;justify-content:center;margin-top:12px">지시로 보내기</button></div>';
- document.body.appendChild(o);o.onclick=e=>{if(e.target===o||e.target.classList.contains('anam-x'))o.remove()};
- o.querySelector('#coGo').onclick=async()=>{const v=o.querySelector('#coTx').value.trim();if(!v){toast('내용을 적어 주세요');return}const b=o.querySelector('#coGo');b.disabled=true;
-  try{await addDoc(col('orders'),{date:today(),studentId:'',teacherId:x.t.id,text:v,status:'대기',result:'',resultDate:'',createdAt:serverTimestamp(),from:'coach'});
-   const k=CO_KEY(x,'sent')+'_'+coWeek();let s={};try{s=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}if(which==='all'){[0,1,2].forEach(i=>s[i]=1)}else s[which]=1;try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}
-   o.remove();toast(x.t.name+' 화면에 지시가 올라갔어요');const m=document.getElementById('anaModal');if(m){const bx=m.querySelector('.anam-box');const top=bx.scrollTop;bx.innerHTML='<button class="anam-x">닫기</button>'+anaReport(x,V.anaStats);bx.scrollTop=top}}
-  catch(e){b.disabled=false;toast('보내지 못했어요 '+String(e&&e.code||''))}};
-}
-document.addEventListener('click',e=>{const m=document.getElementById('anaModal');if(!m||!e.target.closest)return;const send=e.target.closest('[data-cosend]');const b=e.target.closest('[data-copl]');if(!send&&!b)return;const x=coFind(m);if(!x)return;
- if(send){coSendOpen(x,send.dataset.cosend);return}
- const i=+b.dataset.copl;const k=CO_KEY(x,'plan')+'_'+coWeek();let done={};try{done=JSON.parse(localStorage.getItem(k)||'{}')}catch(er){}done[i]=!done[i];try{localStorage.setItem(k,JSON.stringify(done))}catch(er){}const sc=m.querySelector('.anam-box');const top=sc.scrollTop;sc.innerHTML='<button class="anam-x">닫기</button>'+anaReport(x,V.anaStats);sc.scrollTop=top});
-
 // ===== 본사 시연판 브랜드: 스마트해법수학 BI 와 마스코트 글로리 (본사 글로리 2.0 그림) =====
 const GL_POSES=['wave','wink','curious','wow','happy','heart','cheer','pencil','book','walk','tablet','paw'];
 const GL_COMMON=[{t:'스마트해법수학과 함께해요',p:'paw'},{t:'아이를 먼저 아는 하루 만들어요',p:'wink'},{t:'기록은 제가 같이 챙길게요',p:'pencil'}];
