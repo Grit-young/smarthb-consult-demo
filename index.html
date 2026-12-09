@@ -1029,7 +1029,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.25.6';
+const APP_VER='1.26.0';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1347,7 +1347,7 @@ function rGate(){
  }
  if(GATE.mode==='teacher'){
   h+='<div class="card lg-card"><h2>선생님 로그인</h2>';
-  if(GATE.testT){h+='<div class="field"><label>아이디</label><input value="'+(GATE.testT==='test00'?'test00':'test')+'" disabled></div><div class="field"><label>비밀번호</label><input id="tTestPw" type="password"></div><button class="btn full" id="tTestGo">로그인</button><div class="links"><a href="#" id="tTestBack">학원 코드로 들어가기</a><span class="sep"></span><a href="#" data-back>처음으로</a></div>'}
+  if(GATE.testT){h+='<div class="field"><label>아이디</label><input value="'+(typeof GATE.testT==='string'?GATE.testT:'test')+'" disabled></div><div class="field"><label>비밀번호</label><input id="tTestPw" type="password"></div><button class="btn full" id="tTestGo">로그인</button><div class="links"><a href="#" id="tTestBack">학원 코드로 들어가기</a><span class="sep"></span><a href="#" data-back>처음으로</a></div>'}
   else if(!GATE.codeInfo){h+='<div class="field"><label>학원 코드 6자리 또는 아이디</label><input id="tCode" maxlength="6" value="'+esc(GATE.code)+'" style="letter-spacing:.3em;text-align:center;font-size:18px"></div><button class="btn full" id="tCodeGo">다음</button><div class="links"><a href="#" data-back>처음으로</a></div>'}
   else if(!GATE.tsel){h+='<p class="sub lg-sub">'+esc(GATE.codeInfo.name)+' / 내 이름을 눌러 주세요</p><div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">'+(GATE.codeInfo.teachers||[]).filter(t=>!t.archived).map(t=>'<button class="tbtn" data-ts="'+t.id+'" style="padding:12px 14px;flex-direction:row;align-items:center">'+av(t.name,'sm')+'<b style="font-size:15px">'+esc(t.name)+'</b></button>').join('')+'</div><div class="links"><a href="#" id="tCodeBack">학원 코드 다시 넣기</a><span class="sep"></span><a href="#" data-back>처음으로</a></div>'}
   else{const t=GATE.tsel;h+='<div class="row" style="margin-bottom:6px">'+av(t.name)+'<b style="font-size:16px">'+esc(t.name)+'</b></div><div class="field"><label>비밀번호 (6자 이상)</label><input id="tPw" type="password" inputmode="numeric" autocomplete="current-password"></div><button class="btn full" id="tGo">로그인</button><div class="links"><a href="#" id="tNew">비밀번호 만들기</a><span class="sep"></span><a href="#" id="tForgot">비밀번호 찾기</a><span class="sep"></span><a href="#" id="tOther">다른 이름 고르기</a><span class="sep"></span><a href="#" data-back>처음으로</a></div><p class="sub lg-msg">처음이면 비밀번호 만들기를 누르고 원장님 승인을 받아요</p>'}
@@ -1366,9 +1366,9 @@ function rGate(){
  on('oRe',async()=>{const em=document.getElementById('oEm').value.trim();if(!em){gmsg('이메일을 먼저 넣어 주세요');return}try{await sendPasswordResetEmail(auth,em);gmsg('비밀번호 바꾸는 메일을 보냈어요')}catch(e){gmsg('메일을 보내지 못했어요 주소를 확인해 주세요')}});
  on('oGo',ownerGo);
  on('oCode',async()=>{const c=(prompt('학원 코드 6자리를 넣어 주세요 (내 학원 서버를 쓰는 학원)')||'').trim();if(!/^\d{6}$/.test(c))return;try{const s=await getDoc(doc(cdb,'consultCodes',c));if(!s.exists()){gmsg('없는 학원 코드예요');return}const b=s.data().backend||null;if(needSwitch(b)){setBackend(b);location.href='/?code='+c;return}gmsg('이 주소 그대로 로그인하면 돼요')}catch(e){gmsg('잠시 뒤 다시 해 주세요')}});
- on('tCodeGo',()=>{GATE.code=document.getElementById('tCode').value.trim();{const cl=GATE.code.toLowerCase();if(cl==='test'||cl==='test00'){GATE.testT=cl;GATE.msg='';rGate();return}}loadCode()});
+ on('tCodeGo',()=>{GATE.code=document.getElementById('tCode').value.trim();{const cl=GATE.code.toLowerCase();if(cl==='test'||cl==='test00'||cl==='hbtest'){GATE.testT=cl;GATE.msg='';rGate();return}}loadCode()});
  on('tTestBack',()=>{GATE.testT=false;GATE.code='';rGate()});
- on('tTestGo',async()=>{const t0=GATE.testT==='test00';if(document.getElementById('tTestPw').value!==(t0?'test00':'test')){gmsg('비밀번호가 맞지 않아요');return}gmsg('확인 중이에요');try{const s=await getDoc(doc(cdb,'consultCodes',t0?'297010':'775749'));const ci=s.data();const t=(ci.teachers||[]).find(x=>(x.name||'').includes('박서연'));GATE.codeInfo=ci;localStorage.setItem('cs_aid',ci.aid);try{await signInWithEmailAndPassword(auth,teacherEmail(ci.aid,t.id,t.gen),t0?'test00':'258014')}catch(e1){await signInWithEmailAndPassword(auth,teacherEmail(ci.aid,t.id,t.gen),authPw(TEMP_PW));localStorage.setItem('cs_temp_'+ci.aid,'1')}}catch(e){gmsg('시연 계정으로 들어가지 못했어요 ('+(e.code||e.message||'')+')')}});
+ on('tTestGo',async()=>{const t0=GATE.testT==='test00';if(document.getElementById('tTestPw').value!==(GATE.testT==='hbtest'?'hbtest':t0?'test00':'test')){gmsg('비밀번호가 맞지 않아요');return}gmsg('확인 중이에요');try{const s=await getDoc(doc(cdb,'consultCodes',t0?'297010':'775749'));const ci=s.data();const t=(ci.teachers||[]).find(x=>(x.name||'').includes('박서연'));GATE.codeInfo=ci;localStorage.setItem('cs_aid',ci.aid);try{await signInWithEmailAndPassword(auth,teacherEmail(ci.aid,t.id,t.gen),t0?'test00':'258014')}catch(e1){await signInWithEmailAndPassword(auth,teacherEmail(ci.aid,t.id,t.gen),authPw(TEMP_PW));localStorage.setItem('cs_temp_'+ci.aid,'1')}}catch(e){gmsg('시연 계정으로 들어가지 못했어요 ('+(e.code||e.message||'')+')')}});
  root.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{GATE.tsel=GATE.codeInfo.teachers.find(t=>t.id===b.dataset.ts);GATE.msg='';rGate()});
  on('tGo',()=>teacherGo(false));on('tNew',()=>teacherGo(true));
 }
@@ -1379,7 +1379,7 @@ async function loadCode(){
 }
 async function ownerGo(){
  let em=document.getElementById('oEm').value.trim(),pw=document.getElementById('oPw').value;
- if(GATE.mode==='owner'&&!ADMINP&&em.toLowerCase()==='test'&&pw==='test'){em='seohee-demo@consult-app.kr';pw='Seohee#2026'}
+ if(GATE.mode==='owner'&&!ADMINP&&((em.toLowerCase()==='test'&&pw==='test')||(em.toLowerCase()==='hbtest'&&pw==='hbtest'))){em='seohee-demo@consult-app.kr';pw='Seohee#2026'}
  if(GATE.mode==='owner'&&!ADMINP&&em.toLowerCase()==='solo'&&pw==='solo'){em='solo-demo@consult-app.kr';pw='Solo#2026demo'}
  if(GATE.mode==='owner'&&!ADMINP&&em&&!em.includes('@'))em=em.toLowerCase()+'@consult-app.kr';
  if(!em||pw.length<6){gmsg('이메일과 6자 이상 비밀번호를 넣어 주세요');return}
@@ -4678,11 +4678,9 @@ document.addEventListener('click',e=>{
  const t=e.target;if(!t||!t.closest)return;
  const sm=t.closest('[data-sm]');if(sm){GATE.sm=sm.dataset.sm;document.querySelectorAll('[data-sm]').forEach(b=>b.classList.toggle('on',b===sm))}
 });
-// 시연 링크 두 가지 (?demo=team 원장과 선생님 버전 / ?demo=solo 1인 원장 버전) 다른 계정으로 열려 있으면 로그아웃하고 시연 계정으로 자동 로그인한다
-(function(){try{const dm=new URLSearchParams(location.search).get('demo');const DM={solo:['solo-demo@consult-app.kr','solo'],team:['seohee-demo@consult-app.kr','test'],test00:['test00@consult-app.kr','test00'],test01:['test01@consult-app.kr','test01']};if(!DM[dm])return;
- const want=DM[dm][0],id=DM[dm][1];
- const un=onAuthStateChanged(auth,u=>{un();if(u&&String(u.email||'').toLowerCase()!==want){signOut(auth).then(()=>location.reload()).catch(()=>location.reload())}});
- let n=0,clicked=false,sent=false;const t=setInterval(()=>{n++;const em=document.getElementById('oEm');if(em){if(!em.value){em.value=id;const pw=document.getElementById('oPw');if(pw)pw.value=id}if(!sent){sent=true;setTimeout(()=>{const go=document.getElementById('oGo');if(go)go.click()},400)}clearInterval(t);return}const go=document.getElementById('gO');if(go&&!clicked){clicked=true;go.click()}if(n>80)clearInterval(t)},300)}catch(e){}})();
+// 시연 링크 (주소 뒤에 ?demo 를 붙이면 이 탭에서 처음 열 때 한 번 로그아웃해서 첫 화면(원장님 선생님 로그인)부터 보여 준다 새로 고침 때는 다시 로그아웃하지 않는다)
+(function(){try{const p=new URLSearchParams(location.search);if(!p.has('demo'))return;if(sessionStorage.getItem('cs_demo_fresh'))return;sessionStorage.setItem('cs_demo_fresh','1');
+ const un=onAuthStateChanged(auth,u=>{un();if(u){signOut(auth).then(()=>location.reload()).catch(()=>location.reload())}})}catch(e){}})();
 // ===== 학습 로드맵 (아이를 고르면 본사 단원 유형 4201개 중 학습한 유형과 성취를 보여 준다) =====
 // 근거는 본사 세부 유형 자료(signal.json 초1~중3 단원 111개 유형 4201개)와 아이별 보고의 단원과 유형 표시
 const RD={unit:'',sid:''};
