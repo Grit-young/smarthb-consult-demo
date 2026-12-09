@@ -939,7 +939,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.16.4';
+const APP_VER='1.16.5';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -4356,7 +4356,7 @@ function haBuild(){
  HA.docs=[];const nd=small?36:84;for(let i=0;i<nd;i++)HA.docs.push(haDoc(haR(HA.dx0,HA.dx1),haR(HA.dy0,HA.dy1),false));HA.docs.sort((a,b)=>a.z-b.z);
  // 입체 지식 지도
  const R=HA.R;HA.nodes=[];HA.links=[];const N=HA.nodes;
- N.push({x:0,y:0,z:0,r:24*HA.k+9,t:'hub',g:1,ph:0});
+ N.push({x:0,y:0,z:0,r:33*HA.k+13,t:'hub',g:1,ph:0});
  const shell=(n,rad,types,rr)=>{for(let i=0;i<n;i++){const phi=Math.acos(1-2*(i+.5)/n),th=Math.PI*(1+Math.sqrt(5))*i;const d=rad*haR(.9,1.1);N.push({x:Math.sin(phi)*Math.cos(th)*d,y:Math.cos(phi)*d*.9,z:Math.sin(phi)*Math.sin(th)*d,r:rr*haR(.85,1.15),t:types[i%types.length],g:0,ph:Math.random()*6.28})}};
  const n1=small?5:7,n2=small?11:18,n3=small?16:26;
  shell(n1,R*.42,['teacher'],10*HA.k+3);shell(n2,R*.78,['kid','doc','kid'],7.5*HA.k+2.5);shell(n3,R*1.08,['dot','doc','dot','kid'],5*HA.k+2);
