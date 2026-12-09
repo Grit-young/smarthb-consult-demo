@@ -974,6 +974,33 @@ aside.side{width:296px}
 .rl.ok{border-left-color:#2fa36b;background:#f1faf5}.rl.warn{border-left-color:#f07a1a;background:#fff5ec}.rl.seen{border-left-color:#8dbfe6}.rl.cur{cursor:default;outline:2px solid #0089db;font-weight:800}
 .rl-none{font-size:12px;color:#8a96a0}.rl-msg{margin:0 0 12px;padding:9px 12px;border-radius:10px;background:#eaf6ff;color:#0b4f8a;font-size:12.8px;line-height:1.5}
 @media(max-width:1000px){.rl-box{grid-template-columns:1fr}.rl-mid{transform:rotate(90deg)}.pace .pr{grid-template-columns:1fr}.pace .tks{display:none}}
+
+/* 1.21.0 학습 로드맵 새 디자인과 세부 유형 접기 */
+.rd.vp-page{padding:0;border:0;background:transparent;box-shadow:none}
+.rdh{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:20px;padding:22px 26px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#0a4f8a,#0089db 55%,#37b4f2);box-shadow:0 18px 34px -22px rgba(0,100,180,.8);margin-bottom:16px}
+.rdh.g{background:linear-gradient(135deg,#0c5a3d,#1f9d68 60%,#4fcf9c)}.rdh.b{background:linear-gradient(135deg,#7a3a08,#e07a1c 60%,#f6b24a)}
+.rdh-l small{opacity:.92;font-size:13px}.rdh-l em{display:block;font-style:normal;font-size:12px;opacity:.88;margin-top:10px}.rdh-l>b{display:block;font-size:26px;line-height:1.25;margin:2px 0 14px}
+.rdh-k{display:flex;gap:10px;flex-wrap:wrap}.rdh-k span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);border-radius:14px;padding:8px 14px;font-size:12px;display:flex;flex-direction:column;gap:2px}.rdh-k span b{font-size:22px;line-height:1.1;display:block}.rdh-k .g{background:rgba(120,230,170,.3)}.rdh-k .w{background:rgba(255,190,110,.34)}
+.rdh-r{display:flex;flex-direction:column;gap:8px;justify-content:center;align-items:flex-start}.rdh-r small{font-size:12px;opacity:.92}.rdh-r .pill{background:#fff;color:#0a5f9f;font-weight:800;font-size:19px;padding:9px 18px;border-radius:99px}.rdh-r .pill.g{color:#12794f}.rdh-r .pill.b{color:#b85a12}.rdh-r span{font-size:13px;opacity:.96}.rdh-r .btn{margin-top:6px;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.55)}
+.jt{position:relative;margin:40px 6px 80px}.jt-bar{display:flex;gap:4px}
+.jt-g{position:relative;min-width:0;height:48px;border-radius:12px;border:1px solid #c9dded;background:#eef4f9;overflow:hidden;cursor:pointer;font:inherit;padding:0;display:flex;align-items:center;justify-content:center}
+.jt-g i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,rgba(0,137,219,.16),rgba(0,137,219,.4))}.jt-g b{position:relative;font-size:13.5px;color:#24506f}
+.jt-g u{position:absolute;right:5px;top:4px;text-decoration:none;font-size:10px;font-weight:800;background:#f07a1a;color:#fff;border-radius:99px;padding:0 6px}
+.jt-g.me{border-color:#0089db}.jt-g.me b{color:#0a5f9f;font-size:15px}.jt-g.on{box-shadow:0 0 0 3px rgba(0,137,219,.35);background:#e3f1fc}
+.jt-pins{position:absolute;left:0;right:0;top:0;height:48px;pointer-events:none}
+.pin{position:absolute;top:0;height:48px}.pin em{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;color:#fff}.pin::before{content:'';position:absolute;left:-1.5px;width:3px;border-radius:2px}
+.pin.m::before{top:-8px;height:34px;background:#0089db}.pin.m em{top:-34px;background:#0089db;font-size:12.5px;box-shadow:0 4px 10px -4px rgba(0,100,180,.7)}
+.pin.s::before{top:20px;height:44px;background:#8a96a0}.pin.s em{top:64px;background:#8a96a0}
+.pin.a::before{top:20px;height:44px;background:#7c6cf0}.pin.a em{top:64px;background:#7c6cf0}.pin.a.l2::before{height:68px}.pin.a.l2 em{top:88px}
+.jt-cap{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#5b7083;margin:-58px 0 16px}.jt-cap i.b{display:inline-block;width:12px;height:12px;border-radius:4px;background:rgba(0,137,219,.35);margin-right:5px;vertical-align:-1px}.jt-cap u{text-decoration:none;display:inline-block;background:#f07a1a;color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:0 6px;margin-right:5px}
+.rd-gu{margin:0 0 14px;padding:16px 18px;border-radius:18px;background:#fff;border:1px solid #d6e9f6}.rd-gu .gh{font-size:15px;font-weight:800;color:#0a5f9f;margin-bottom:10px}
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.gcols.one{grid-template-columns:repeat(4,1fr);gap:6px}.gcol{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;align-content:start}.gcol small{grid-column:1/-1;font-size:11.5px;font-weight:800;color:#7a99b0}.gcols .rd-u{min-height:40px;font-size:12px}
+.rdw{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#fff5ec;border:1px solid #f6d9bf}.rdw.ok{background:#f1faf5;border-color:#cfeadb}.rdw>b{font-size:13px;color:#b85a12;margin-right:4px}.rdw.ok>b{color:#1f7a4d}.rdw>span{font-size:12.5px;color:#4a5b68}.rd-gb em{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:#a0692e}
+.rd-ud{margin:0 0 14px}
+.rd-tyf{margin-top:8px;border-top:1px dashed #d6e9f6;padding-top:8px}.rd-tyf>summary{cursor:pointer;font-weight:800;font-size:13.5px;color:#0a5f9f;list-style:none;display:flex;gap:10px;align-items:center}.rd-tyf>summary::-webkit-details-marker{display:none}.rd-tyf>summary::before{content:'▸';transition:transform .15s}.rd-tyf[open]>summary::before{transform:rotate(90deg)}.rd-tyf summary em{font-style:normal;font-weight:600;font-size:12px;color:#5b7083}.rd-tyf .rd-tys{margin-top:8px}
+.rd-all{margin:10px 0;border:1px solid #d6e9f6;border-radius:14px;background:#fff;padding:0 14px}.rd-all>summary{cursor:pointer;padding:12px 0;font-weight:800;font-size:13.5px;color:#34424e;list-style:none}.rd-all>summary::-webkit-details-marker{display:none}.rd-all>summary::before{content:'▸ ';color:#0089db}.rd-all[open]>summary::before{content:'▾ '}.rd-all[open]{padding-bottom:12px}
+.dlf>summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none}.dlf>summary::-webkit-details-marker{display:none}.dlf>summary::before{content:'▸';font-size:16px;color:#c0352f;transition:transform .15s}.dlf[open]>summary::before{transform:rotate(90deg)}.dlt{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#fff;border:1px solid #f3c9c5;color:#a8342e}.dlhint{margin-left:auto;font-size:12px;color:#8a8576}.dlf[open] .dlhint{display:none}
+@media(max-width:1000px){.rdh{grid-template-columns:1fr}.gcols{grid-template-columns:1fr}.gcols.one{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -994,7 +1021,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.20.0';
+const APP_VER='1.21.0';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1899,7 +1926,7 @@ async function kidDetail(kb,embed){
  b+='<div class="grid g2"><div class="card"><h2>주별 기록 흐름</h2>'+weekBars(A,from,to)+'<h3>기록 종류</h3><div class="row" style="gap:18px">'+donut(cat)+'<div>'+legend(cat)+'</div></div></div><div class="card"><h2>연습이 필요한 개념</h2>'+(A.concepts.length?A.concepts.slice(0,6).map(c=>'<div class="box '+(c.status==='나아지는 중'?'good':'weak')+'" style="padding:10px 13px"><div class="row"><b>'+esc(c.concept)+'</b><span class="sub">'+esc(c.area)+'</span><span style="flex:1"></span><span class="chip '+(c.status==='나아지는 중'?'c-good':c.status==='새로 보임'?'c-ask':'c-weak')+'">'+c.status+'</span><b>'+c.count+'번</b></div><div class="sub" style="font-size:12px">'+c.list.map(i=>md(i.date)).join(' / ')+'</div></div>').join(''):'<div class="empty">이 기간에는 없어요</div>')+'<h3>영역별</h3>'+(Object.keys(A.areaCnt).length?Object.entries(A.areaCnt).sort((a,b)=>b[1]-a[1]).map(([a,n])=>'<div class="barrow"><span class="lb">'+a+'</span><div class="hbar warm"><i style="width:'+(n/mxA*100)+'%"></i></div><b>'+n+'번</b></div>').join(''):'<div class="sub">없음</div>')+'</div></div>';
  b+='<div class="grid g2"><div class="card"><h2>날짜별 기록</h2><div class="tl">'+(A.recs.length?[...A.recs].reverse().map(r=>'<div class="d">'+md(r.date)+' <span class="sub" style="font-weight:500">'+esc(tch(r.teacherId)?.name||'')+'</span> '+metaBadges(getMeta(r))+'</div>'+(r.items||[]).map(itLine).join('')+(getMeta(r).plan?'<div class="sub" style="font-size:12.5px;margin-left:4px">다음 수업 '+esc(getMeta(r).plan)+'</div>':'')).join(''):'<div class="empty">이 기간에 기록이 없어요</div>')+'</div></div><div class="card"><h2>지도 요청</h2>'+(S.orders.filter(o=>o.studentId===s.id).map(o=>'<div class="order '+(o.status==='완료'?'done':o.status==='확인'?'ok':'')+'"><div class="row"><span class="sub">'+md(o.date)+'</span>'+stChip(o.status)+'</div>'+esc(o.text)+(o.result?'<div style="margin-top:6px"><b>결과</b> '+esc(o.result)+'</div>':'')+'</div>').join('')||'<div class="empty">아직 없어요</div>')+'</div></div>';
  {const g=sigGuessCard(s);if(g)b=b.replace('<div class="grid g4" style="margin-bottom:18px">',()=>g+'<div class="grid g4" style="margin-bottom:18px">')}
- {const dl=drillOf(s.id);if(dl.length)b=b.replace('<div class="grid g4" style="margin-bottom:18px">','<div class="card" style="'+(dl.some(x=>x.dates.length>=3)?'border-color:#f3c9c5;background:linear-gradient(180deg,#fff8f7,#fdeeec)':'')+'"><h2>신호등 세부 유형 기록 '+(dl.some(x=>x.dates.length>=3)?'<span class="chip c-weak">드릴 필요 '+dl.filter(x=>x.dates.length>=3).length+'개</span>':'')+'</h2><p class="sub" style="margin-top:-6px">같은 세부 유형이 3번 쌓이면 드릴 필요로 표시돼요 번호로 신호등 유형학습에서 바로 찾을 수 있어요</p>'+drillBox(dl)+'</div><div class="grid g4" style="margin-bottom:18px">')}
+ {const dl=drillOf(s.id);if(dl.length)b=b.replace('<div class="grid g4" style="margin-bottom:18px">','<div class="card" style="'+(dl.some(x=>x.dates.length>=3)?'border-color:#f3c9c5;background:linear-gradient(180deg,#fff8f7,#fdeeec)':'')+'"><details class="dlf"><summary><h2 style="display:inline-block;margin:0">신호등 세부 유형 기록 '+(dl.some(x=>x.dates.length>=3)?'<span class="chip c-weak">드릴 필요 '+dl.filter(x=>x.dates.length>=3).length+'개</span>':'')+'</h2><span class="chip">'+dl.length+'개</span>'+dl.filter(x=>x.dates.length>=3).slice(0,3).map(x=>'<span class="dlt">'+esc(x.name)+'</span>').join('')+'<span class="dlhint">눌러서 펼치기</span></summary><p class="sub" style="margin:10px 0 8px">같은 세부 유형이 3번 쌓이면 드릴 필요로 표시돼요 번호로 신호등 유형학습에서 바로 찾을 수 있어요</p>'+drillBox(dl)+'</details></div><div class="grid g4" style="margin-bottom:18px">')}
  kb.innerHTML=b;setRead(A.all.map(r=>r.id));bindPeriod();bindRec(kb);bindSigGuess(kb,s);
  if(isOwner()){kidNotesCard(s.id).then(h=>{if(h&&document.getElementById('kbody')===kb||h&&kb.isConnected){kb.insertAdjacentHTML('beforeend',h)}})}
  const tr=document.getElementById('toRep');if(tr)tr.onclick=()=>{V.view='report';render();window.scrollTo(0,0)};
@@ -4649,25 +4676,46 @@ function rdHtml(sid){
  const stats={};ord.forEach(u=>{stats[u.c]=rdUnitStat(u,ev)});
  let nL=0,nG=0,nW=0,nU=0;ord.forEach(u=>{const t=stats[u.c];nL+=t.learned;nG+=t.good;nW+=t.weak;if(t.learned||t.recN)nU++});
  const cu=ord.find(u=>u.c===cur.c);
- if(!RD.unit||RD.sid!==sid){RD.sid=sid;RD.unit=cu?cu.c:((ord.find(u=>stats[u.c].learned)||{}).c||'')}
- const lv=(MP.nodes.find(n=>n.id==='s:'+sid)||{}).lv||'';
- const head='<div class="rd-h"><div><b>'+esc(s.name)+'</b> <span class="sub">'+esc(s.grade||'')+(lv?' / 신호 '+lv:'')+'</span><div class="sub">'+(s.enrolledAt?'등록 '+md(s.enrolledAt)+' 부터 '+rdMonthsSince(s.enrolledAt)+' 지났어요':'등록일 정보가 없어요')+'</div></div><div class="rd-pos">'+(cu?'<small>지금 위치 ('+cur.how+')</small><b>'+rdGr(cu.g)+' '+(rdTerm(cu.t)?rdTerm(cu.t)+' ':'')+esc(nmz(cu.n))+'</b>':'<small>지금 위치</small><b>아직 알 수 없어요</b><em>보고에 단원이 쌓이면 표시돼요</em>')+'</div><div class="mp-bt"><button class="btn gray sm" id="rdOpen">아이 기록 열기</button></div></div>';
- const kp='<div class="rd-k"><div><small>학습한 유형</small><b>'+nL+'개</b><em>전체 '+RD.nstd+'개 중 '+(RD.nstd?(nL/RD.nstd*100).toFixed(1):0)+'%</em></div><div class="g"><small>성취</small><b>'+nG+'개</b><em>잘 해낸 유형</em></div><div class="w"><small>연습 필요</small><b>'+nW+'개</b><em>다시 볼 유형</em></div><div><small>지나온 단원</small><b>'+nU+'개</b><em>전체 '+ord.length+'개 중</em></div></div>';
- const cols=['e1','e2','e3','e4','e5','e6','m1','m2','m3'].map(g=>{const us=ord.filter(u=>u.g===g);let lastT='';const cells=us.map(u=>{const t=stats[u.c];const pct=t.learned&&t.total?Math.max(10,Math.round(t.learned/t.total*100)):(t.recN?8:0);const tl=(u.t!==lastT&&rdTerm(u.t))?'<div class="rd-t">'+rdTerm(u.t)+'</div>':'';lastT=u.t;
-   return tl+'<button class="rd-u '+t.st+(u.c===cur.c?' cur':'')+(u.c===RD.unit?' sel':'')+'" data-ru="'+u.c+'" style="--p:'+pct+'%" title="'+esc(nmz(u.n))+(t.learned?' / 학습한 유형 '+t.learned+'개 성취 '+t.good+' 연습 '+t.weak:'')+'"><span>'+esc(nmz(u.n))+'</span>'+(u.c===cur.c?'<i>지금</i>':'')+'</button>'}).join('');
-  return '<div class="rd-c"><div class="rd-ch'+(s.grade===rdGr(g)?' me':'')+'">'+rdGr(g)+'</div>'+cells+'</div>'}).join('');
+ if(RD.sid!==sid){RD.sid=sid;RD.unit=cu?cu.c:'';RD.grade=cu?cu.g:(gcode(s.grade)||'e1');RD.all=false;RD.ty=false}
+ const P=rdPaceInfo(sid,ev,ord,cur,cu);
+ const tone=P.d==null?'':P.d>=0?'g':P.d>=-3?'m':'b';
+ const gl=g=>rdGr(g);
+ const hero='<div class="rdh '+tone+'"><div class="rdh-l"><small>'+esc(s.name)+' '+esc(s.grade||'')+(s.enrolledAt?' / 등록 '+rdMonthsSince(s.enrolledAt):'')+'</small>'+(cu?'<em>지금 위치 ('+cur.how+')</em><b>'+gl(cu.g)+' '+(rdTerm(cu.t)?rdTerm(cu.t)+' ':'')+esc(nmz(cu.n))+'</b>':'<em>지금 위치</em><b>아직 알 수 없어요</b>')+'<div class="rdh-k"><span><b>'+nL+'</b>학습한 유형</span><span class="g"><b>'+nG+'</b>성취</span><span class="w"><b>'+nW+'</b>연습 필요</span><span><b>'+nU+'</b>지나온 단원</span></div></div>'+
+  '<div class="rdh-r">'+(P.d==null?'<div class="pill">비교할 정보가 아직 부족해요</div>':'<small>학교 표준 위치와 비교</small><div class="pill '+tone+'">'+esc(P.dshort)+'</div>'+(P.atxt?'<span>'+esc(P.atxt)+'</span>':'')+'<span>'+esc(P.sp)+'</span>')+'<button class="btn sm" id="rdOpen">아이 기록 열기</button></div></div>';
+ // 여정 한 줄
+ const totalN=ord.length;const pos=i=>Math.max(0,Math.min(100,(i+.5)/totalN*100));
+ const grades=['e1','e2','e3','e4','e5','e6','m1','m2','m3'];
+ const bar=grades.map(g=>{const us=ord.filter(u=>u.g===g);const done=us.filter(u=>stats[u.c].learned||stats[u.c].recN).length;const w=us.length?Math.round(done/us.length*100):0;const warn=us.filter(u=>stats[u.c].st==='warn').length;
+  return '<button class="jt-g'+(RD.grade===g?' on':'')+(cu&&cu.g===g?' me':'')+'" data-rg="'+g+'" style="flex:'+us.length+'" title="'+gl(g)+' 단원 '+us.length+'개 중 '+done+'개 지나옴"><i style="width:'+w+'%"></i><b>'+gl(g)+'</b>'+(warn?'<u>'+warn+'</u>':'')+'</button>'}).join('');
+ const pins=(P.ci>=0?'<span class="pin m" style="left:'+pos(P.ci)+'%"><em>이 아이</em></span>':'')+(P.ei>=0?'<span class="pin s" style="left:'+pos(P.ei)+'%"><em>학교 표준</em></span>':'')+(P.ai>=0?'<span class="pin a'+(Math.abs(pos(P.ai)-pos(P.ei))<9?' l2':'')+'" style="left:'+pos(P.ai)+'%"><em>학원 평균</em></span>':'');
+ const track='<div class="jt"><div class="jt-bar">'+bar+'</div><div class="jt-pins">'+pins+'</div></div><div class="jt-cap"><span><i class="b"></i>지나온 단원 비율</span><span><u>1</u>연습 필요 단원 수</span><span>학년 칸을 누르면 아래에 그 학년 단원이 열려요</span></div>';
+ // 선택한 학년 단원 (두 줄)
+ const unitBtn=u=>{const t=stats[u.c];const pct=t.learned&&t.total?Math.max(10,Math.round(t.learned/t.total*100)):(t.recN?8:0);return '<button class="rd-u '+t.st+(cu&&u.c===cu.c?' cur':'')+(u.c===RD.unit?' sel':'')+'" data-ru="'+u.c+'" style="--p:'+pct+'%" title="'+esc(nmz(u.n))+(t.learned?' / 학습한 유형 '+t.learned+'개 성취 '+t.good+' 연습 '+t.weak:'')+'"><span>'+esc(nmz(u.n))+'</span>'+(cu&&u.c===cu.c?'<i>지금</i>':'')+'</button>'};
+ const gu=ord.filter(u=>u.g===RD.grade);const t1=gu.filter(u=>u.t==='t1'),t2=gu.filter(u=>u.t==='t2');
+ const cols=(t1.length||t2.length)&&RD.grade[0]==='e'?'<div class="gcols"><div class="gcol"><small>1학기</small>'+t1.map(unitBtn).join('')+'</div><div class="gcol"><small>2학기</small>'+t2.map(unitBtn).join('')+'</div></div>':'<div class="gcols one">'+gu.map(unitBtn).join('')+'</div>';
+ const gunits='<div class="rd-gu"><div class="gh">'+gl(RD.grade)+' 단원 '+gu.length+'개</div>'+cols+'</div>';
+ // 먼저 볼 곳
+ const gap=rdGapHtml(stats,ord);
+ const detail='<div id="rdUnit"></div>';
+ const all='<details class="rd-all" id="rdAll"'+(RD.all?' open':'')+'><summary>초1부터 중3까지 단원 111개 전체 표 펼치기</summary>'+rdAllGrid(ord,stats,cu,s)+'</details>';
  const note=nL?'':'<div class="vp-note" style="margin:0 0 10px">아직 이 아이의 보고에 유형 표시가 없어요 선생님이 보고에서 신호등 유형을 고르면 이 지도에 채워져요</div>';
- return '<section class="vp-page rd">'+'<div class="vp-ph"><span class="vp-pn">로드맵</span><div><b>이 아이의 학습 로드맵</b><small>본사 교재 단원 순서 위에서 지나온 곳과 지금 위치를 봐요 (초1 부터 중3 까지)</small></div></div>'+head+kp+rdPaceHtml(sid,ev,ord,cur,cu)+rdGapHtml(stats,ord)+note+
-  '<div class="rd-lg"><span><i class="none"></i>아직 안 함</span><span><i class="ok"></i>학습함 (성취 중심)</span><span><i class="warn"></i>연습 필요가 있음</span><span><i class="seen"></i>단원만 기록됨</span><span><i class="cur"></i>지금 위치</span></div>'+
-  '<div class="rd-g">'+cols+'</div><div id="rdUnit"></div><p class="vp-note">칸 안의 파란 막대는 그 단원의 유형 중 학습한 비율이에요 지금 위치는 기록에서 읽고 기록이 없으면 보고 글에서 추정해요 (추정은 표시)</p></section>';
+ return '<section class="vp-page rd">'+hero+note+track+gap+gunits+detail+all+'<p class="vp-note">지금 위치는 기록에서 읽고 기록이 없으면 보고 글에서 추정해요 학교 표준 위치와 연결선은 추정이에요</p></section>';
+}
+function rdAllGrid(ord,stats,cu,s){
+ const cols=['e1','e2','e3','e4','e5','e6','m1','m2','m3'].map(g=>{const us=ord.filter(u=>u.g===g);let lastT='';const cells=us.map(u=>{const t=stats[u.c];const pct=t.learned&&t.total?Math.max(10,Math.round(t.learned/t.total*100)):(t.recN?8:0);const tl=(u.t!==lastT&&rdTerm(u.t))?'<div class="rd-t">'+rdTerm(u.t)+'</div>':'';lastT=u.t;
+   return tl+'<button class="rd-u '+t.st+(cu&&u.c===cu.c?' cur':'')+(u.c===RD.unit?' sel':'')+'" data-ru="'+u.c+'" style="--p:'+pct+'%"><span>'+esc(nmz(u.n))+'</span></button>'}).join('');
+  return '<div class="rd-c"><div class="rd-ch'+(s.grade===rdGr(g)?' me':'')+'">'+rdGr(g)+'</div>'+cells+'</div>'}).join('');
+ return '<div class="rd-lg"><span><i class="none"></i>아직 안 함</span><span><i class="ok"></i>학습함</span><span><i class="warn"></i>연습 필요 있음</span><span><i class="seen"></i>단원만 기록됨</span><span><i class="cur"></i>지금 위치</span></div><div class="rd-g">'+cols+'</div>';
 }
 function rdUnitHtml(sid){
  const u=SIG.find(x=>x.c===RD.unit);if(!u)return '';const ev=rdEvid(sid);const t=rdUnitStat(u,ev);
  const ty=u.ty.map(g=>{let l=0;const rows=g.s.map(s=>{const c=ev.codes[s[0]];let chip='<span class="rdx-chip n">아직 안 함</span>',cl='';if(c){const gd=c.good.length,w=c.weak.length;if(gd>=w&&gd>0){chip='<span class="rdx-chip g">성취 '+gd+'번</span>';cl='g'}else{chip='<span class="rdx-chip w">연습 필요 '+w+'번'+(w>=3?' (드릴)':'')+'</span>';cl='w'}l++}
    return '<div class="rdx-row '+cl+'"><span class="nm">'+esc(nmz(s[1]))+'</span>'+(s[3]?'<em>'+esc(s[3])+'</em>':'')+chip+'</div>'}).join('');
   return '<div class="rd-ty"><div class="th"><b>'+esc(nmz(g.n))+'</b><small>'+l+' / '+g.s.length+'개 학습</small></div>'+rows+'</div>'}).join('');
- return '<div class="rd-ud">'+rdRelHtml(u,ev)+'<div class="rd-udh"><b>'+rdGr(u.g)+' '+(rdTerm(u.t)?rdTerm(u.t)+' ':'')+esc(nmz(u.n))+'</b><span>유형 '+t.total+'개 중 학습 '+t.learned+'개 / 성취 '+t.good+'개 / 연습 필요 '+t.weak+'개</span></div><div class="rd-tys">'+ty+'</div></div>';
+ return '<div class="rd-ud"><div class="rd-udh"><b>'+rdGr(u.g)+' '+(rdTerm(u.t)?rdTerm(u.t)+' ':'')+esc(nmz(u.n))+'</b><span>유형 '+t.total+'개 중 학습 '+t.learned+'개 / 성취 '+t.good+'개 / 연습 필요 '+t.weak+'개</span></div>'+rdRelHtml(u,ev)+
+  '<details class="rd-tyf" id="rdTy"'+(RD.ty?' open':'')+'><summary>신호등 세부 유형 '+t.total+'개 보기 <em>성취 '+t.good+' / 연습 필요 '+t.weak+'</em></summary><div class="rd-tys">'+ty+'</div></details></div>';
 }
+function rdRedraw(sid){const box=document.getElementById('mpRoad');if(!box)return;box.innerHTML=rdHtml(sid);rdBind(sid)}
 async function mpRoad(sid){
  const box=document.getElementById('mpRoad');if(!box)return;
  if(!sid){box.innerHTML='<div class="rd-hint"><b>아이 한 명을 고르면</b> 초1부터 중3까지 단원 로드맵에서 그 아이가 지나온 곳과 지금 위치 그리고 학습한 유형의 성취가 아래에 열려요</div>';return}
@@ -4680,9 +4728,10 @@ async function mpRoad(sid){
 function rdBind(sid){
  const box=document.getElementById('mpRoad');if(!box)return;
  const ud=document.getElementById('rdUnit');if(ud)ud.innerHTML=rdUnitHtml(sid);
- box.querySelectorAll('.rd-u').forEach(x=>x.classList.toggle('sel',x.dataset.ru===RD.unit));
  rdMark(RD.unit);
- box.querySelectorAll('[data-ru]').forEach(b=>b.onclick=()=>{RD.unit=b.dataset.ru;rdBind(sid);const d=document.getElementById('rdUnit');if(d)d.scrollIntoView({block:'nearest',behavior:'smooth'})});
+ const tg=(id,k)=>{const el=document.getElementById(id);if(el)el.ontoggle=()=>{RD[k]=el.open}};tg('rdAll','all');tg('rdTy','ty');
+ box.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{RD.grade=b.dataset.rg;rdRedraw(sid)});
+ box.querySelectorAll('[data-ru]').forEach(b=>b.onclick=()=>{RD.unit=b.dataset.ru;const u=SIG.find(x=>x.c===RD.unit);if(u)RD.grade=u.g;rdRedraw(sid);const dd=document.getElementById('rdUnit');if(dd)dd.scrollIntoView({block:'nearest',behavior:'smooth'})});
  const o=document.getElementById('rdOpen');if(o)o.onclick=()=>{V.view='kids';V.kid=sid;render();window.scrollTo(0,0)};
 }
 // 시연용 학습 이력 (주소에 ?seed=1 이 있을 때만 설정 화면에 버튼이 보인다 30일 이전 날짜로만 넣어 오늘 분석은 건드리지 않는다)
@@ -4761,8 +4810,8 @@ function rdGraph(){
 function rdMark(code){
  const box=document.getElementById('mpRoad');if(!box||!SIG)return;const G=rdGraph();
  box.querySelectorAll('.rd-u').forEach(x=>x.classList.remove('pre','post'));
- (G.pre.get(code)||[]).forEach(e=>{const el=box.querySelector('.rd-u[data-ru="'+e.c+'"]');if(el)el.classList.add('pre')});
- (G.post.get(code)||[]).forEach(e=>{const el=box.querySelector('.rd-u[data-ru="'+e.c+'"]');if(el)el.classList.add('post')});
+ (G.pre.get(code)||[]).forEach(e=>box.querySelectorAll('.rd-u[data-ru="'+e.c+'"]').forEach(el=>el.classList.add('pre')));
+ (G.post.get(code)||[]).forEach(e=>box.querySelectorAll('.rd-u[data-ru="'+e.c+'"]').forEach(el=>el.classList.add('post')));
 }
 function rdRelHtml(u,ev){
  const G=rdGraph();const un=c=>SIG.find(y=>y.c===c);const st=c=>{const x=un(c);return x?rdUnitStat(x,ev).st:'none'};
@@ -4779,10 +4828,10 @@ function rdRelHtml(u,ev){
 }
 // 먼저 볼 곳 (연습 필요가 있는 단원과 그 뒤로 이어지는 단원)
 function rdGapHtml(stats,ord){
- const G=rdGraph();const un=c=>ord.find(y=>y.c===c);
+ const G=rdGraph();
  const warn=ord.filter(u=>stats[u.c].st==='warn').sort((a,b)=>(stats[b.c].drill-stats[a.c].drill)||(stats[b.c].weak-stats[a.c].weak)).slice(0,3);
- if(!warn.length)return '<div class="rd-gap"><div class="vp-bh">먼저 볼 곳 <small>연습 필요가 있는 단원</small></div><div class="vp-none">지금 연습 필요가 쌓인 단원은 없어요</div></div>';
- return '<div class="rd-gap"><div class="vp-bh">먼저 볼 곳 <small>연습 필요가 있는 단원과 뒤로 이어지는 단원 (추정)</small></div>'+warn.map(u=>{const t=stats[u.c];const post=(G.post.get(u.c)||[]).map(e=>nmz((un(e.c)||{n:''}).n)).slice(0,3);return '<div class="rd-gr"><button class="rd-gb" data-ru="'+u.c+'">'+rdGr(u.g)+(rdTerm(u.t)?' '+rdTerm(u.t):'')+' '+esc(nmz(u.n))+'</button><span>연습 필요 '+t.weak+'개'+(t.drill?' (드릴 '+t.drill+'개)':'')+(post.length?' / 뒤로 이어지는 단원 '+esc(post.join(' '))+' 에도 영향이 갈 수 있어요':'')+'</span></div>'}).join('')+'</div>';
+ if(!warn.length)return '<div class="rdw ok"><b>먼저 볼 곳</b><span>연습 필요가 쌓인 단원은 없어요</span></div>';
+ return '<div class="rdw"><b>먼저 볼 곳</b>'+warn.map(u=>{const t=stats[u.c];const n=(G.post.get(u.c)||[]).length;return '<button class="rd-gb" data-ru="'+u.c+'" title="연습 필요 '+t.weak+'개">'+rdGr(u.g)+' '+esc(nmz(u.n))+(n?'<em>뒤 단원 '+n+'개에 영향 (추정)</em>':'')+'</button>'}).join('')+'</div>';
 }
 // 진도 위치와 속도 비교 (학교 표준 위치 우리 학원 같은 학년 평균 이 아이)
 function rdExpIdx(ord,g,date){
@@ -4790,26 +4839,17 @@ function rdExpIdx(ord,g,date){
  let f;if(m>=3&&m<=7)f=((m-3)+dd/31)/5*.5;else if(m===8)f=.5;else if(m>=9)f=.5+(((m-9)+dd/31)/4)*.5;else f=1;
  f=Math.min(.999,Math.max(0,f));return gi+Math.floor(f*gl);
 }
-function rdPaceHtml(sid,ev,ord,cur,cu){
+function rdPaceInfo(sid,ev,ord,cur,cu){
  const s=stu(sid)||{};const g=gcode(s.grade);const ei=g?rdExpIdx(ord,g,today()):-1;const ci=cu?ord.findIndex(u=>u.c===cu.c):-1;
  const peers=S.students.filter(x=>x.active!==false&&x.id!==sid&&gcode(x.grade)===g&&x.unit).map(x=>ord.findIndex(u=>u.c===x.unit)).filter(i=>i>=0);
  const ai=peers.length?Math.round(peers.reduce((a,b)=>a+b,0)/peers.length):-1;
- const nm=i=>{const u=ord[i];return u?rdGr(u.g)+(rdTerm(u.t)?' '+rdTerm(u.t):'')+' '+nmz(u.n):''};
- if(ei<0||ci<0)return '<div class="rd-pace"><div class="vp-bh">진도 위치와 속도 <small>비교</small></div><div class="vp-none">지금 위치와 학년 정보가 있어야 비교할 수 있어요</div></div>';
- const all=[ei,ci].concat(ai>=0?[ai]:[]);const lo=Math.max(0,Math.min(...all)-3),hi=Math.min(ord.length-1,Math.max(...all)+3);const pos=i=>Math.round((i-lo)/Math.max(1,hi-lo)*100);
- const ticks=ord.map((u,i)=>({u,i})).filter(x=>x.i>=lo&&x.i<=hi&&(x.i===0||ord[x.i-1].g!==x.u.g)).map(x=>'<span class="tk" style="left:'+pos(x.i)+'%">'+rdGr(x.u.g)+'</span>').join('');
- const row=(lab,i,cl,sub)=>'<div class="pr"><span class="pl">'+lab+'</span><div class="pt"><i class="'+cl+'" style="left:'+pos(i)+'%"></i></div><span class="pv">'+esc(sub)+'</span></div>';
- const d=ci-ei;const dtxt=d===0?'학교 표준 위치와 같아요':(d>0?'학교 표준보다 '+d+'단원 앞서 있어요':'학교 표준보다 '+(-d)+'단원 뒤에 있어요');
- const atxt=ai>=0?(ci-ai===0?' / 같은 학년 평균과 같은 위치예요':(ci>ai?' / 같은 학년 평균보다 '+(ci-ai)+'단원 앞이에요':' / 같은 학년 평균보다 '+(ai-ci)+'단원 뒤예요')):'';
- // 속도 (단원이 처음 기록된 날짜 사이 간격)
  const us=Object.entries(ev.units).map(([c,v])=>({c,first:v.first})).sort((a,b)=>a.first.localeCompare(b.first));
  const gaps=[];for(let i=1;i<us.length;i++)gaps.push(Math.round((new Date(us[i].first)-new Date(us[i-1].first))/864e5));
  const rec=gaps.slice(-6);const avg=rec.length?Math.round(rec.reduce((a,b)=>a+b,0)/rec.length):0;
- const sp=rec.length?'한 단원에 평균 '+avg+'일 (학교 표준은 약 30일) '+(avg>40?'표준보다 천천히 가고 있어요':avg<22?'표준보다 빠르게 가고 있어요':'표준과 비슷한 속도예요'):'단원 기록이 2개 이상 쌓이면 속도를 보여 드려요';
- const ms=us.slice(-6).map(x=>{const u=ord.find(y=>y.c===x.c);return u?'<span class="ms"><b>'+md(x.first)+'</b>'+esc(nmz(u.n))+'</span>':''}).join('');
- return '<div class="rd-pace"><div class="vp-bh">진도 위치와 속도 <small>학교 표준 위치는 오늘 날짜와 학기 진행으로 계산한 추정이에요</small></div><p class="pace-h">'+esc(dtxt+atxt)+'</p>'+
-  '<div class="pace"><div class="tks">'+ticks+'</div>'+row('학교 표준',ei,'s',nm(ei))+(ai>=0?row('같은 학년 평균 ('+peers.length+'명)',ai,'a',nm(ai)):'')+row('이 아이',ci,'m',nm(ci)+' ('+cur.how+')')+'</div>'+
-  '<p class="pace-s">'+esc(sp)+'</p>'+(ms?'<div class="mss">'+ms+'</div>':'')+'</div>';
+ const sp=rec.length?'한 단원에 평균 '+avg+'일 (표준 약 30일) '+(avg>40?'천천히':avg<22?'빠르게':'비슷하게'):'단원 기록이 쌓이면 속도를 보여 드려요';
+ let d=null,dshort='',atxt='';
+ if(ei>=0&&ci>=0){d=ci-ei;dshort=d===0?'표준과 같은 위치':(d>0?'표준보다 '+d+'단원 앞':'표준보다 '+(-d)+'단원 뒤');if(ai>=0)atxt=ci===ai?'같은 학년 평균과 같은 위치':(ci>ai?'같은 학년 평균보다 '+(ci-ai)+'단원 앞':'같은 학년 평균보다 '+(ai-ci)+'단원 뒤')}
+ return {ei,ci,ai,peers:peers.length,d,dshort,atxt,sp};
 }
 // ===== 본사 시연판 브랜드: 스마트해법수학 BI 와 마스코트 글로리 (본사 글로리 2.0 그림) =====
 const GL_POSES=['wave','wink','curious','wow','happy','heart','cheer','pencil','book','walk','tablet','paw'];
