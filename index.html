@@ -1028,7 +1028,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.25.0';
+const APP_VER='1.25.1';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1346,7 +1346,7 @@ function rGate(){
  }
  if(GATE.mode==='teacher'){
   h+='<div class="card lg-card"><h2>선생님 로그인</h2>';
-  if(GATE.testT){h+='<div class="field"><label>아이디</label><input value="test" disabled></div><div class="field"><label>비밀번호</label><input id="tTestPw" type="password"></div><button class="btn full" id="tTestGo">로그인</button><div class="links"><a href="#" id="tTestBack">학원 코드로 들어가기</a><span class="sep"></span><a href="#" data-back>처음으로</a></div>'}
+  if(GATE.testT){h+='<div class="field"><label>아이디</label><input value="'+(GATE.testT==='test00'?'test00':'test')+'" disabled></div><div class="field"><label>비밀번호</label><input id="tTestPw" type="password"></div><button class="btn full" id="tTestGo">로그인</button><div class="links"><a href="#" id="tTestBack">학원 코드로 들어가기</a><span class="sep"></span><a href="#" data-back>처음으로</a></div>'}
   else if(!GATE.codeInfo){h+='<div class="field"><label>학원 코드 6자리 또는 아이디</label><input id="tCode" maxlength="6" value="'+esc(GATE.code)+'" style="letter-spacing:.3em;text-align:center;font-size:18px"></div><button class="btn full" id="tCodeGo">다음</button><div class="links"><a href="#" data-back>처음으로</a></div>'}
   else if(!GATE.tsel){h+='<p class="sub lg-sub">'+esc(GATE.codeInfo.name)+' / 내 이름을 눌러 주세요</p><div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">'+(GATE.codeInfo.teachers||[]).filter(t=>!t.archived).map(t=>'<button class="tbtn" data-ts="'+t.id+'" style="padding:12px 14px;flex-direction:row;align-items:center">'+av(t.name,'sm')+'<b style="font-size:15px">'+esc(t.name)+'</b></button>').join('')+'</div><div class="links"><a href="#" id="tCodeBack">학원 코드 다시 넣기</a><span class="sep"></span><a href="#" data-back>처음으로</a></div>'}
   else{const t=GATE.tsel;h+='<div class="row" style="margin-bottom:6px">'+av(t.name)+'<b style="font-size:16px">'+esc(t.name)+'</b></div><div class="field"><label>비밀번호 (숫자 6자리 이상)</label><input id="tPw" type="password" inputmode="numeric" autocomplete="current-password"></div><button class="btn full" id="tGo">로그인</button><div class="links"><a href="#" id="tNew">비밀번호 만들기</a><span class="sep"></span><a href="#" id="tForgot">비밀번호 찾기</a><span class="sep"></span><a href="#" id="tOther">다른 이름 고르기</a><span class="sep"></span><a href="#" data-back>처음으로</a></div><p class="sub lg-msg">처음이면 비밀번호 만들기를 누르고 원장님 승인을 받아요</p>'}
@@ -1365,9 +1365,9 @@ function rGate(){
  on('oRe',async()=>{const em=document.getElementById('oEm').value.trim();if(!em){gmsg('이메일을 먼저 넣어 주세요');return}try{await sendPasswordResetEmail(auth,em);gmsg('비밀번호 바꾸는 메일을 보냈어요')}catch(e){gmsg('메일을 보내지 못했어요 주소를 확인해 주세요')}});
  on('oGo',ownerGo);
  on('oCode',async()=>{const c=(prompt('학원 코드 6자리를 넣어 주세요 (내 학원 서버를 쓰는 학원)')||'').trim();if(!/^\d{6}$/.test(c))return;try{const s=await getDoc(doc(cdb,'consultCodes',c));if(!s.exists()){gmsg('없는 학원 코드예요');return}const b=s.data().backend||null;if(needSwitch(b)){setBackend(b);location.href='/?code='+c;return}gmsg('이 주소 그대로 로그인하면 돼요')}catch(e){gmsg('잠시 뒤 다시 해 주세요')}});
- on('tCodeGo',()=>{GATE.code=document.getElementById('tCode').value.trim();if(GATE.code.toLowerCase()==='test'){GATE.testT=true;GATE.msg='';rGate();return}loadCode()});
+ on('tCodeGo',()=>{GATE.code=document.getElementById('tCode').value.trim();{const cl=GATE.code.toLowerCase();if(cl==='test'||cl==='test00'){GATE.testT=cl;GATE.msg='';rGate();return}}loadCode()});
  on('tTestBack',()=>{GATE.testT=false;GATE.code='';rGate()});
- on('tTestGo',async()=>{if(document.getElementById('tTestPw').value!=='test'){gmsg('비밀번호가 맞지 않아요');return}gmsg('확인 중이에요');try{const s=await getDoc(doc(cdb,'consultCodes','775749'));const ci=s.data();const t=(ci.teachers||[]).find(x=>(x.name||'').includes('박서연'));GATE.codeInfo=ci;localStorage.setItem('cs_aid',ci.aid);try{await signInWithEmailAndPassword(auth,teacherEmail(ci.aid,t.id,t.gen),'258014')}catch(e1){await signInWithEmailAndPassword(auth,teacherEmail(ci.aid,t.id,t.gen),authPw(TEMP_PW));localStorage.setItem('cs_temp_'+ci.aid,'1')}}catch(e){gmsg('시연 계정으로 들어가지 못했어요 ('+(e.code||e.message||'')+')')}});
+ on('tTestGo',async()=>{const t0=GATE.testT==='test00';if(document.getElementById('tTestPw').value!==(t0?'test00':'test')){gmsg('비밀번호가 맞지 않아요');return}gmsg('확인 중이에요');try{const s=await getDoc(doc(cdb,'consultCodes',t0?'297010':'775749'));const ci=s.data();const t=(ci.teachers||[]).find(x=>(x.name||'').includes('박서연'));GATE.codeInfo=ci;localStorage.setItem('cs_aid',ci.aid);try{await signInWithEmailAndPassword(auth,teacherEmail(ci.aid,t.id,t.gen),t0?'test00':'258014')}catch(e1){await signInWithEmailAndPassword(auth,teacherEmail(ci.aid,t.id,t.gen),authPw(TEMP_PW));localStorage.setItem('cs_temp_'+ci.aid,'1')}}catch(e){gmsg('시연 계정으로 들어가지 못했어요 ('+(e.code||e.message||'')+')')}});
  root.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{GATE.tsel=GATE.codeInfo.teachers.find(t=>t.id===b.dataset.ts);GATE.msg='';rGate()});
  on('tGo',()=>teacherGo(false));on('tNew',()=>teacherGo(true));
 }
