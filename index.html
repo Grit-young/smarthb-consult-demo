@@ -942,7 +942,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.17.2';
+const APP_VER='1.18.0';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1293,6 +1293,7 @@ async function loadCode(){
 async function ownerGo(){
  let em=document.getElementById('oEm').value.trim(),pw=document.getElementById('oPw').value;
  if(GATE.mode==='owner'&&!ADMINP&&em.toLowerCase()==='test'&&pw==='test'){em='seohee-demo@consult-app.kr';pw='Seohee#2026'}
+ if(GATE.mode==='owner'&&!ADMINP&&em.toLowerCase()==='solo'&&pw==='solo'){em='solo-demo@consult-app.kr';pw='Solo#2026demo'}
  if(!em||pw.length<6){gmsg('이메일과 6자 이상 비밀번호를 넣어 주세요');return}
  gmsg('확인 중이에요');
  try{
@@ -1474,9 +1475,9 @@ async function loadRange(from){
 const NAV_O=[['today','오늘','home'],['vice','부원장','spark'],['map','연결 지도','team'],['kids','수강생','kid'],['team','선생님과 반','team'],['orders','지시함','box'],['setup','설정','gear']];
 // 예전 메뉴 이름으로 이동하는 곳이 많아서 새 메뉴로 이어 준다
 const ALIAS={radar:['kids',{kf:'warn',ktab:'rec',kpick:false}],report:['kids',{ktab:'rep',kpick:true}],byT:['team',{tsub:'byT'}],ana:['team',{tsub:'ana'}]};
-const NAV_S=[['teach','오늘','home'],['solo','하루 정리','spark'],['map','연결 지도','team'],['kids','수강생','kid'],['insight','분석','team'],['setup','설정','gear']];
+const NAV_S=[['teach','오늘','home'],['vice','부원장','spark'],['map','연결 지도','team'],['kids','수강생','kid'],['insight','분석','team'],['setup','설정','gear']];
 const NAV_T=[['teach','수업 보고','mic'],['kids','내 수강생 기록','kid'],['orders','원장님 지시','box'],['info','정보 변경','gear']];
-const PT={solo:['하루 정리','오늘을 돌아보고 내일 할 일을 정해요'],map:['연결 지도','선생님 아이 막힌 개념이 실제 기록으로 어떻게 이어져 있는지 보여 줘요'],vice:['부원장','매일 하루 운영을 읽고 원장님은 결재만 해요'],insight:['분석','쌓인 메모와 보고를 아이별 학년별 수준별 단원별로 묶어 읽어 드려요'],teach:['수업 보고','수업이 끝나면 총평을 말로 남기고 수강생별 보고도 할 수 있어요'],today:['오늘','누가 보고했고 무엇이 올라왔는지 한눈에'],kids:['수강생','색 신호로 한눈에 보고 누르면 기록과 상담과 지시를 한 번에 해요'],team:['선생님과 반','원장님만 보는 화면이에요 선생님 화면에는 나오지 않아요'],orders:['지시함','원장님 지시와 선생님 확인을 한곳에서'],setup:['설정','학원과 선생님과 수강생 명단과 질문 항목과 AI 연결'],info:['정보 변경','내 비밀번호를 바꿀 수 있어요'],radar:['수강생',''],report:['수강생',''],byT:['선생님과 반',''],ana:['선생님과 반','']};
+const PT={map:['연결 지도','선생님 아이 막힌 개념이 실제 기록으로 어떻게 이어져 있는지 보여 줘요'],vice:['부원장','매일 하루 운영을 읽고 원장님은 결재만 해요'],insight:['분석','쌓인 메모와 보고를 아이별 학년별 수준별 단원별로 묶어 읽어 드려요'],teach:['수업 보고','수업이 끝나면 총평을 말로 남기고 수강생별 보고도 할 수 있어요'],today:['오늘','누가 보고했고 무엇이 올라왔는지 한눈에'],kids:['수강생','색 신호로 한눈에 보고 누르면 기록과 상담과 지시를 한 번에 해요'],team:['선생님과 반','원장님만 보는 화면이에요 선생님 화면에는 나오지 않아요'],orders:['지시함','원장님 지시와 선생님 확인을 한곳에서'],setup:['설정','학원과 선생님과 수강생 명단과 질문 항목과 AI 연결'],info:['정보 변경','내 비밀번호를 바꿀 수 있어요'],radar:['수강생',''],report:['수강생',''],byT:['선생님과 반',''],ana:['선생님과 반','']};
 function shell(){
  root.innerHTML='<div class="shell"><aside class="side"><div class="sideIn"><div class="hqbrand"><button class="hqhome" id="hqHome" title="처음 화면으로" aria-label="스마트해법수학 SMART HB MATH 처음 화면으로">'+hqMark()+hqKo()+'</button><a class="lmsmini" id="lmsLink" href="https://branch.smart-hb.co.kr/main?businessMessageType=FC" target="_blank" rel="noopener" title="스마트해법수학 본사 LMS 홈페이지로 이동">LMS <i>↗</i></a>'+hqProd()+'<div class="hqacad" id="acName"></div><button class="mgmenu" id="mgMenu" title="전체 메뉴 (사용 지도)" aria-label="전체 메뉴 사용 지도"><i></i></button></div><nav id="nav"></nav><div class="sidecal" id="sideCal"></div>'+hqGlory('side')+'<div class="who" id="who"></div></div></aside><div class="wrap"><div class="top"><button class="navback" id="navBack" disabled><i>&lsaquo;</i>뒤로<em></em></button><div class="grow"><h1 id="pgTitle"></h1><p id="pgSub"></p></div><button class="btn gray sm mlo" id="mMapBtn">전체 메뉴</button><button class="btn gray sm mlo" id="mHelpBtn">도움</button><button class="btn gray sm mlo" id="mInsBtn">바탕화면에 아이콘</button><button class="btn gray sm mlo" id="lo">나가기</button><div id="topRight" class="noprint"></div></div><main id="app"></main></div></div>';
  render();
@@ -1498,7 +1499,6 @@ function drawNav(){
 const app=()=>document.getElementById('app');
 function render(){
  if(!document.getElementById('app'))return;
- if(isSolo()&&V.view==='vice')V.view='solo';
  if(isSolo()&&['today','team','orders','radar','byT','ana'].includes(V.view)){V.view=V.view==='radar'?'kids':'teach'}
  if(isOwner()&&ALIAS[V.view]){const a=ALIAS[V.view];V.view=a[0];Object.assign(V,a[1])}
  navSnap();
@@ -1508,8 +1508,8 @@ function render(){
  if(isSolo()&&V.view==='map')document.getElementById('pgSub').textContent=S.acad.name+' / 나와 아이와 막힌 개념이 실제 기록으로 어떻게 이어져 있는지 보여 줘요';
  document.getElementById('topRight').innerHTML=(isOwner()&&!isSolo()&&V.view==='teach')?'<button class="btn gray sm" id="backToday">오늘 화면으로</button>':'';
  drawNav();
- ({solo:rSoloDay,map:rMap,vice:rVice,teach:rTeach,today:rToday,kids:isOwner()?rStudents:rKids,insight:rMemoAna,team:rTeam,orders:rOrders,setup:rSetup,info:rInfo})[V.view]();
- if(!isOwner()||(isSolo()&&!['solo','map'].includes(V.view))||V.view==='teach'||V.view==='today'){app().insertAdjacentHTML('afterbegin',modeBarHtml());bindModeBar()}
+ ({map:rMap,vice:rVice,teach:rTeach,today:rToday,kids:isOwner()?rStudents:rKids,insight:rMemoAna,team:rTeam,orders:rOrders,setup:rSetup,info:rInfo})[V.view]();
+ if(!isOwner()||(isSolo()&&!['map','vice'].includes(V.view))||V.view==='teach'||V.view==='today'){app().insertAdjacentHTML('afterbegin',modeBarHtml());bindModeBar()}
  {const bt=document.getElementById('backToday');if(bt)bt.onclick=()=>{V.view='today';render();window.scrollTo(0,0)}}
  {const ex=S.acad.expiresAt?.toDate();const left=ex?Math.ceil((ex-new Date())/864e5):99;if(isOwner()&&left>0&&left<=7)app().insertAdjacentHTML('afterbegin','<div class="lockbar"><b>사용 기간이 '+left+'일 남았어요 ('+md(ymd(ex))+'까지)</b> 계속 쓰시려면 지사에 연장을 신청해 주세요 기록은 그대로 이어져요</div>')}
  if(!isOwner()&&V.view!=='info'&&localStorage.getItem('cs_temp_'+S.aid)==='1'){app().insertAdjacentHTML('afterbegin','<div class="lockbar"><b>지금은 임시 비밀번호(0000)예요</b> 정보 변경에서 나만의 비밀번호로 바꿔 주세요 <button class="btn sm" id="goInfo">정보 변경으로 가기</button></div>');const gi=document.getElementById('goInfo');if(gi)gi.onclick=()=>{V.view='info';render();window.scrollTo(0,0)}}
@@ -3940,7 +3940,7 @@ function vcBuild(day){
  sc=Math.max(10,Math.min(98,Math.round(sc)));
  const lv=sc>=80?'좋음':sc>=60?'보통':'주의';
  const B={day,tl,recs,prevN,prevDay,items,weak,good,rd,care,up,down,common,hw,pend,overdue,doneToday,asks,rate,avg5,stopped,dropped,strong,score:sc,lv,wr,act,tot,rep};
- B.risks=vcRisks(B);B.goods=vcGoods(B);B.eval=vcEval(B);B.dec=vcDecisions(B);B.head=vcHead(B);
+ B.risks=vcRisks(B);B.goods=vcGoods(B);B.eval=vcEval(B);B.dec=vcDecisions(B);B.head=vcHead(B);if(isSolo())vcSoloFix(B);
  VC.cache[ck]=B;return B;
 }
 function vcRisks(B){
@@ -4014,30 +4014,30 @@ function vcPage1(B){
  return '<section class="vp-page"><div class="vp-ph"><span class="vp-pn">1</span><div><b>오늘 한눈에</b><small>'+md(d)+' ('+vcDow(d)+') 운영 평가</small></div></div>'+
  '<div class="vp-hero '+(B.lv==='좋음'?'g':B.lv==='보통'?'m':'b')+'">'+vcRing(B.score,B.lv)+'<div class="vp-ht"><small>부원장 한 줄 총평</small><h2>'+esc(B.head.t)+'</h2><p>'+esc(B.head.s)+'</p></div></div>'+
  vcKpis(B)+
- '<div class="vp-two"><div><div class="vp-bh r">위험 신호 <small>먼저 보세요</small></div>'+vcSigList(B.risks,'risk')+'</div><div><div class="vp-bh g">긍정 신호 <small>키워 가세요</small></div>'+vcSigList(B.goods,'good')+'</div></div>'+vcBars(B)+
+ '<div class="vp-two"><div><div class="vp-bh r">위험 신호 <small>먼저 보세요</small></div>'+vcSigList(B.risks,'risk')+'</div><div><div class="vp-bh g">긍정 신호 <small>키워 가세요</small></div>'+vcSigList(B.goods,'good')+'</div></div>'+(isSolo()?vcBarsSolo(B):vcBars(B))+
  '<p class="vp-note">점수와 판단은 부원장이 숫자 규칙으로 계산한 추정이에요 원인은 단정하지 않아요</p></section>';
 }
 function vcPage2(B){
  const meaning='오늘 보고 '+B.recs.length+'건은 담당 아이 '+B.tot+'명 중 '+B.rep+'명('+vcPc(B.rate)+'%)을 관찰한 기록이에요 '+(B.rate>=B.avg5?'평소 '+vcPc(B.avg5)+'%보다 많이 지켜본 날이에요':'평소 '+vcPc(B.avg5)+'%보다 덜 지켜본 날이라 보이지 않는 아이가 많아요')+' '+(B.wr>.4?'막혔다는 기록이 많아 오늘 수업이 어려웠던 날일 수 있어요 (추정)':B.items.length?'막힘이 적어 수업이 비교적 잘 풀린 날로 읽어요 (추정)':'기록이 적어 읽을 수 있는 내용이 많지 않아요');
  const chains=B.risks.slice(0,3).map(x=>'<div class="vp-chain"><div class="s1"><small>오늘 일어난 일</small><p>'+esc(x.t)+'</p></div><i>›</i><div class="s2"><small>원인 추정</small><p>'+esc(x.c||x.w)+'</p></div><i>›</i><div class="s3"><small>이대로 두면</small><p>'+esc(x.f)+'</p></div></div>').join('')||'<div class="vp-none">오늘은 짚을 인과 관계가 없어요 지금 흐름을 유지하세요</div>';
- const ev=B.eval.map(e=>'<div class="vp-ev '+e.c+'"><span class="vtg">'+e.g+'</span><div><b>'+esc(e.nm)+' 선생님</b><p>'+esc(e.why)+'</p><em>내일 부탁 '+esc(e.ask)+'</em></div></div>').join('');
+ const ev=B.eval.map(e=>'<div class="vp-ev '+e.c+'"><span class="vtg">'+e.g+'</span><div><b>'+(isSolo()?'내 오늘 기록':esc(e.nm)+' 선생님')+'</b><p>'+esc(e.why)+'</p><em>'+(isSolo()?'내일 해 볼 것 ':'내일 부탁 ')+esc(e.ask)+'</em></div></div>').join('');
  const parents=B.dec.filter(x=>x.kind==='both');
  const par=parents.length?parents.map(x=>'<div class="vp-par"><b>'+esc(x.title)+'</b><p>'+esc(x.why)+'</p><div class="vsc">'+x.script.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div></div>').join(''):'<div class="vp-none">오늘 꼭 전화할 학부모는 없어요</div>';
- return '<section class="vp-page"><div class="vp-ph"><span class="vp-pn">2</span><div><b>왜 그랬나와 누가 어떻게 했나</b><small>숫자 뒤의 원인과 선생님 평가</small></div></div>'+
+ return '<section class="vp-page"><div class="vp-ph"><span class="vp-pn">2</span><div><b>'+(isSolo()?'왜 그랬나와 내가 어떻게 했나':'왜 그랬나와 누가 어떻게 했나')+'</b><small>'+(isSolo()?'숫자 뒤의 원인과 내 기록 평가':'숫자 뒤의 원인과 선생님 평가')+'</small></div></div>'+
  '<div class="vp-mean"><small>오늘 하루의 의미</small><p>'+esc(meaning)+'</p></div>'+
  '<div class="vp-bh">원인과 결과 <small>일어난 일에서 내일 일어날 일까지</small></div>'+chains+
- '<div class="vp-two"><div><div class="vp-bh">선생님별 오늘 평가</div>'+ev+'</div><div><div class="vp-bh">학부모에게 전화할 때 할 말</div>'+par+'</div></div></section>';
+ '<div class="vp-two"><div><div class="vp-bh">'+(isSolo()?'내 오늘 기록 평가':'선생님별 오늘 평가')+'</div>'+ev+'</div><div><div class="vp-bh">학부모에게 전화할 때 할 말</div>'+par+'</div></div></section>';
 }
 function vcTomorrow(B){
  const care=B.care.slice(0,6);if(!care.length)return '<div class="vp-none">내일 특별히 챙길 아이는 없어요</div>';
  const by={};care.forEach(x=>{const h=(x.s.start||'').slice(0,2)||'미정';(by[h]=by[h]||[]).push(x)});
- return Object.keys(by).sort().map(h=>'<div class="vp-tm"><span class="vh">'+(h==='미정'?'시간 미정':h+'시')+'</span><div>'+by[h].map(x=>'<span class="vk" style="border-color:'+vcStageCl(x.lv)+'"><i style="background:'+vcStageCl(x.lv)+'"></i>'+esc(x.s.name)+' <em>'+x.lv+' / '+esc(vcNm(tch(x.s.teacherId)||{name:''}))+'</em></span>').join('')+'</div></div>').join('')+'<p class="vp-note">신호 단계가 높은 아이를 수업 시간대별로 묶었어요 내일 이 아이들을 먼저 살피도록 선생님께 알려 주세요</p>';
+ return Object.keys(by).sort().map(h=>'<div class="vp-tm"><span class="vh">'+(h==='미정'?'시간 미정':h+'시')+'</span><div>'+by[h].map(x=>'<span class="vk" style="border-color:'+vcStageCl(x.lv)+'"><i style="background:'+vcStageCl(x.lv)+'"></i>'+esc(x.s.name)+' <em>'+(isSolo()?x.lv:x.lv+' / '+esc(vcNm(tch(x.s.teacherId)||{name:''})))+'</em></span>').join('')+'</div></div>').join('')+'<p class="vp-note">신호 단계가 높은 아이를 수업 시간대별로 묶었어요 내일 이 아이들을 먼저 살펴보세요'+(isSolo()?'':' 선생님께도 알려 주세요')+'</p>';
 }
 function vcPage3(B){
  const st=vcDec(B.day);const n=B.dec.length;const pend=B.dec.filter(x=>!st[x.id]).length;
- const cards=B.dec.map((x,ix)=>{const s=st[x.id];return '<div class="vp-dc '+(s||'')+'" data-did="'+esc(x.id)+'"><div class="top"><span class="vtg">'+esc(x.label)+'</span><b>'+(ix+1)+'번 '+esc(x.title)+'</b>'+(s==='ok'?'<span class="vst ok">승인함</span>':s==='hold'?'<span class="vst hold">보류</span>':'')+'<span class="vto">'+esc(x.target)+'</span></div><p class="vwhy">'+esc(x.why)+'</p><textarea data-dtx="'+esc(x.id)+'" rows="2"'+(s?' disabled':'')+'>'+esc(x.text)+'</textarea>'+(s?'':'<div class="vbt"><button class="btn sm" data-dok="'+esc(x.id)+'">승인하고 보내기</button><button class="btn gray sm" data-dhold="'+esc(x.id)+'">보류</button></div>')+'</div>'}).join('')||'<div class="vp-none">오늘 결재할 일이 없어요 지금처럼 유지하세요</div>';
+ const cards=B.dec.map((x,ix)=>{const s=st[x.id];return '<div class="vp-dc '+(s||'')+'" data-did="'+esc(x.id)+'"><div class="top"><span class="vtg">'+esc(x.label)+'</span><b>'+(ix+1)+'번 '+esc(x.title)+'</b>'+(s==='ok'?'<span class="vst ok">승인함</span>':s==='hold'?'<span class="vst hold">보류</span>':'')+'<span class="vto">'+esc(x.target)+'</span></div><p class="vwhy">'+esc(x.why)+'</p><textarea data-dtx="'+esc(x.id)+'" rows="2"'+(s?' disabled':'')+'>'+esc(x.text)+'</textarea>'+(s?'':'<div class="vbt"><button class="btn sm" data-dok="'+esc(x.id)+'">'+(isSolo()?'승인하고 내 할 일에 올리기':'승인하고 보내기')+'</button><button class="btn gray sm" data-dhold="'+esc(x.id)+'">보류</button></div>')+'</div>'}).join('')||'<div class="vp-none">오늘 결재할 일이 없어요 지금처럼 유지하세요</div>';
  const mine=B.dec.filter(x=>st[x.id]==='ok'&&x.script);
- return '<section class="vp-page"><div class="vp-ph"><span class="vp-pn">3</span><div><b>결재함과 내일 준비</b><small>승인만 누르면 선생님 화면으로 지시가 가요</small></div>'+'<span style="margin-left:auto;display:flex;gap:8px"><button class="btn gray sm" id="vvAp">'+svg('mic')+'말로 결재</button>'+(pend>1?'<button class="btn" id="vcAll">남은 '+pend+'건 한 번에 승인</button>':'')+'</span>'+'</div>'+
+ return '<section class="vp-page"><div class="vp-ph"><span class="vp-pn">3</span><div><b>결재함과 내일 준비</b><small>'+(isSolo()?'승인하면 오늘 화면의 내 할 일로 올라가요':'승인만 누르면 선생님 화면으로 지시가 가요')+'</small></div>'+'<span style="margin-left:auto;display:flex;gap:8px"><button class="btn gray sm" id="vvAp">'+svg('mic')+'말로 결재</button>'+(pend>1?'<button class="btn" id="vcAll">남은 '+pend+'건 한 번에 승인</button>':'')+'</span>'+'</div>'+
  '<div class="vp-cards">'+cards+'</div>'+(mine.length?'<div class="vp-bh">원장님이 직접 할 일 <small>승인한 학부모 통화</small></div>'+mine.map(x=>'<label class="vp-todo"><input type="checkbox" data-dtodo="'+esc(x.id)+'" '+(st['t_'+x.id]?'checked':'')+'><span>'+esc(x.title)+' 오늘 안에 전화</span></label>').join(''):'')+
  '<div class="vp-bh" style="margin-top:14px">내일 먼저 볼 아이 <small>시간대별</small></div>'+vcTomorrow(B)+'</section>';
 }
@@ -4077,13 +4077,13 @@ function vcPeriodPage(P){
  if(!acts.length)acts.push('지금 방식을 유지하고 다음 '+(weekly?'주':'달')+' 같은 화면으로 변화만 확인');
  const maxv=Math.max(.3,...P.gAgg.map(g=>g.a.avg),P.prev.avg);
  const bars='<div class="vp-wb">'+P.gAgg.map(g=>'<div class="c"><div class="bx"><i style="height:'+Math.round(g.a.avg/maxv*100)+'%"></i></div><b>'+vcPc(g.a.avg)+'%</b><small>'+esc(g.l)+'</small></div>').join('')+''+(prevHas?'<div class="pl" style="bottom:'+(18+Math.round(P.prev.avg/maxv*100*.62))+'px"><span>'+pw+' 평균 '+vcPc(P.prev.avg)+'%</span></div>':'')+'</div>';
- const tab='<table class="vp-tb"><tr><th>선생님</th><th>이번 평균</th><th>지난 평균</th><th>변화</th></tr>'+P.ts.map(x=>{const c=Math.round((x.v-x.p)*100);return '<tr><td>'+esc(vcNm(x.t))+'</td><td><b>'+vcPc(x.v)+'%</b></td><td>'+(prevHas?vcPc(x.p)+'%':'-')+'</td><td class="'+(prevHas?(c>0?'u':c<0?'d':''):'')+'">'+(prevHas?(c>0?'+':'')+c+'%p':'-')+'</td></tr>'}).join('')+'</table>';
+ const tab='<table class="vp-tb"><tr><th>선생님</th><th>이번 평균</th><th>지난 평균</th><th>변화</th></tr>'+P.ts.map(x=>{const c=Math.round((x.v-x.p)*100);return '<tr><td>'+esc(isSolo()?'나':vcNm(x.t))+'</td><td><b>'+vcPc(x.v)+'%</b></td><td>'+(prevHas?vcPc(x.p)+'%':'-')+'</td><td class="'+(prevHas?(c>0?'u':c<0?'d':''):'')+'">'+(prevHas?(c>0?'+':'')+c+'%p':'-')+'</td></tr>'}).join('')+'</table>';
  const mv=l=>l.slice(0,5).map(x=>'<span class="vk" style="border-color:'+vcStageCl(x.lv)+'"><i style="background:'+vcStageCl(x.lv)+'"></i>'+esc(x.s.name)+' <em>'+x.lv+'</em></span>').join('')||'<span class="vp-none" style="padding:6px">없어요</span>';
  return '<section class="vp-page"><div class="vp-ph"><span class="vp-pn">'+(weekly?'주':'달')+'</span><div><b>'+(weekly?'주간':'월간')+' 운영 평가</b><small>'+esc(P.label)+'</small></div></div>'+
  '<div class="vp-hero '+(!prevHas?'':dd>=3?'g':dd<=-3?'b':'m')+'"><div class="vp-ring" style="display:flex;align-items:center;justify-content:center"><div class="vp-sc"><b>'+(prevHas?(dd>0?'+':'')+dd:vcPc(P.cur.avg)+'%')+'</b><small>'+(prevHas?'%p 변화':'평균')+'</small></div></div><div class="vp-ht"><small>부원장 '+(weekly?'주간':'월간')+' 총평</small><h2>'+esc(verdict)+'</h2><p>'+insights[0]+'</p></div></div>'+
- '<div class="vp-two"><div><div class="vp-bh">'+(weekly?'요일별':'주별')+' 지켜본 비율</div>'+bars+'</div><div><div class="vp-bh">선생님별 비교</div>'+tab+'</div></div>'+
+ '<div class="vp-two"><div><div class="vp-bh">'+(weekly?'요일별':'주별')+' 지켜본 비율</div>'+bars+'</div><div><div class="vp-bh">'+(isSolo()?'나의 흐름':'선생님별 비교')+'</div>'+tab+'</div></div>'+
  '<div class="vp-two" style="margin-top:14px"><div>'+(prevHas?'<div class="vp-bh r">신호가 올라간 아이 <small>'+P.up.length+'명</small></div><div class="vp-mv">'+mv(P.up)+'</div><div class="vp-bh g" style="margin-top:12px">좋아진 아이 <small>'+P.down.length+'명</small></div><div class="vp-mv">'+mv(P.down)+'</div>':'<div class="vp-bh">신호가 바뀐 아이</div><div class="vp-none">이전 기간 기록이 없어 아직 비교할 수 없어요</div>')+'</div><div><div class="vp-bh">부원장이 읽은 의미</div>'+insights.slice(1).map(t=>'<div class="vp-line">'+esc(t)+'</div>').join('')+'<div class="vp-bh" style="margin-top:12px">다음 '+(weekly?'주':'달')+' 권장 조치</div>'+acts.map((t,i)=>'<div class="vp-line a"><span>'+(i+1)+'</span>'+esc(t)+'</div>').join('')+'</div></div>'+
- '<p class="vp-note">매일 보고서가 쌓여 주간 월간 평가가 돼요 숫자는 선생님이 남긴 보고만 근거로 해요</p></section>';
+ '<p class="vp-note">매일 보고서가 쌓여 주간 월간 평가가 돼요 숫자는 '+(isSolo()?'내가':'선생님이')+' 남긴 기록만 근거로 해요</p></section>';
 }
 // ----- 페이지 -----
 async function vcAskAI(B){
@@ -4098,12 +4098,12 @@ function vcAiBox(B){
  return '<div class="vp-ai off"><div><b>AI 부원장</b><p>'+(has?'같은 자료를 AI가 더 깊게 읽고 원인과 내일 준비까지 써 줘요':'설정에서 AI를 연결하면 위 해석을 AI가 더 깊게 다시 써 줘요 지금은 숫자 규칙으로 만든 해석이에요')+'</p></div>'+(has?'<button class="btn purple sm" id="vcAi">'+svg('spark')+'AI로 더 깊게 읽기</button>':'')+'</div>';
 }
 function rVice(){
- const end=lastSchoolDay();const day=(V.vday&&V.vday<=end)?V.vday:end;V.vday=day;const tab=VC.tab;
+ const end=lastSchoolDay();const day=(V.vday&&V.vday<=end)?V.vday:(isSolo()?sdDay():end);V.vday=day;const tab=VC.tab;
  const from=addDays(end,-70);if(!S.rangeLoaded||S.rangeLoaded>from){loadRange(from).then(()=>softRender()).catch(()=>{})}
  const nt=('Notification' in window)&&Notification.permission==='granted'&&localStorage.getItem('cs_vc_nt_'+S.aid)==='1';
  const prevD=schoolDaysBack(2,addDays(day,-1))[0];
  document.getElementById('topRight').innerHTML='<div class="row" style="gap:8px"><div class="seg" id="vcTabs">'+[['day','오늘'],['week','이번 주'],['month','이번 달']].map(x=>'<button data-vt="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+(tab==='day'?'<div class="vp-dn"><button class="btn gray sm" id="vcPrev" aria-label="전날">‹</button><b>'+md(day)+' ('+vcDow(day)+')</b><button class="btn gray sm" id="vcNext" aria-label="다음날" '+(day>=end?'disabled':'')+'>›</button></div>':'')+'</div>';
- let h='<div class="vp-top"><div><b>부원장 AI</b><span>원장님 대신 보고를 읽고 해석하고 결재만 받아요</span></div>'+(localStorage.getItem('cs_map_off')==='1'?'<button class="btn gray sm" id="mpOn">연결 지도 다시 보이기</button> ':'')+'<button class="btn gray sm" id="vcNt">'+svg('mic')+(nt?'저녁 7시 알림 켜짐':'저녁 7시 알림 켜기')+'</button></div>';
+ let h='<div class="vp-top"><div><b>부원장 AI</b><span>'+(isSolo()?'원장님이 남긴 기록을 읽고 해석해서 내일 할 일을 올려 드려요 결재만 하세요':'원장님 대신 보고를 읽고 해석하고 결재만 받아요')+'</span></div>'+(localStorage.getItem('cs_map_off')==='1'?'<button class="btn gray sm" id="mpOn">연결 지도 다시 보이기</button> ':'')+'<button class="btn gray sm" id="vcNt">'+svg('mic')+(nt?'저녁 7시 알림 켜짐':'저녁 7시 알림 켜기')+'</button></div>';
  if(tab==='day'){const B=vcBuild(day);h+=vcAiBox(B)+vvCard()+vcPage1(B)+vcPage2(B)+vcPage3(B)}
  else h+=vcPeriodPage(vcPeriod(tab,end));
  app().innerHTML='<div class="vp">'+h+'</div>';
@@ -4125,7 +4125,7 @@ async function vcApprove(B,id,quiet){
  const x=B.dec.find(d=>d.id===id);if(!x)return;const ta=app().querySelector('[data-dtx="'+id+'"]');const text=clean(ta?ta.value:x.text);if(!text){toast('내용을 적어 주세요');return}
  if(expired()){toast('이용 기간이 끝나 보낼 수 없어요');return}
  try{for(const tid of (x.tids||[]))await addDoc(col('orders'),{date:today(),studentId:x.sid||'',teacherId:tid,text,status:'대기',result:'',resultDate:'',createdAt:serverTimestamp(),from:'vice'});
-  vcSetDec(B.day,id,'ok');if(!quiet){toast((x.tids||[]).length?(x.tids.length+'명 선생님 화면에 지시가 올라갔어요'):'원장님 할 일에 올렸어요');render()}}
+  vcSetDec(B.day,id,'ok');if(!quiet){toast(isSolo()?'내 할 일에 올렸어요':(x.tids||[]).length?(x.tids.length+'명 선생님 화면에 지시가 올라갔어요'):'원장님 할 일에 올렸어요');render()}}
  catch(e){toast('보내지 못했어요 '+String(e&&e.code||''))}
 }
 // ----- 오늘 화면 알림 카드 -----
@@ -4134,7 +4134,7 @@ function viceBanner(day){
  const pend=B.dec.filter(x=>!vcDec(day)[x.id]).length;
  return '<div class="vp-ban '+(B.lv==='좋음'?'g':B.lv==='보통'?'m':'b')+'"><div class="vsc"><b>'+B.score+'</b><small>'+B.lv+'</small></div><div class="vtx"><small>부원장 보고서 도착</small><b>'+esc(B.head.t)+'</b><p>'+esc(B.head.s)+'</p></div><div class="vbt"><span>결재 기다리는 일 '+pend+'건</span><button class="btn" data-vgo="1">보고서 열어 결재하기</button></div></div>';
 }
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vgo]');if(b){VC.tab='day';V.vday=V.dDate||lastSchoolDay();V.view='vice';render();window.scrollTo(0,0)}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vgo]');if(b){VC.tab='day';V.vday=V.dDate||(isSolo()?sdDay():lastSchoolDay());V.view='vice';render();window.scrollTo(0,0)}});
 function vcNotifyTick(){
  try{if(!isOwner()||!('Notification' in window)||Notification.permission!=='granted')return;if(localStorage.getItem('cs_vc_nt_'+S.aid)!=='1')return;
   const now=new Date();const key='cs_vc_ntd_'+S.aid+'_'+today();if(now.getHours()<19||localStorage.getItem(key))return;
@@ -4154,6 +4154,7 @@ function vvIntent(t){
 }
 function vvTidy(s){return s.replace(/^\s*(그리고|그런데|그래서|또)\s+/,'').replace(/^\s*(께서는|께는|께|에게는|에게|한테는|한테)\s+/,'').replace(/\s*달라고\s*(전해|말해|알려|부탁해)\s*(줘요|줘|주세요|드려)?/g,' 주세요').replace(/\s*(전해|말해|알려|시켜)\s*(줘요|줘|주세요)\s*$/,'').replace(/\s*줘(요)?$/,' 주세요').replace(/\s+/g,' ').trim()}
 function vvParse(raw){
+ if(isSolo())return vvParseSolo(raw);
  const text=clean(raw);const teachers=S.teachers.filter(t=>!t.archived&&t.id!=='owner');const pool=S.students.filter(s=>s.active!==false);
  const names=teachers.map(t=>vcNm(t)).filter(Boolean);const nre=names.length?new RegExp('('+names.join('|')+')( 선생님)?(께서는|께는|께|에게는|에게|한테는|한테|은|는|이|가)?','g'):null;
  const clauses=text.split(/\s+(?=그리고|그런데|그래서|또 )/);
@@ -4183,26 +4184,26 @@ async function vvAI(raw){
 }
 function vvCard(){
  const has=!!(S.ai&&S.ai.key);
- return '<div class="vp-vv"><div class="vh"><b>부원장에게 말로 지시하기</b><span>말하면 제가 이해한 내용을 먼저 보여 드리고 확인하시면 선생님 화면으로 보내요</span></div><div class="vr">'+
-  '<button type="button" class="btn vmic" id="vvMic">'+svg('mic')+'<span>말로 입력하기</span></button><textarea id="vvTx" rows="2" placeholder="예 박서연 선생님께 이채은 평행선 문제를 내일 색연필로 다시 해 보게 해 달라고 전해 줘"></textarea>'+
+ return '<div class="vp-vv"><div class="vh"><b>'+(isSolo()?'부원장에게 말로 시키기':'부원장에게 말로 지시하기')+'</b><span>'+(isSolo()?'말하면 제가 이해한 내용을 먼저 보여 드리고 확인하시면 내 할 일에 올려요':'말하면 제가 이해한 내용을 먼저 보여 드리고 확인하시면 선생님 화면으로 보내요')+'</span></div><div class="vr">'+
+  '<button type="button" class="btn vmic" id="vvMic">'+svg('mic')+'<span>말로 입력하기</span></button><textarea id="vvTx" rows="2" placeholder="'+(isSolo()?'예 이채은 평행선 문제를 내일 색연필로 다시 해 보게 하기':'예 박서연 선생님께 이채은 평행선 문제를 내일 색연필로 다시 해 보게 해 달라고 전해 줘')+'"></textarea>'+
   '<button class="btn" id="vvGo">이해한 내용 확인</button>'+(has?'<button class="btn purple" id="vvGoAI">'+svg('spark')+'AI로 이해하기</button>':'')+'</div></div>';
 }
 function vvModal(html){let o=document.getElementById('vvModal');if(o)o.remove();o=document.createElement('div');o.id='vvModal';o.className='anamodal';o.style.zIndex='10003';o.innerHTML='<div class="anam-box" style="max-width:680px;padding:24px 28px!important"><button class="anam-x">닫기</button>'+html+'</div>';document.body.appendChild(o);o.onclick=e=>{if(e.target===o||e.target.classList.contains('anam-x')){try{stopMic2()}catch(x){}o.remove()}};return o}
 function vvConfirm(d){
  const teachers=S.teachers.filter(t=>!t.archived&&t.id!=='owner');
  const pick=!d.items.length?'<div class="vv-u warn"><small>받는 분을 알 수 없어요</small><p>선생님 이름이나 아이 이름이 없어서 누구에게 보낼지 모르겠어요 보낼 선생님을 골라 주세요</p><div class="vv-pk">'+teachers.map(t=>'<label><input type="checkbox" data-vvt="'+t.id+'"> '+esc(vcNm(t))+' 선생님</label>').join('')+'</div></div>':'';
- const rows=d.items.map((it,i)=>{const t=tch(it.tid)||{name:''};const s=it.sid?stu(it.sid):null;return '<div class="vv-t"><b>'+esc(vcNm(t))+' 선생님'+(s?' <em>('+esc(s.name)+')</em>':'')+'</b><textarea data-vvx="'+i+'" rows="3">'+esc(it.text)+'</textarea></div>'}).join('');
+ const rows=d.items.map((it,i)=>{const t=tch(it.tid)||{name:''};const s=it.sid?stu(it.sid):null;return '<div class="vv-t"><b>'+(isSolo()?'내 할 일':esc(vcNm(t))+' 선생님')+(s?' <em>('+esc(s.name)+')</em>':'')+'</b><textarea data-vvx="'+i+'" rows="3">'+esc(it.text)+'</textarea></div>'}).join('');
  const o=vvModal('<h2 style="margin:0 0 4px">제가 이렇게 이해했어요</h2><p class="sub" style="margin:0 0 12px">맞으면 보내고 다르면 고치거나 다시 말해 주세요'+(d.ai?' (AI가 읽었어요)':' (말에서 이름과 목적을 찾았어요 추정)')+'</p>'+
   '<div class="vv-u"><small>원장님 말씀</small><p>'+esc(d.raw)+'</p></div><div class="vv-u"><small>제가 읽은 목적</small><p>'+esc(d.label)+'</p></div>'+(d.warns&&d.warns.length?'<div class="vv-u warn"><small>확인이 필요해요</small>'+d.warns.map(w=>'<p>'+esc(w)+'</p>').join('')+'</div>':'')+pick+rows+
   (d.todos.length?'<div class="vv-u"><small>원장님이 직접 할 일</small>'+d.todos.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>':'')+
-  '<div class="row" style="gap:10px;margin-top:14px"><button class="btn" id="vvOk" style="flex:1;justify-content:center;height:48px">맞아요 선생님께 보내기</button><button class="btn gray" id="vvRe" style="height:48px">다시 말할게요</button></div>');
+  '<div class="row" style="gap:10px;margin-top:14px"><button class="btn" id="vvOk" style="flex:1;justify-content:center;height:48px">'+(isSolo()?'맞아요 내 할 일에 올리기':'맞아요 선생님께 보내기')+'</button><button class="btn gray" id="vvRe" style="height:48px">다시 말할게요</button></div>');
  o.querySelector('#vvRe').onclick=()=>{o.remove();const t=document.getElementById('vvTx');if(t)t.focus()};
  o.querySelector('#vvOk').onclick=async()=>{
   let items=d.items.map((it,i)=>({...it,text:clean(o.querySelector('[data-vvx="'+i+'"]').value)}));
   if(!d.items.length){const sel=[...o.querySelectorAll('[data-vvt]:checked')].map(c=>c.dataset.vvt);if(!sel.length){toast('보낼 선생님을 골라 주세요');return}items=sel.map(tid=>({tid,sid:'',text:'원장님 말씀 전달드려요 '+d.raw+' 수업 끝에 어떻게 했는지 한 줄 남겨 주세요'}))}
   items=items.filter(i=>i.text);if(!items.length){toast('보낼 내용이 없어요');return}if(expired()){toast('이용 기간이 끝나 보낼 수 없어요');return}
   const b=o.querySelector('#vvOk');b.disabled=true;
-  try{for(const it of items)await addDoc(col('orders'),{date:today(),studentId:it.sid||'',teacherId:it.tid,text:it.text,status:'대기',result:'',resultDate:'',createdAt:serverTimestamp(),from:'vice-voice'});o.remove();const tx=document.getElementById('vvTx');if(tx)tx.value='';toast(items.length+'명 선생님 화면에 지시가 올라갔어요');render()}
+  try{for(const it of items)await addDoc(col('orders'),{date:today(),studentId:it.sid||'',teacherId:it.tid,text:it.text,status:'대기',result:'',resultDate:'',createdAt:serverTimestamp(),from:'vice-voice'});o.remove();const tx=document.getElementById('vvTx');if(tx)tx.value='';toast(isSolo()?'내 할 일에 올렸어요':items.length+'명 선생님 화면에 지시가 올라갔어요');render()}
   catch(e){b.disabled=false;toast('보내지 못했어요 '+String(e&&e.code||''))}};
 }
 function vvApConfirm(raw){
@@ -4511,52 +4512,52 @@ function sdBuild(day){
  if(silent2.length)dec.push({id:'sd_s_'+day,sid:'',label:'기록 채우기',title:'기록이 비어 있는 아이 '+silent2.length+'명',why:'최근 5일 수업일 동안 기록이 없어요',text:'기록이 비어 있는 아이 '+Math.min(4,silent2.length)+'명 내일은 한마디씩 남기기 ('+silent2.slice(0,4).map(o=>sdNm(o.s)).join(' ')+')',script:null});
  return {day,kids,recs,rs,items,weak,good,care,top,silent:silent2,common,dec:dec.slice(0,5),pct:kids.length?rs.size/kids.length:0};
 }
-function sdCards(B){
- const st=vcDec(B.day);
- return B.dec.map((x,ix)=>{const s=st[x.id];return '<div class="vp-dc '+(s||'')+'"><div class="top"><span class="vtg">'+esc(x.label)+'</span><b>'+(ix+1)+'번 '+esc(x.title)+'</b>'+(s==='ok'?'<span class="vst ok">정했어요</span>':s==='hold'?'<span class="vst hold">미룸</span>':'')+'</div><p class="vwhy">'+esc(x.why)+'</p><textarea data-sdtx="'+esc(x.id)+'" rows="2"'+(s?' disabled':'')+'>'+esc(x.text)+'</textarea>'+(s?'':'<div class="vbt"><button class="btn sm" data-sdok="'+esc(x.id)+'">내일 할 일로 정하기</button><button class="btn gray sm" data-sdhold="'+esc(x.id)+'">미루기</button></div>')+(x.script&&s!=='hold'?'<div class="vp-par" style="margin-top:8px"><b>전화할 때 이렇게 말해요</b><div class="vsc">'+x.script.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>':'')+'</div>'}).join('')||'<div class="vp-none">내일 정할 일이 없어요 지금처럼 이어 가세요</div>';
+// 부원장이 혼자 운영하는 원장님의 기록을 읽고 내일 할 일을 올려 준다 (선생님 대신 나에게 올린다)
+function vcSoloFix(B){
+ const D=sdBuild(B.day);
+ const R=[];
+ D.top.forEach(x=>R.push({s:3,t:x.s.name+' '+x.lv+' 단계가 이어지고 있어요',w:sdS((x.why[0]||[0,'최근 상태 변화'])[1]),c:'지금까지 써 온 방법으로는 바뀌지 않았다는 신호일 수 있어요 (추정)',f:sdS(x.pred[0]||'이대로면 상담 시기를 놓칠 수 있어요'),a:'학부모 연락'}));
+ if(D.common[0])R.push({s:3,t:D.common[0].c+' 부분에서 '+D.common[0].kids.size+'명이 같이 막혔어요',w:'오늘 내 수업에서 같은 개념이 여러 아이에게 올라왔어요',c:'아이 한 명의 문제가 아니라 설명 방식이나 진도 속도 때문일 수 있어요 (추정)',f:'공통 보충 없이 넘어가면 다음 단원에서 다시 막혀요',a:'공통 보충'});
+ if(D.silent.length)R.push({s:2,t:'최근 5일 기록이 없는 아이 '+D.silent.length+'명',w:D.silent.slice(0,4).map(o=>callName(o.s.name)).join(' ')+' 등이에요',c:'수업 중에 기록을 놓쳤을 수 있어요 (추정)',f:'기록이 없으면 이 아이들의 상태를 알 수 없어요',a:'내일 한마디씩 남기기'});
+ if(B.overdue.length)R.push({s:1,t:'끝내지 못한 내 할 일 '+B.overdue.length+'건',w:'3일 넘게 그대로예요',c:'바빠서 못 했을 수 있어요 (추정)',f:'할 일이 쌓이면 정작 중요한 아이를 놓쳐요',a:'오늘 하나만 끝내기'});
+ B.risks=R.sort((a,b)=>b.s-a.s).slice(0,5);
+ const G=[];
+ if(B.good.length>=3){const ks=[...new Set(B.good.map(i=>i.sid))].slice(0,3).map(id=>callName((stu(id)||{name:''}).name));G.push({t:'잘하는 모습이 '+B.good.length+'건 남았어요',w:ks.join(' ')+' 등 아이들의 긍정 기록이에요',a:'학부모에게 알릴 거리'})}
+ B.down.slice(0,2).forEach(x=>G.push({t:x.s.name+' 신호가 한 주 사이 좋아졌어요',w:'지난주보다 '+x.lv+' 쪽으로 내려왔어요',a:'어떤 방법이 통했는지 적어 두기'}));
+ if(B.doneToday.length)G.push({t:'내 할 일 '+B.doneToday.length+'건을 끝냈어요',w:'정한 일이 실제 수업에 닿았다는 뜻이에요',a:'결과를 읽어 보기'});
+ if(B.rate>=.5)G.push({t:'아이를 고르게 지켜봤어요',w:'오늘 '+vcPc(B.rate)+'%를 지켜봤어요',a:'유지'});
+ B.goods=G.slice(0,4);
+ const me=B.tl.find(x=>x.t.id==='owner');const avg=me?me.avg5:B.avg5;const cz=me?me.causeRate:0;let g,c,why,ask;
+ if(!B.rep){g='기록 없음';c='blue';why='이 날 남긴 기록이 없어요 평소 '+vcPc(avg)+'%';ask='수업 끝 5분 전에 한마디씩 남기기'}
+ else if(B.rate>=avg*1.15&&B.rate>=.3){g='칭찬';c='green';why='아이 '+B.rep+'명을 지켜봤어요 ('+vcPc(B.rate)+'%) 평소보다 많아요 원인 기록 '+vcPc(cz)+'%';ask='이 흐름 그대로 이어 가기'}
+ else if(B.items.length>=3&&B.wr>=.5){g='점검';c='amber';why='막힘 기록이 '+vcPc(B.wr)+'%로 많아요 원인 기록은 '+vcPc(cz)+'%';ask='막힌 개념마다 원인을 한 줄씩 남기기'}
+ else{g='유지';c='blue';why='아이 '+B.rep+'명을 지켜봤어요 ('+vcPc(B.rate)+'%) 평소 '+vcPc(avg)+'%와 비슷해요';ask='지금처럼 유지'}
+ B.eval=[{x:me||{},nm:'나',g,c,why,ask}];
+ B.dec=D.dec.map(x=>({...x,kind:x.script?'both':'teacher',target:'나',tids:['owner']}));
+ B.head=vcHead(B);
 }
-function rSoloDay(){
- const day=sdDay();const B=sdBuild(day);const isT=day===today();const dl=isT?'오늘':md(day);
- const pend=B.dec.filter(x=>!vcDec(day)[x.id]).length;
- const lv=B.pct>=.6?'좋음':'보통';const hc=B.rs.size?(lv==='좋음'?'g':B.pct>=.3?'m':''):'';
- const head=B.rs.size?(B.pct>=.5?dl+'은 아이를 고르게 지켜봤어요':dl+' 지켜본 아이는 '+B.rs.size+'명이에요'):dl+'은 남긴 기록이 아직 없어요';
- const sub=(B.top.length?'내일 먼저 볼 아이는 '+B.top.map(x=>sdNm(x.s)).join(' ')+'예요':'내일 급히 챙길 아이는 없어요')+(B.silent.length?' 그리고 최근 5일 기록이 없는 아이가 '+B.silent.length+'명 있어요':'');
- const k=[[dl+' 남긴 기록',B.recs.length+'건','수업 중 메모와 보고를 합친 수예요'],['아이를 지켜본 비율',sdPct(B.pct)+'%','전체 '+B.kids.length+'명 중 '+B.rs.size+'명이에요'],['먼저 살필 아이',B.care.length+'명','점검 단계 이상이에요'],['기록이 비어 있는 아이',B.silent.length+'명','최근 5일 수업일 동안 한 번도 없어요']];
- const topHtml=B.top.length?B.top.map((x,i)=>'<div class="vp-sig risk"><span class="ix">'+(i+1)+'</span><div><b>'+esc(x.s.name)+' <small style="font-weight:600;color:#6f6a5b">'+esc(x.s.grade||'')+' '+x.lv+'</small></b><p>'+esc(sdS((x.why[0]||[0,''])[1]))+'</p>'+(x.pred[0]?'<p class="c">'+esc(sdS(x.pred[0]))+'</p>':'')+'<div class="row" style="gap:6px;margin-top:6px"><button class="btn gray sm" data-sdnote="'+x.s.id+'">상담 노트</button><button class="btn sm" data-sdopen="'+x.s.id+'">기록 보기</button></div></div></div>').join(''):'<div class="vp-none">내일 급히 챙길 아이는 없어요</div>';
- const silHtml=B.silent.length?'<div class="vp-tm" style="border-top:0"><div>'+B.silent.slice(0,14).map(o=>'<button class="btn gray sm" data-sdopen="'+o.s.id+'" title="'+(o.last?'마지막 기록 '+md(o.last):'기록 없음')+'">'+esc(o.s.name)+' <small style="color:#8a8576">'+(o.last?md(o.last):'없음')+'</small></button>').join('')+'</div></div>'+(B.silent.length>14?'<p class="vp-note">'+(B.silent.length-14)+'명 더 있어요 수강생 메뉴에서 볼 수 있어요</p>':''):'<div class="vp-none">모든 아이에게 최근 기록이 있어요</div>';
- app().innerHTML='<section class="vp-page"><div class="vp-ph"><span class="vp-pn">1</span><div><b>'+dl+' 돌아보기</b><small>'+md(day)+' ('+vcDow(day)+') 혼자 운영하는 원장님용 하루 정리</small></div>'+(mpOff()?'<button class="btn gray sm" id="sdMap" style="margin-left:auto">연결 지도 다시 보이기</button>':'')+'</div>'+
- '<div class="vp-hero '+hc+'">'+vcRing(sdPct(B.pct),lv).replace('<small>'+lv+'</small>','<small>% 지켜봄</small>')+'<div class="vp-ht"><small>오늘의 한 줄</small><h2>'+esc(head)+'</h2><p>'+esc(sub)+'</p></div></div>'+
- '<div class="vp-kpis">'+k.map(x=>'<div class="vp-k"><small>'+x[0]+'</small><b>'+x[1]+'</b><em>'+x[2]+'</em></div>').join('')+'</div>'+
- '<div class="vp-two"><div><div class="vp-bh r">내일 먼저 볼 아이 <small>쌓인 기록으로 골랐어요</small></div>'+topHtml+'</div><div><div class="vp-bh">기록이 비어 있는 아이 <small>마지막 기록 날짜</small></div>'+silHtml+'</div></div>'+
- '<div class="vp-bh" style="margin-top:18px">내일 할 일 정하기 <small>정하면 오늘 화면의 내 할 일로 올라가요</small></div>'+
- (pend>1?'<div class="row" style="margin-bottom:10px"><button class="btn" id="sdAll">남은 '+pend+'건 한 번에 정하기</button></div>':'')+
- '<div class="vp-cards">'+sdCards(B)+'</div>'+
- '<p class="vp-note">여기 나온 판단은 쌓인 기록을 숫자 규칙으로 읽은 추정이에요 원인을 단정하지 않아요 기록이 많을수록 더 정확해져요</p></section>';
- const A=app();
- A.querySelectorAll('[data-sdopen]').forEach(b=>b.onclick=()=>{V.kid=b.dataset.sdopen;V.ktab='rec';V.kpick=true;V.view='kids';render();window.scrollTo(0,0)});
- A.querySelectorAll('[data-sdnote]').forEach(b=>b.onclick=()=>{V.kid=b.dataset.sdnote;V.ktab='rep';V.rtab='note';V.kpick=true;V.to=today();V.from=addDays(today(),-29);V.view='kids';render();window.scrollTo(0,0)});
- A.querySelectorAll('[data-sdok]').forEach(b=>b.onclick=()=>sdApprove(B,b.dataset.sdok));
- A.querySelectorAll('[data-sdhold]').forEach(b=>b.onclick=()=>{vcSetDec(day,b.dataset.sdhold,'hold');render()});
- const all=document.getElementById('sdAll');if(all)all.onclick=async()=>{all.disabled=true;const st=vcDec(day);for(const x of B.dec.filter(d=>!st[d.id]))await sdApprove(B,x.id,true);toast('남은 할 일을 모두 정했어요');render()};
- const mb=document.getElementById('sdMap');if(mb)mb.onclick=()=>{localStorage.removeItem('cs_map_off');render();toast('연결 지도를 다시 보이게 했어요')};
+function vcBarsSolo(B){
+ const kids=S.students.filter(s=>s.active!==false).length;const days=schoolDaysBack(5,B.day).reverse();
+ return '<div class="vp-bars"><div class="vp-bh">최근 5일 내가 지켜본 비율 <small>막대는 그날 기록을 남긴 아이 비율</small></div>'+days.map(d=>{const n=new Set(S.records.filter(r=>r.date===d).map(r=>r.studentId)).size;const rt=kids?n/kids:0;return '<div class="vp-br"><span class="n">'+md(d)+'</span><div class="tr"><i style="width:'+Math.min(100,vcPc(rt))+'%;background:'+(d===B.day?'#0a78c2':'#9cc7e6')+'"></i></div><span class="v">'+vcPc(rt)+'%</span></div>'}).join('')+'</div>';
 }
-async function sdApprove(B,id,quiet){
- const x=B.dec.find(d=>d.id===id);if(!x)return;const ta=app().querySelector('[data-sdtx="'+id+'"]');const text=clean(ta?ta.value:x.text);if(!text){toast('내용을 적어 주세요');return}
- if(expired()){toast('이용 기간이 끝나 저장할 수 없어요');return}
- try{await addDoc(col('orders'),{date:today(),studentId:x.sid||'',teacherId:'owner',text,status:'대기',result:'',resultDate:'',createdAt:serverTimestamp(),from:'solo'});vcSetDec(B.day,id,'ok');if(!quiet){toast('내 할 일에 올렸어요');render()}}
- catch(e){toast('저장하지 못했어요 '+String(e&&e.code||''))}
+// 부원장에게 말로 시키기 (혼자 운영이면 말한 일이 내 할 일로 올라간다)
+function vvParseSolo(raw){
+ const text=clean(raw);const pool=S.students.filter(s=>s.active!==false);const sids=[];
+ text.split(/ +/).forEach(tok=>{const sid=matchName(tok,pool);if(sid&&!sids.includes(sid))sids.push(sid)});
+ const core=vvTidy(text).replace(/\s*(해\s*)?주세요$/,' 하기').trim();
+ const label=vvIntent(core||text)[0];
+ const items=(sids.length?sids:['']).map(sid=>({tid:'owner',sid,text:core}));
+ const todos=/(학부모|어머님|아버님|전화|연락)/.test(text)?['학부모 연락은 통화 대본이 보고서 2장에 있어요']:[];
+ return {raw:text,label,body:core,tail:'',items,todos,warns:[],mk:null,ai:false};
 }
 // 오늘 화면 위쪽 안내 카드
-function sdBanner(){
- if(!isSolo())return '';let B;try{B=sdBuild(sdDay())}catch(e){return ''}
- const pend=B.dec.filter(x=>!vcDec(B.day)[x.id]).length;
- return '<div class="card row" style="gap:12px;border-left:6px solid #0089db"><span class="ico" style="background:#0089db;color:#fff">'+svg('spark')+'</span><div style="flex:1"><b style="font-size:15.5px">하루 정리가 준비됐어요</b><div class="sub">'+(B.dec.length?(pend?'내일 할 일 '+pend+'개를 정할 수 있어요':'내일 할 일을 모두 정했어요'):'기록이 쌓이면 내일 할 일이 여기 나와요')+(B.silent.length?' / 기록이 비어 있는 아이 '+B.silent.length+'명':'')+'</div></div><button class="btn" id="sdGo">하루 정리 보기</button></div>';
-}
+function sdBanner(){return isSolo()?viceBanner(sdDay()):''}
 document.addEventListener('click',e=>{
  const t=e.target;if(!t||!t.closest)return;
- const go=t.closest('#sdGo');if(go){V.view='solo';render();window.scrollTo(0,0);return}
  const sm=t.closest('[data-sm]');if(sm){GATE.sm=sm.dataset.sm;document.querySelectorAll('[data-sm]').forEach(b=>b.classList.toggle('on',b===sm))}
 });
+// 시연 링크 (?demo=solo) 혼자 운영 시연 계정 로그인 칸을 채워 둔다
+(function(){try{if(new URLSearchParams(location.search).get('demo')!=='solo')return;let n=0,clicked=false;const t=setInterval(()=>{n++;const em=document.getElementById('oEm');if(em){if(!em.value){em.value='solo';const pw=document.getElementById('oPw');if(pw)pw.value='solo'}clearInterval(t);return}const go=document.getElementById('gO');if(go&&!clicked){clicked=true;go.click()}if(n>60)clearInterval(t)},300)}catch(e){}})();
 // ===== 본사 시연판 브랜드: 스마트해법수학 BI 와 마스코트 글로리 (본사 글로리 2.0 그림) =====
 const GL_POSES=['wave','wink','curious','wow','happy','heart','cheer','pencil','book','walk','tablet','paw'];
 const GL_COMMON=[{t:'스마트해법수학과 함께해요',p:'paw'},{t:'아이를 먼저 아는 하루 만들어요',p:'wink'},{t:'기록은 제가 같이 챙길게요',p:'pencil'}];
