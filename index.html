@@ -1021,7 +1021,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.22.1';
+const APP_VER='1.22.2';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1255,7 +1255,7 @@ function bindMeta(root,get){
  root.querySelectorAll('[data-mht]').forEach(el=>el.oninput=()=>{get(el.dataset.mht).homeTip=clean(el.value)});
 }
 function metaBadges(m){if(!m)return '';return '<span class="rdot" title="위험 신호 '+m.risk+'" style="background:'+RISKC[m.risk]+'"></span> '+(m.att&&m.att!=='출석'?'<span class="mb" style="background:#fcebea;color:#c4504a">'+m.att+'</span>':'')+(m.cond==='피곤'?'<span class="mb">피곤</span>':'')+(m.hw?'<span class="mb" style="'+(m.hw==='안 함'?'background:#fcebea;color:#c4504a':m.hw==='일부'?'background:#fbf2dc;color:#a07012':'background:#e6f4ec;color:#0089db')+'">숙제 '+m.hw+'</span>':'')+(m.score?'<span class="mb" style="background:#e8f0fb;color:#3d6fae">'+m.score.r+'/'+m.score.t+' 맞힘</span>':'')+(m.cause||[]).map(c=>'<span class="mb" style="background:#efecfa;color:#6e5bbd">'+c+'</span>').join('')+(m.sig||[]).map(x=>'<span class="mb" style="background:#e3f3ff;color:#0a78c2" title="'+esc(x.code)+'">유형 '+esc(x.name)+'</span>').join('')}
-// ===== 본사 신호등 유형 연결 =====
+// ===== 본사 세부 유형 연결 =====
 let SIG=null;
 async function loadSig(){if(SIG)return SIG;try{SIG=await (await fetch('signal.json')).json();softRender()}catch(e){}return SIG}
 const GRADES=['초1','초2','초3','초4','초5','초6','중1','중2','중3'];
@@ -1272,11 +1272,11 @@ function ctxOf(p,i){if(p==='o')return V.one&&{sid:V.one.sid,items:V.one.items||[
 const sigOpen={};
 function sigInner(p,i){
  const c=ctxOf(p,i);if(!c||!c.sid||!c.meta)return '';const m=c.meta,s=stu(c.sid)||{};
- if(!SIG)return '<div class="meta"><span class="sub">신호등 유형 목록을 불러오는 중이에요</span></div>';
+ if(!SIG)return '<div class="meta"><span class="sub">세부 유형 목록을 불러오는 중이에요</span></div>';
  const weakText=c.items.filter(x=>x.cat==='weak').map(x=>x.text).join(' ')||c.items.map(x=>x.text).join(' ')||c.text||'';
  if(m.sigG==null){m.sigG=GRADES.includes(s.grade)?s.grade:'';m.unit=m.unit||lastUnit(c.sid)||guessUnit(m.sigG,c.items.map(x=>x.text).join(' ')+' '+(c.text||''))}
  m.sig=m.sig||[];const k=p+'_'+i;const us=unitsFor(m.sigG);const cands=m.unit?sigCands(m.unit,weakText):[];
- let h='<div class="meta" style="background:#f7f5fd;border-color:#e2dcf5"><div class="mrow"><span class="ml">신호등 유형</span><select data-sg="'+k+'" style="font-size:13px;padding:5px 8px">'+'<option value="">학년</option>'+GRADES.map(g=>'<option '+(g===m.sigG?'selected':'')+'>'+g+'</option>').join('')+'</select><select data-su="'+k+'" style="flex:1;min-width:140px;font-size:13px;padding:5px 8px"><option value="">진도 단원을 골라 주세요</option>'+us.map(u=>'<option value="'+u.c+'" '+(u.c===m.unit?'selected':'')+'>'+(termLab(u.t)?termLab(u.t)+' ':'')+esc(nmz(u.n))+'</option>').join('')+'</select></div>';
+ let h='<div class="meta" style="background:#f7f5fd;border-color:#e2dcf5"><div class="mrow"><span class="ml">세부 유형</span><select data-sg="'+k+'" style="font-size:13px;padding:5px 8px">'+'<option value="">학년</option>'+GRADES.map(g=>'<option '+(g===m.sigG?'selected':'')+'>'+g+'</option>').join('')+'</select><select data-su="'+k+'" style="flex:1;min-width:140px;font-size:13px;padding:5px 8px"><option value="">진도 단원을 골라 주세요</option>'+us.map(u=>'<option value="'+u.c+'" '+(u.c===m.unit?'selected':'')+'>'+(termLab(u.t)?termLab(u.t)+' ':'')+esc(nmz(u.n))+'</option>').join('')+'</select></div>';
  if(m.unit){
   h+='<div class="mrow"><span class="ml">추천 3개</span>'+(cands.length?cands.map(x=>'<button type="button" class="mchip '+(m.sig.some(y=>y.code===x.code)?'on':'')+'" data-sc="'+k+'" data-code="'+x.code+'">'+esc(x.name)+'</button>').join(''):'<span class="sub" style="font-size:12px">맞는 후보가 없어요 아래 목록에서 골라 주세요</span>')+'</div>';
   if(m.sig.length)h+='<div class="mrow"><span class="ml">고른 유형</span>'+m.sig.map(x=>'<span class="mb" style="background:#e3f3ff;color:#0a78c2">'+esc(x.name)+'</span>').join('')+'</div>';
@@ -1926,7 +1926,7 @@ async function kidDetail(kb,embed){
  b+='<div class="grid g2"><div class="card"><h2>주별 기록 흐름</h2>'+weekBars(A,from,to)+'<h3>기록 종류</h3><div class="row" style="gap:18px">'+donut(cat)+'<div>'+legend(cat)+'</div></div></div><div class="card"><h2>연습이 필요한 개념</h2>'+(A.concepts.length?A.concepts.slice(0,6).map(c=>'<div class="box '+(c.status==='나아지는 중'?'good':'weak')+'" style="padding:10px 13px"><div class="row"><b>'+esc(c.concept)+'</b><span class="sub">'+esc(c.area)+'</span><span style="flex:1"></span><span class="chip '+(c.status==='나아지는 중'?'c-good':c.status==='새로 보임'?'c-ask':'c-weak')+'">'+c.status+'</span><b>'+c.count+'번</b></div><div class="sub" style="font-size:12px">'+c.list.map(i=>md(i.date)).join(' / ')+'</div></div>').join(''):'<div class="empty">이 기간에는 없어요</div>')+'<h3>영역별</h3>'+(Object.keys(A.areaCnt).length?Object.entries(A.areaCnt).sort((a,b)=>b[1]-a[1]).map(([a,n])=>'<div class="barrow"><span class="lb">'+a+'</span><div class="hbar warm"><i style="width:'+(n/mxA*100)+'%"></i></div><b>'+n+'번</b></div>').join(''):'<div class="sub">없음</div>')+'</div></div>';
  b+='<div class="grid g2"><div class="card"><h2>날짜별 기록</h2><div class="tl">'+(A.recs.length?[...A.recs].reverse().map(r=>'<div class="d">'+md(r.date)+' <span class="sub" style="font-weight:500">'+esc(tch(r.teacherId)?.name||'')+'</span> '+metaBadges(getMeta(r))+'</div>'+(r.items||[]).map(itLine).join('')+(getMeta(r).plan?'<div class="sub" style="font-size:12.5px;margin-left:4px">다음 수업 '+esc(getMeta(r).plan)+'</div>':'')).join(''):'<div class="empty">이 기간에 기록이 없어요</div>')+'</div></div><div class="card"><h2>지도 요청</h2>'+(S.orders.filter(o=>o.studentId===s.id).map(o=>'<div class="order '+(o.status==='완료'?'done':o.status==='확인'?'ok':'')+'"><div class="row"><span class="sub">'+md(o.date)+'</span>'+stChip(o.status)+'</div>'+esc(o.text)+(o.result?'<div style="margin-top:6px"><b>결과</b> '+esc(o.result)+'</div>':'')+'</div>').join('')||'<div class="empty">아직 없어요</div>')+'</div></div>';
  {const g=sigGuessCard(s);if(g)b=b.replace('<div class="grid g4" style="margin-bottom:18px">',()=>g+'<div class="grid g4" style="margin-bottom:18px">')}
- {const dl=drillOf(s.id);if(dl.length)b=b.replace('<div class="grid g4" style="margin-bottom:18px">','<div class="card" style="'+(dl.some(x=>x.dates.length>=3)?'border-color:#f3c9c5;background:linear-gradient(180deg,#fff8f7,#fdeeec)':'')+'"><details class="dlf"><summary><h2 style="display:inline-block;margin:0">신호등 세부 유형 기록 '+(dl.some(x=>x.dates.length>=3)?'<span class="chip c-weak">드릴 필요 '+dl.filter(x=>x.dates.length>=3).length+'개</span>':'')+'</h2><span class="chip">'+dl.length+'개</span>'+dl.filter(x=>x.dates.length>=3).slice(0,3).map(x=>'<span class="dlt">'+esc(x.name)+'</span>').join('')+'<span class="dlhint">눌러서 펼치기</span></summary><p class="sub" style="margin:10px 0 8px">같은 세부 유형이 3번 쌓이면 드릴 필요로 표시돼요 번호로 신호등 유형학습에서 바로 찾을 수 있어요</p>'+drillBox(dl)+'</details></div><div class="grid g4" style="margin-bottom:18px">')}
+ {const dl=drillOf(s.id);if(dl.length)b=b.replace('<div class="grid g4" style="margin-bottom:18px">','<div class="card" style="'+(dl.some(x=>x.dates.length>=3)?'border-color:#f3c9c5;background:linear-gradient(180deg,#fff8f7,#fdeeec)':'')+'"><details class="dlf"><summary><h2 style="display:inline-block;margin:0">세부 유형 기록 '+(dl.some(x=>x.dates.length>=3)?'<span class="chip c-weak">드릴 필요 '+dl.filter(x=>x.dates.length>=3).length+'개</span>':'')+'</h2><span class="chip">'+dl.length+'개</span>'+dl.filter(x=>x.dates.length>=3).slice(0,3).map(x=>'<span class="dlt">'+esc(x.name)+'</span>').join('')+'<span class="dlhint">눌러서 펼치기</span></summary><p class="sub" style="margin:10px 0 8px">같은 세부 유형이 3번 쌓이면 드릴 필요로 표시돼요 번호로 LMS에서 바로 찾을 수 있어요</p>'+drillBox(dl)+'</details></div><div class="grid g4" style="margin-bottom:18px">')}
  kb.innerHTML=b;setRead(A.all.map(r=>r.id));bindPeriod();bindRec(kb);bindSigGuess(kb,s);
  if(isOwner()){kidNotesCard(s.id).then(h=>{if(h&&document.getElementById('kbody')===kb||h&&kb.isConnected){kb.insertAdjacentHTML('beforeend',h)}})}
  const tr=document.getElementById('toRep');if(tr)tr.onclick=()=>{V.view='report';render();window.scrollTo(0,0)};
@@ -1998,7 +1998,7 @@ function noteDoc(P,T,period,AIR){
  h+='<h3><span class="n">1</span>한 줄 진단</h3><div class="box plan"><b>'+(P.top?esc(P.top.concept)+' 부분 '+P.top.status+' / '+esc(P.topArea)+' 영역이 핵심이에요':'뚜렷한 어려움 없이 고르게 가고 있어요')+'</b>'+(P.help?'<div class="sub" style="margin-top:4px">'+P.help.why+'</div>':'')+'</div>';
  h+='<h3><span class="n">2</span>먼저 챙길 신호</h3><div class="grid g3" style="gap:10px">'+P.sig.map(x=>'<div class="box '+x[2]+'" style="margin:0"><b>'+esc(x[0])+'</b><div class="sub">'+esc(x[1])+'</div></div>').join('')+'</div>';
  {const M=A.M;const cm=Math.max(1,...Object.values(M.causeCnt));h+='<h3><span class="n">+</span>출결 숙제 위험 흐름</h3><div class="grid g2" style="gap:12px"><div class="box"><b>위험 신호 기록순</b><div style="margin:6px 0">'+M.metas.map(m=>'<span class="rsq" title="'+md(m.date)+' '+m.risk+'" style="background:'+RISKC[m.risk]+'"></span>').join('')+'</div><div class="sub">빨강 '+M.risk['빨강']+' / 노랑 '+M.risk['노랑']+' / 초록 '+M.risk['초록']+'</div><div class="sub">출석 '+M.att['출석']+' 지각 '+M.att['지각']+' 결석 '+M.att['결석']+' / 숙제 다 함 '+M.hw['다 함']+' 일부 '+M.hw['일부']+' 안 함 '+M.hw['안 함']+(M.scoreRate!=null?' / 맞힌 비율 '+Math.round(M.scoreRate*100)+'%':'')+'</div></div><div class="box"><b>선생님이 본 막힌 원인</b>'+(Object.keys(M.causeCnt).length?Object.entries(M.causeCnt).sort((a,b)=>b[1]-a[1]).map(([c,n])=>'<div class="barrow"><span class="lb">'+c+'</span><div class="hbar warm"><i style="width:'+(n/cm*100)+'%"></i></div><b>'+n+'번</b></div>').join(''):'<div class="sub">아직 없어요</div>')+'</div></div>'}
- {const dl=drillOf(s.id,V.from,V.to).filter(x=>x.dates.length>=2);if(dl.length)h+='<h3><span class="n">!</span>반복되는 신호등 세부 유형</h3>'+drillBox(dl)}
+ {const dl=drillOf(s.id,V.from,V.to).filter(x=>x.dates.length>=2);if(dl.length)h+='<h3><span class="n">!</span>반복되는 세부 유형</h3>'+drillBox(dl)}
  h+='<h3><span class="n">3</span>개념별 흐름</h3>'+(A.concepts.length?'<table><tr><th>개념</th><th>영역</th><th>횟수</th><th>상태</th><th>날짜</th></tr>'+A.concepts.map(c=>'<tr><td><b>'+esc(c.concept)+'</b></td><td>'+esc(c.area)+'</td><td>'+c.count+'</td><td><span class="chip '+(c.status==='나아지는 중'?'c-good':c.status==='새로 보임'?'c-ask':'c-weak')+'">'+c.status+'</span></td><td class="sub">'+c.list.map(i=>md(i.date)).join(' / ')+'</td></tr>').join('')+'</table>':'<p class="sub">없음</p>')+(Object.keys(A.areaCnt).length?'<div style="margin-top:10px">'+Object.entries(A.areaCnt).sort((a,b)=>b[1]-a[1]).map(([a,n])=>'<div class="barrow"><span class="lb">'+a+'</span><div class="hbar warm"><i style="width:'+(n/mxA*100)+'%"></i></div><b>'+n+'번</b></div>').join('')+'</div>':'');
  h+='<h3><span class="n">4</span>지도 요청과 결과</h3><ul>'+(P.ords.map(o=>'<li>'+md(o.date)+' '+esc(o.text)+(o.result?'<br><b>결과</b> '+esc(o.result):' '+stChip(o.status))+'</li>').join('')||'<li class="sub">아직 없어요</li>')+'</ul>';
  const lines=AIR&&AIR.script&&AIR.script.length?AIR.script:P.lines;
@@ -3826,7 +3826,7 @@ function sigGuessData(s){
 function sigGuessCard(s){
  if(!SIG){loadSig();return ''}
  const d=sigGuessData(s);const ai=(V.sgAi||{})[s.id];const hasKey=!!(S.ai&&S.ai.key);
- const head='<div class="card sgg"><h2>선생님 말로 추정한 세부 유형 <span class="chip c-grade">추정</span></h2><p class="sub" style="margin-top:-6px">선생님이 말한 막힌 점을 신호등 유형학습의 세부 유형 4201개와 맞춰 본 결과예요 문제를 직접 본 것이 아니라서 정확하지 않을 수 있어요</p>';
+ const head='<div class="card sgg"><h2>선생님 말로 추정한 세부 유형 <span class="chip c-grade">추정</span></h2><p class="sub" style="margin-top:-6px">선생님이 말한 막힌 점을 세부 유형 4201개와 맞춰 본 결과예요 문제를 직접 본 것이 아니라서 정확하지 않을 수 있어요</p>';
  if(!d.ev.length)return head+'<div class="empty">최근 4주 동안 선생님이 막힌 점을 말한 기록이 없어요 음성 모드에서 이름과 막힌 점을 말하면 여기에 추정 유형이 나와요</div></div>';
  const row=(name,path,sub,q,cnt,ordText,code)=>'<div class="sggrow"><div class="sgmain"><b>'+esc(name)+'</b><div class="sub">'+esc(path)+(code?' / 번호 '+esc(code):'')+'</div>'+(sub?'<div class="sgwhy">'+esc(sub)+'</div>':'')+(q?'<div class="sgq">선생님 말 "'+esc(q)+'"</div>':'')+'</div><div class="sgact">'+(cnt?'<span class="chip c-grade">'+cnt+'번 언급</span>':'')+'<button class="btn sm" data-sgord="'+esc(ordText)+'">지시로 보내기</button></div></div>';
  let h=head;
@@ -4669,7 +4669,7 @@ document.addEventListener('click',e=>{
 // 시연 링크 (?demo=solo) 혼자 운영 시연 계정 로그인 칸을 채워 둔다
 (function(){try{if(new URLSearchParams(location.search).get('demo')!=='solo')return;let n=0,clicked=false;const t=setInterval(()=>{n++;const em=document.getElementById('oEm');if(em){if(!em.value){em.value='solo';const pw=document.getElementById('oPw');if(pw)pw.value='solo'}clearInterval(t);return}const go=document.getElementById('gO');if(go&&!clicked){clicked=true;go.click()}if(n>60)clearInterval(t)},300)}catch(e){}})();
 // ===== 학습 로드맵 (아이를 고르면 본사 단원 유형 4201개 중 학습한 유형과 성취를 보여 준다) =====
-// 근거는 본사 신호등 유형 자료(signal.json 초1~중3 단원 111개 유형 4201개)와 아이별 보고의 단원과 유형 표시
+// 근거는 본사 세부 유형 자료(signal.json 초1~중3 단원 111개 유형 4201개)와 아이별 보고의 단원과 유형 표시
 const RD={unit:'',sid:''};
 const rdTerm=t=>t==='t1'?'1학기':t==='t2'?'2학기':'';
 const rdGr=g=>(g[0]==='e'?'초':'중')+g[1];
@@ -4727,7 +4727,7 @@ function rdHtml(sid){
  const gap=rdGapHtml(stats,ord);
  const detail='<div id="rdUnit"></div>';
  const all='<details class="rd-all" id="rdAll"'+(RD.all?' open':'')+'><summary>초1부터 중3까지 단원 111개 전체 표 펼치기</summary>'+rdAllGrid(ord,stats,cu,s)+'</details>';
- const note=nL?'':'<div class="vp-note" style="margin:0 0 10px">아직 이 아이의 보고에 유형 표시가 없어요 선생님이 보고에서 신호등 유형을 고르면 이 지도에 채워져요</div>';
+ const note=nL?'':'<div class="vp-note" style="margin:0 0 10px">아직 이 아이의 보고에 유형 표시가 없어요 선생님이 보고에서 세부 유형을 고르면 이 지도에 채워져요</div>';
  return '<section class="vp-page rd">'+hero+note+track+gap+gunits+detail+all+'<p class="vp-note">지금 위치는 기록에서 읽고 기록이 없으면 보고 글에서 추정해요 학교 표준 위치와 연결선은 추정이에요</p></section>';
 }
 function rdAllGrid(ord,stats,cu,s){
@@ -4742,7 +4742,7 @@ function rdUnitHtml(sid){
    return '<div class="rdx-row '+cl+'"><span class="nm">'+esc(nmz(s[1]))+'</span>'+(s[3]?'<em>'+esc(s[3])+'</em>':'')+chip+'</div>'}).join('');
   return '<div class="rd-ty"><div class="th"><b>'+esc(nmz(g.n))+'</b><small>'+l+' / '+g.s.length+'개 학습</small></div>'+rows+'</div>'}).join('');
  return '<div class="rd-ud"><div class="rd-udh"><b>'+rdGr(u.g)+' '+(rdTerm(u.t)?rdTerm(u.t)+' ':'')+esc(nmz(u.n))+'</b><span>유형 '+t.total+'개 중 학습 '+t.learned+'개 / 성취 '+t.good+'개 / 연습 필요 '+t.weak+'개</span></div>'+rdRelHtml(u,ev)+
-  '<details class="rd-tyf" id="rdTy"'+(RD.ty?' open':'')+'><summary>신호등 세부 유형 '+t.total+'개 보기 <em>성취 '+t.good+' / 연습 필요 '+t.weak+'</em></summary><div class="rd-tys">'+ty+'</div></details></div>';
+  '<details class="rd-tyf" id="rdTy"'+(RD.ty?' open':'')+'><summary>세부 유형 '+t.total+'개 보기 <em>성취 '+t.good+' / 연습 필요 '+t.weak+'</em></summary><div class="rd-tys">'+ty+'</div></details></div>';
 }
 function rdRedraw(sid){const box=document.getElementById('mpRoad');if(!box)return;box.innerHTML=rdHtml(sid);rdBind(sid)}
 async function mpRoad(sid){
