@@ -1028,7 +1028,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.24.0';
+const APP_VER='1.24.1';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -4679,7 +4679,7 @@ document.addEventListener('click',e=>{
 // 시연 링크 두 가지 (?demo=team 원장과 선생님 버전 / ?demo=solo 1인 원장 버전) 다른 계정으로 열려 있으면 로그아웃하고 시연 계정으로 자동 로그인한다
 (function(){try{const dm=new URLSearchParams(location.search).get('demo');if(dm!=='solo'&&dm!=='team')return;
  const want=dm==='solo'?'solo-demo@consult-app.kr':'seohee-demo@consult-app.kr',id=dm==='solo'?'solo':'test';
- const un=onAuthStateChanged(auth,u=>{un();if(u&&String(u.email||'').toLowerCase()!==want){signOut(auth)}});
+ const un=onAuthStateChanged(auth,u=>{un();if(u&&String(u.email||'').toLowerCase()!==want){signOut(auth).then(()=>location.reload()).catch(()=>location.reload())}});
  let n=0,clicked=false,sent=false;const t=setInterval(()=>{n++;const em=document.getElementById('oEm');if(em){if(!em.value){em.value=id;const pw=document.getElementById('oPw');if(pw)pw.value=id}if(!sent){sent=true;setTimeout(()=>{const go=document.getElementById('oGo');if(go)go.click()},400)}clearInterval(t);return}const go=document.getElementById('gO');if(go&&!clicked){clicked=true;go.click()}if(n>80)clearInterval(t)},300)}catch(e){}})();
 // ===== 학습 로드맵 (아이를 고르면 본사 단원 유형 4201개 중 학습한 유형과 성취를 보여 준다) =====
 // 근거는 본사 세부 유형 자료(signal.json 초1~중3 단원 111개 유형 4201개)와 아이별 보고의 단원과 유형 표시
