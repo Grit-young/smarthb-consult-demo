@@ -936,7 +936,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.16.1';
+const APP_VER='1.16.2';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -2378,16 +2378,17 @@ async function seedDemo(){
  if(!confirm('시연용 선생님 4명과 수강생 83명 그리고 최근 2주 기록을 넣을까요'))return;
  toast('시연 자료를 넣는 중이에요');
  const SHAPE=[["초5","13:00"],["중1","13:00"],["중2","13:00"],["중1","13:00"],["초6","13:00"],["중1","13:00"],["중2","13:00"],["초6","13:00"],["중1","13:00"],["초5","13:00"],["고2","13:00"],["초6","13:00"],["중3","13:00"],["중2","13:00"],["초5","13:00"],["초6","13:00"],["중1","13:00"],["중1","13:00"],["초6","13:20"],["초5","14:00"],["초4","14:00"],["초4","14:00"],["초6","14:00"],["중1","14:00"],["초3","14:00"],["중2","14:00"],["초4","14:00"],["초6","14:00"],["초4","14:00"],["초4","14:00"],["초1","14:00"],["초3","14:00"],["초4","14:00"],["중2","14:00"],["초5","14:20"],["초6","14:20"],["초5","14:20"],["초3","14:20"],["초4","14:20"],["초4","15:00"],["초5","15:00"],["초3","15:00"],["초4","15:00"],["초5","15:00"],["초6","15:00"],["초4","15:00"],["초5","15:00"],["초3","15:00"],["초4","15:00"],["중1","15:00"],["초4","15:00"],["초5","15:00"],["초6","15:00"],["초4","15:00"],["초2","15:00"],["초3","15:00"],["초5","15:20"],["초6","15:20"],["초4","16:00"],["초5","16:00"],["초4","16:00"],["초6","16:00"],["초3","16:00"],["초4","16:00"],["초5","16:00"],["중2","16:00"],["초4","16:00"],["초1","16:00"],["초4","16:20"],["초5","16:20"],["초6","16:20"],["초4","16:20"],["초6","16:20"],["초5","16:20"],["중3","17:00"],["초6","17:00"],["중1","17:00"],["초5","17:00"],["초6","17:00"],["중1","17:00"],["초4","17:20"],["중1","17:20"],["초6","17:20"]];
- const TN=['박서연','이지훈','최민지','정하늘'];
+ const OPT=window.SEED_OPT||{};const TN=OPT.TN||['박서연','이지훈','최민지','정하늘'];
  let b=writeBatch(db);let ops=0;const flush=async()=>{if(ops){await b.commit();b=writeBatch(db);ops=0}};const put=async(ref,data)=>{b.set(ref,data);ops++;if(ops>=400)await flush()};
  const tids=['owner'];for(let i=0;i<TN.length;i++){const id='t'+rid()+i;tids.push(id);const t={name:TN[i]+' 선생님',archived:false,gen:0,order:i+1,createdAt:serverTimestamp()};await put(dref('teachers',id),t);S.teachers.push({id,...t})}
- const sur='김이박최정강조윤장임한오서신권황안송류홍'.split('');const f='서지하민수예채유도시윤은다주아연현우준재소태'.split('');const s2='연은윤아준호민원린율진빈희'.split('');
- let pool=[];f.forEach(a=>s2.forEach(c=>{if(a!==c)pool.push(a+c)}));let r=11;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};pool.sort(()=>rnd()-.5);pool=pool.filter(g=>g!=='채연'&&g!=='채은');
+ const sur=(OPT.sur||'김이박최정강조윤장임한오서신권황안송류홍').split('');const f=(OPT.f||'서지하민수예채유도시윤은다주아연현우준재소태').split('');const s2=(OPT.s2||'연은윤아준호민원린율진빈희').split('');
+ let pool=[];f.forEach(a=>s2.forEach(c=>{if(a!==c)pool.push(a+c)}));let r=OPT.seed||11;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};pool.sort(()=>rnd()-.5);pool=pool.filter(g=>g!=='채연'&&g!=='채은');
  const studs=SHAPE.map((x,i)=>({id:'s'+rid()+i,name:sur[Math.floor(rnd()*sur.length)]+pool[i],grade:x[0],start:x[1],teacherId:tids[i%5],active:true,enrolledAt:addDays(today(),-Math.floor(10+rnd()*900))}));
- const A1=studs.find(s=>s.grade==='초3'&&s.start.startsWith('15'));A1.name='김채연';A1.teacherId=tids[1];
- const B1=studs.find(s=>s.grade==='초4'&&s.start.startsWith('16'));B1.name='이채은';B1.teacherId=tids[1];
+ const A1=studs.find(s=>s.grade==='초3'&&s.start.startsWith('15'));A1.name=OPT.A1||'김채연';A1.teacherId=tids[1];
+ const B1=studs.find(s=>s.grade==='초4'&&s.start.startsWith('16'));B1.name=OPT.B1||'이채은';B1.teacherId=tids[1];
  for(const s of studs){const {id,...d}=s;await put(dref('students',id),d);S.students.push(s)}
- const add=async(date,s,tid,raw)=>{const p=parseReport(raw,[s],s.id)[0];if(!p)return;const id=rid();await put(dref('records',id),{date,studentId:s.id,teacherId:tid,items:p.items,raw,createdAt:serverTimestamp(),demo:true})};
+ const rn=t=>{let o=t;if(OPT.A1)o=o.split('채연이').join(callName(A1.name));if(OPT.B1)o=o.split('채은이').join(callName(B1.name));return o};
+ const add=async(date,s,tid,raw)=>{raw=rn(raw);const p=parseReport(raw,[s],s.id)[0];if(!p)return;const id=rid();await put(dref('records',id),{date,studentId:s.id,teacherId:tid,items:p.items,raw,createdAt:serverTimestamp(),demo:true})};
  const back=n=>{let d=lastSchoolDay(),c=0;while(c<n){d=addDays(d,-1);if(isWk(d))c++}return d};
  await add(back(55),B1,tids[1],'채은이는 도형 뒤집기 문제에서 방향을 자꾸 반대로 그려요 거울에 비춰 보게 하니 조금 나아졌어요');
  await add(back(20),B1,tids[1],'채은이는 사각형 단원 들어갔어요 수직의 뜻은 잘 알고 있어요');
@@ -2398,8 +2399,8 @@ async function seedDemo(){
  await add(back(13),A1,tids[1],'채연이 곱셈에서 받아올림을 또 빼먹었어요 올린 수를 작게 쓰라고 했는데 안 써요 집중은 잘해요');
  await add(back(8),A1,tids[1],'채연이는 받아올림 쓰는 습관이 생겼어요 세 문제 중 두 문제 맞혔어요 계산을 서둘러서 하는 버릇이 있어요');
  await add(back(3),A1,tids[1],'채연이는 나눗셈 단원 들어갔어요 곱셈구구는 빨라요 숙제를 절반만 해 왔어요');
- await put(doc(col('orders')),{date:back(9),studentId:B1.id,teacherId:tids[1],text:'채은이 평행 찾기는 색연필로 변을 늘여 그려 보게 해 주세요 꺾은선은 학교 진도에 맡기고 사각형을 한 주 더 다지기로 해요',status:'완료',result:'색연필로 늘여 그리니 평행사변형은 찾아요 직사각형 안 평행선은 한 번 더 할게요',resultDate:back(5),createdAt:serverTimestamp()});
- await put(doc(col('orders')),{date:back(2),studentId:A1.id,teacherId:tids[1],text:'채연이 나눗셈 들어가기 전에 곱셈 받아올림 세 문제씩 매일 확인해 주세요',status:'대기',result:'',resultDate:'',createdAt:serverTimestamp()});
+ await put(doc(col('orders')),{date:back(9),studentId:B1.id,teacherId:tids[1],text:rn('채은이 평행 찾기는 색연필로 변을 늘여 그려 보게 해 주세요 꺾은선은 학교 진도에 맡기고 사각형을 한 주 더 다지기로 해요'),status:'완료',result:'색연필로 늘여 그리니 평행사변형은 찾아요 직사각형 안 평행선은 한 번 더 할게요',resultDate:back(5),createdAt:serverTimestamp()});
+ await put(doc(col('orders')),{date:back(2),studentId:A1.id,teacherId:tids[1],text:rn('채연이 나눗셈 들어가기 전에 곱셈 받아올림 세 문제씩 매일 확인해 주세요'),status:'대기',result:'',resultDate:'',createdAt:serverTimestamp()});
  const E={low:['{n} 받아올림 있는 덧셈 했어요 이제 혼자 잘 풀어요','{n} 시각 읽기 단원 시작했어요 몇 분 전 표현을 헷갈려해요','{n} 받아내림 있는 뺄셈을 자꾸 틀려요 손가락으로 세는 버릇이 있어요','{n} 곱셈구구 7단이 빨라졌어요 칭찬 많이 했어요'],mid:['{n} 분수의 덧셈 했어요 통분은 잘해요','{n} 소수의 곱셈에서 소수점 위치를 자주 실수해요','{n} 각도 재기에서 각도기 눈금을 반대로 읽어요','{n} 서술형 문제를 끝까지 안 읽고 숫자만 보고 풀어요','{n} 약수와 배수 단원 들어갔어요 집중을 잘해요','{n} 직육면체 전개도에서 마주 보는 면을 못 찾아요','{n} 넓이 단원 했어요 둘레와 넓이를 헷갈려해요','{n} 숙제를 안 해 왔어요 오늘 남아서 했어요','{n} 비율 단원 시작했어요 백분율 바꾸기를 헷갈려해요','{n} 분수의 나눗셈에서 대분수를 가분수로 바꾸지 않고 계산해서 틀려요'],high:['{n} 일차방정식 활용에서 식 세우기를 어려워해요','{n} 정수와 유리수 계산은 정확해요','{n} 좌표 평면 단원 했어요 질문을 많이 해서 좋았어요','{n} 문자와 식에서 부호 실수가 반복돼요']};
  const lvl=g=>/초[123]/.test(g)?'low':g.startsWith('초')?'mid':'high';const rate=[.6,.85,.45,.25,.7];
  for(let di=0;di<10;di++){const day=di===0?lastSchoolDay():back(di);for(let si=0;si<studs.length;si++){const s=studs[si];if(s===A1||s===B1)continue;const ti=tids.indexOf(s.teacherId);if(rnd()<rate[ti]*.55){const L=E[lvl(s.grade)];await add(day,s,s.teacherId,L[Math.floor(rnd()*L.length)].replace('{n}',js(callName(s.name),'은','는')))}}}
