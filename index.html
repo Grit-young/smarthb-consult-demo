@@ -939,7 +939,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.16.8';
+const APP_VER='1.16.9';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -4350,10 +4350,14 @@ function heroAnimStart(st){
 }
 const haR=(a,b)=>a+Math.random()*(b-a);
 // 공식 로고 그림을 글자 11개로 잘라요 (S M A R T H B M A T H) 못 자르면 일반 글자로 대신해요
-function haSlice(){try{const img=HA.logo;if(!img||!img.naturalWidth)return;const sc=5;const W=Math.round(img.naturalWidth*sc),H=Math.round(img.naturalHeight*sc);const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(img,0,0,W,H);const d=x.getImageData(0,0,W,H).data;const col=[];for(let i=0;i<W;i++){let on=0;for(let j=0;j<H;j++)if(d[(j*W+i)*4+3]>40)on++;col.push(on>0)}
- let runs=[],st=-1;for(let i=0;i<=W;i++){if(i<W&&col[i]){if(st<0)st=i}else if(st>=0){runs.push([st,i]);st=-1}}
- for(const gap of [3,2,1]){const merged=[];runs.forEach(r=>{const l=merged[merged.length-1];if(l&&r[0]-l[1]<gap)l[1]=r[1];else merged.push([r[0],r[1]])});if(merged.length===11){HA.gc=c;HA.gh=H;HA.glyphs=merged.map(r=>({sx:r[0],sw:r[1]-r[0]}));return}if(gap===1&&merged.length>=11){HA.gc=c;HA.gh=H;HA.glyphs=null}}
- HA.glyphs=null}catch(e){HA.glyphs=null}}
+function haSlice(){try{const img=HA.logo;if(!img||!img.naturalWidth)return;const sc=5;const W=Math.round(img.naturalWidth*sc),H=Math.round(img.naturalHeight*sc);const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(img,0,0,W,H);const d=x.getImageData(0,0,W,H).data;const col=[];for(let i=0;i<W;i++){let on=0;for(let j=0;j<H;j++)if(d[(j*W+i)*4+3]>40)on++;col.push(on)}
+ const runs=[];let st=-1;for(let i=0;i<=W;i++){if(i<W&&col[i]>0){if(st<0)st=i}else if(st>=0){runs.push([st,i]);st=-1}}
+ // 로고는 11덩어리로 잘려요 (S M A RT H가 두 덩어리 B M AT H가 두 덩어리) RT와 AT는 붙어 있어서 가운데에서 둘로 나눠요
+ if(runs.length!==11){HA.glyphs=null;return}
+ const split=r=>{const a=r[0]+Math.round((r[1]-r[0])*.35),b=r[0]+Math.round((r[1]-r[0])*.65);let best=a,bv=1e9;for(let i=a;i<=b;i++){if(col[i]<bv){bv=col[i];best=i}}return [[r[0],best],[best+1,r[1]]]};
+ const g=[runs[0],runs[1],runs[2],...split(runs[3]),[runs[4][0],runs[5][1]],runs[6],runs[7],...split(runs[8]),[runs[9][0],runs[10][1]]];
+ if(g.length!==11){HA.glyphs=null;return}
+ HA.gc=c;HA.gh=H;HA.glyphs=g.map(r=>({sx:r[0],sw:Math.max(2,r[1]-r[0])}))}catch(e){HA.glyphs=null}}
 function haDoc(x,y,fresh){const z=Math.random();return {x,y,ox:0,oy:0,vx:0,vy:0,z,w:(24+z*22)*HA.k*1.1,h:(32+z*28)*HA.k*1.1,rot:haR(-.3,.3),ph:Math.random()*6.28,hl:Math.random()<.16?1:0,fly:null,a:fresh?0:1}}
 function haBuild(){
  const W=HA.W,H=HA.H,small=W<700;const cy=H*(small?0.42:0.37);HA.k=Math.max(.5,Math.min(W/900,H/900));
