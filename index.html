@@ -919,7 +919,10 @@ aside.side{width:296px}
 @media(max-width:1000px){.mp{grid-template-columns:1fr}}.stage #haCv{position:absolute;inset:0;z-index:0}.stage.anim .slides{-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 26%,rgba(0,0,0,.55) 46%,rgba(0,0,0,0) 66%);mask-image:linear-gradient(90deg,#000 0%,#000 26%,rgba(0,0,0,.55) 46%,rgba(0,0,0,0) 66%)}.stage.anim .slide{filter:saturate(.85) brightness(.8) contrast(1.06)}.stage.anim{background:#071f45}.stage.anim .veil{background:linear-gradient(180deg,rgba(2,8,20,.3) 0%,rgba(2,8,20,0) 30%,rgba(2,8,20,.72) 100%),linear-gradient(90deg,rgba(10,52,110,.34) 0%,rgba(10,52,110,.12) 40%,rgba(10,52,110,0) 62%)}
 .stage .hatog{position:absolute;right:46px;top:36px;z-index:3;height:32px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:rgba(8,24,52,.55);color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}.stage .hatog:hover{background:rgba(8,24,52,.8)}
 @media(max-width:980px){.stage .hatog{right:16px;top:14px}}
-@media(prefers-reduced-motion:reduce){.stage #haCv{opacity:.95}}</style>
+@media(prefers-reduced-motion:reduce){.stage #haCv{opacity:.95}}
+/* 1.17.0 1인 원장판 */
+.sgm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sgm button{text-align:left;padding:11px 12px;border:1.5px solid #ddd6c2;border-radius:12px;background:#fff;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:2px}.sgm button b{font-size:14px}.sgm button small{font-size:11.5px;color:#6f6a5b}.sgm button.on{border-color:#0089db;background:#eaf6ff}
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -939,7 +942,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.16.15';
+const APP_VER='1.17.0';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1237,7 +1240,7 @@ const setRead=ids=>{const r=read();ids.forEach(i=>r[i]=1);localStorage.setItem('
 
 // 교사 없이 원장 혼자 운영하는 학원인가 (교사를 추가하면 저절로 일반 모드로 바뀐다)
 const SOLO_FORCE=new URLSearchParams(location.search).get('solo')==='1';
-const isSolo=()=>isOwner()&&(SOLO_FORCE||S.teachers.filter(t=>!t.archived&&t.id!=='owner').length===0);
+const isSolo=()=>isOwner()&&(SOLO_FORCE||(S.acad&&S.acad.mode==='solo')||(!(S.acad&&S.acad.mode==='team')&&S.teachers.filter(t=>!t.archived&&t.id!=='owner').length===0));
 // ===== 첫 화면 (로그인) =====
 const root=document.getElementById('root');
 let CREATING=null,JOINING=null;const ADMINP=location.pathname.startsWith('/admin');
@@ -1250,7 +1253,7 @@ function rGate(){
  if(GATE.mode==='owner'||GATE.mode==='signup'){
   const su=GATE.mode==='signup';
   h+='<div class="card lg-card"><h2>'+(ADMINP?'지사 관리자 로그인':su?'원장님 회원가입':'원장님 로그인')+'</h2>'+(su?'<p class="sub lg-sub">신청하면 지사에서 확인한 뒤 사용 기간을 열어 드려요</p>':'')+
-   (su?'<div class="field"><label>학원 이름</label><input id="aName" placeholder="예 서희마라톤수학학원"></div><div class="field"><label>원장님 이름</label><input id="oNm"></div><div class="field"><label>연락처</label><input id="oPh" inputmode="tel" placeholder="010"></div><div class="field"><label>지역 (선택)</label><input id="oRg" placeholder="예 광주 북구"></div>':'')+
+   (su?'<div class="field"><label>학원 이름</label><input id="aName" placeholder="예 서희마라톤수학학원"></div><div class="field"><label>원장님 이름</label><input id="oNm"></div><div class="field"><label>연락처</label><input id="oPh" inputmode="tel" placeholder="010"></div><div class="field"><label>지역 (선택)</label><input id="oRg" placeholder="예 광주 북구"></div><div class="field"><label>운영 방식</label><div class="sgm"><button type="button" data-sm="solo" class="'+(GATE.sm==='solo'?'on':'')+'"><b>혼자 운영해요</b><small>원장님이 직접 가르쳐요</small></button><button type="button" data-sm="team" class="'+(GATE.sm==='team'?'on':'')+'"><b>선생님과 함께해요</b><small>선생님 계정을 따로 써요</small></button></div></div>':'')+
    '<div class="field"><label>'+(su||ADMINP?'이메일':'이메일 또는 아이디')+'</label><input id="oEm" type="text" autocomplete="username"></div><div class="field"><label>비밀번호'+(su?' (6자 이상)':'')+'</label><input id="oPw" type="password" autocomplete="'+(su?'new-password':'current-password')+'"></div>'+
    (su?'<label class="row" style="gap:8px;margin-top:10px;font-size:13.5px;color:#5d5a54;cursor:pointer"><input type="checkbox" id="oAgree" style="width:18px;height:18px;box-shadow:none"><span><a href="/terms" target="_blank">이용약관</a>과 <a href="/privacy" target="_blank">개인정보처리방침</a>에 동의해요</span></label>':'')+'<button class="btn full" id="oGo">'+(su?'가입 신청':'로그인')+'</button>'+
    '<div class="links">'+(ADMINP?'<a href="#" id="oRe">비밀번호 찾기</a><span class="sep"></span><a href="/">처음으로</a>':su?'<a href="#" id="oSw">로그인</a><span class="sep"></span><a href="#" data-back>처음으로</a>':'<a href="#" id="oSw">회원가입</a><span class="sep"></span><a href="#" id="oRe">비밀번호 찾기</a><span class="sep"></span><a href="#" id="oCode">학원 코드로</a><span class="sep"></span><a href="#" data-back>처음으로</a>')+'</div><div class="links" style="margin-top:6px"><a href="#" data-help>로그인이 안 되나요 도움 요청</a></div><p class="sub lg-msg" id="gMsg">'+esc(GATE.msg)+'</p></div>';
@@ -1296,6 +1299,7 @@ async function ownerGo(){
   if(GATE.mode==='signup'){
    const name=clean(document.getElementById('aName').value);const info={ownerName:clean(document.getElementById('oNm').value),phone:clean(document.getElementById('oPh').value),region:clean(document.getElementById('oRg').value),ownerEmail:em};
    if(!name||!info.ownerName||!info.phone){gmsg('학원 이름과 원장님 이름과 연락처를 넣어 주세요');return}
+   if(!GATE.sm){gmsg('운영 방식을 골라 주세요');return}info.mode=GATE.sm;
    if(!document.getElementById('oAgree').checked){gmsg('이용약관과 개인정보처리방침에 동의해 주세요');return}
    info.agreedAt=new Date().toISOString();
    CREATING=(async()=>{const cr=await createUserWithEmailAndPassword(auth,em,pw);await createAcademy(cr.user.uid,name,info);try{fetch('https://script.google.com/macros/s/AKfycbzlEo7BLJQCHTZWe6JIPrzvOeEgk1RFJii4T0JfSbwEsrdy9Wl7kmHueICNARQ2lXE4/exec',{method:'POST',mode:'no-cors',body:JSON.stringify({type:'signup',name,ownerName:info.ownerName,region:info.region})})}catch(e){}})();await CREATING;CREATING=null;
@@ -1305,7 +1309,7 @@ async function ownerGo(){
 async function createAcademy(uid,name,info){
  let code;for(let i=0;i<8;i++){code=String(Math.floor(100000+Math.random()*900000));const s=await getDoc(doc(cdb,'consultCodes',code));if(!s.exists())break}
  const exp=new Date();exp.setDate(exp.getDate()+30);
- await setDoc(doc(db,'consultAcademies',uid),{name,ownerUid:uid,code,status:'pending',plan:'',expiresAt:Timestamp.fromDate(new Date(2000,0,1)),createdAt:serverTimestamp(),ownerEmail:(info&&info.ownerEmail)||auth.currentUser?.email||'',agreedAt:(info&&info.agreedAt)||'',ownerName:(info&&info.ownerName)||'',phone:(info&&info.phone)||'',region:(info&&info.region)||''});
+ await setDoc(doc(db,'consultAcademies',uid),{name,ownerUid:uid,code,status:'pending',plan:'',expiresAt:Timestamp.fromDate(new Date(2000,0,1)),createdAt:serverTimestamp(),ownerEmail:(info&&info.ownerEmail)||auth.currentUser?.email||'',agreedAt:(info&&info.agreedAt)||'',ownerName:(info&&info.ownerName)||'',phone:(info&&info.phone)||'',region:(info&&info.region)||'',mode:(info&&info.mode)||''});
  await setDoc(doc(db,'consultAcademies',uid,'teachers','owner'),{name:'원장님',archived:false,gen:0,order:0,createdAt:serverTimestamp()});
  await setDoc(doc(cdb,'consultCodes',code),{aid:uid,name,ownerUid:uid,teachers:[]});
 }
@@ -1470,9 +1474,9 @@ async function loadRange(from){
 const NAV_O=[['today','오늘','home'],['vice','부원장','spark'],['map','연결 지도','team'],['kids','수강생','kid'],['team','선생님과 반','team'],['orders','지시함','box'],['setup','설정','gear']];
 // 예전 메뉴 이름으로 이동하는 곳이 많아서 새 메뉴로 이어 준다
 const ALIAS={radar:['kids',{kf:'warn',ktab:'rec',kpick:false}],report:['kids',{ktab:'rep',kpick:true}],byT:['team',{tsub:'byT'}],ana:['team',{tsub:'ana'}]};
-const NAV_S=[['teach','오늘','home'],['kids','수강생','kid'],['insight','분석','team'],['setup','설정','gear']];
+const NAV_S=[['teach','오늘','home'],['solo','하루 정리','spark'],['map','연결 지도','team'],['kids','수강생','kid'],['insight','분석','team'],['setup','설정','gear']];
 const NAV_T=[['teach','수업 보고','mic'],['kids','내 수강생 기록','kid'],['orders','원장님 지시','box'],['info','정보 변경','gear']];
-const PT={map:['연결 지도','선생님 아이 막힌 개념이 실제 기록으로 어떻게 이어져 있는지 보여 줘요'],vice:['부원장','매일 하루 운영을 읽고 원장님은 결재만 해요'],insight:['분석','쌓인 메모와 보고를 아이별 학년별 수준별 단원별로 묶어 읽어 드려요'],teach:['수업 보고','수업이 끝나면 총평을 말로 남기고 수강생별 보고도 할 수 있어요'],today:['오늘','누가 보고했고 무엇이 올라왔는지 한눈에'],kids:['수강생','색 신호로 한눈에 보고 누르면 기록과 상담과 지시를 한 번에 해요'],team:['선생님과 반','원장님만 보는 화면이에요 선생님 화면에는 나오지 않아요'],orders:['지시함','원장님 지시와 선생님 확인을 한곳에서'],setup:['설정','학원과 선생님과 수강생 명단과 질문 항목과 AI 연결'],info:['정보 변경','내 비밀번호를 바꿀 수 있어요'],radar:['수강생',''],report:['수강생',''],byT:['선생님과 반',''],ana:['선생님과 반','']};
+const PT={solo:['하루 정리','오늘을 돌아보고 내일 할 일을 정해요'],map:['연결 지도','선생님 아이 막힌 개념이 실제 기록으로 어떻게 이어져 있는지 보여 줘요'],vice:['부원장','매일 하루 운영을 읽고 원장님은 결재만 해요'],insight:['분석','쌓인 메모와 보고를 아이별 학년별 수준별 단원별로 묶어 읽어 드려요'],teach:['수업 보고','수업이 끝나면 총평을 말로 남기고 수강생별 보고도 할 수 있어요'],today:['오늘','누가 보고했고 무엇이 올라왔는지 한눈에'],kids:['수강생','색 신호로 한눈에 보고 누르면 기록과 상담과 지시를 한 번에 해요'],team:['선생님과 반','원장님만 보는 화면이에요 선생님 화면에는 나오지 않아요'],orders:['지시함','원장님 지시와 선생님 확인을 한곳에서'],setup:['설정','학원과 선생님과 수강생 명단과 질문 항목과 AI 연결'],info:['정보 변경','내 비밀번호를 바꿀 수 있어요'],radar:['수강생',''],report:['수강생',''],byT:['선생님과 반',''],ana:['선생님과 반','']};
 function shell(){
  root.innerHTML='<div class="shell"><aside class="side"><div class="sideIn"><div class="hqbrand"><button class="hqhome" id="hqHome" title="처음 화면으로" aria-label="스마트해법수학 SMART HB MATH 처음 화면으로">'+hqMark()+hqKo()+'</button><a class="lmsmini" id="lmsLink" href="https://branch.smart-hb.co.kr/main?businessMessageType=FC" target="_blank" rel="noopener" title="스마트해법수학 본사 LMS 홈페이지로 이동">LMS <i>↗</i></a>'+hqProd()+'<div class="hqacad" id="acName"></div><button class="mgmenu" id="mgMenu" title="전체 메뉴 (사용 지도)" aria-label="전체 메뉴 사용 지도"><i></i></button></div><nav id="nav"></nav><div class="sidecal" id="sideCal"></div>'+hqGlory('side')+'<div class="who" id="who"></div></div></aside><div class="wrap"><div class="top"><button class="navback" id="navBack" disabled><i>&lsaquo;</i>뒤로<em></em></button><div class="grow"><h1 id="pgTitle"></h1><p id="pgSub"></p></div><button class="btn gray sm mlo" id="mMapBtn">전체 메뉴</button><button class="btn gray sm mlo" id="mHelpBtn">도움</button><button class="btn gray sm mlo" id="mInsBtn">바탕화면에 아이콘</button><button class="btn gray sm mlo" id="lo">나가기</button><div id="topRight" class="noprint"></div></div><main id="app"></main></div></div>';
  render();
@@ -1494,6 +1498,7 @@ function drawNav(){
 const app=()=>document.getElementById('app');
 function render(){
  if(!document.getElementById('app'))return;
+ if(isSolo()&&V.view==='vice')V.view='solo';
  if(isSolo()&&['today','team','orders','radar','byT','ana'].includes(V.view)){V.view=V.view==='radar'?'kids':'teach'}
  if(isOwner()&&ALIAS[V.view]){const a=ALIAS[V.view];V.view=a[0];Object.assign(V,a[1])}
  navSnap();
@@ -1502,8 +1507,8 @@ function render(){
  document.getElementById('pgSub').textContent=S.acad.name+' / '+((isSolo()&&V.view==='teach')?'수업하고 말로 남기면 먼저 챙길 아이를 알려 드려요':isOwner()||V.view==='teach'?PT[V.view][1]:({kids:'선생님 보고가 수강생별로 날마다 쌓여요',orders:'원장님이 보낸 지시와 내 답'})[V.view]||PT[V.view][1]);
  document.getElementById('topRight').innerHTML=(isOwner()&&!isSolo()&&V.view==='teach')?'<button class="btn gray sm" id="backToday">오늘 화면으로</button>':'';
  drawNav();
- ({map:rMap,vice:rVice,teach:rTeach,today:rToday,kids:isOwner()?rStudents:rKids,insight:rMemoAna,team:rTeam,orders:rOrders,setup:rSetup,info:rInfo})[V.view]();
- if(!isOwner()||isSolo()||V.view==='teach'||V.view==='today'){app().insertAdjacentHTML('afterbegin',modeBarHtml());bindModeBar()}
+ ({solo:rSoloDay,map:rMap,vice:rVice,teach:rTeach,today:rToday,kids:isOwner()?rStudents:rKids,insight:rMemoAna,team:rTeam,orders:rOrders,setup:rSetup,info:rInfo})[V.view]();
+ if(!isOwner()||(isSolo()&&!['solo','map'].includes(V.view))||V.view==='teach'||V.view==='today'){app().insertAdjacentHTML('afterbegin',modeBarHtml());bindModeBar()}
  {const bt=document.getElementById('backToday');if(bt)bt.onclick=()=>{V.view='today';render();window.scrollTo(0,0)}}
  {const ex=S.acad.expiresAt?.toDate();const left=ex?Math.ceil((ex-new Date())/864e5):99;if(isOwner()&&left>0&&left<=7)app().insertAdjacentHTML('afterbegin','<div class="lockbar"><b>사용 기간이 '+left+'일 남았어요 ('+md(ymd(ex))+'까지)</b> 계속 쓰시려면 지사에 연장을 신청해 주세요 기록은 그대로 이어져요</div>')}
  if(!isOwner()&&V.view!=='info'&&localStorage.getItem('cs_temp_'+S.aid)==='1'){app().insertAdjacentHTML('afterbegin','<div class="lockbar"><b>지금은 임시 비밀번호(0000)예요</b> 정보 변경에서 나만의 비밀번호로 바꿔 주세요 <button class="btn sm" id="goInfo">정보 변경으로 가기</button></div>');const gi=document.getElementById('goInfo');if(gi)gi.onclick=()=>{V.view='info';render();window.scrollTo(0,0)}}
@@ -1521,17 +1526,17 @@ function rTeach(){
  const orders=S.orders.filter(o=>o.teacherId===tid&&o.status!=='완료');
  const head='<div class="card row thead" style="padding:11px 16px;gap:12px">'+av(t.name,'sm')+'<div style="flex:1;min-width:0"><b style="font-size:16px">'+esc(t.name)+'</b> <span class="sub hello">오늘도 수고 많으셨어요</span></div>'+ring(kids.length?doneSet.size/kids.length:0,44)+'<div class="sub" style="line-height:1.3">오늘 보고<br><b style="color:var(--ink);font-size:14px">'+doneSet.size+' / '+kids.length+'명</b></div><button class="btn gray sm" id="rmOpen" title="휴대폰을 PC 마이크로 쓰기">'+svg('mic')+'휴대폰 마이크</button></div>';
  const pend=orders.filter(o=>o.status==='대기').length;
- const ordHtml=orders.length?'<div class="card ordcard"><div class="row" style="margin-bottom:4px"><b style="font-size:16px">원장님 지시</b><span class="chip c-new">'+orders.length+'건</span><span style="flex:1"></span>'+(pend>1?'<button class="btn sm" id="allOk">'+svg('check')+'모두 확인했어요</button>':'')+'</div>'+orders.map(o=>'<div class="ordrow '+(o.status==='확인'?'ok':'')+'"><div class="row" style="gap:8px;flex-wrap:nowrap;align-items:flex-start"><b class="on">'+esc(stu(o.studentId)?.name||'전체')+'</b><span class="otext">'+esc(o.text)+'</span>'+(o.status==='대기'?'<button class="btn sm" data-ok="'+o.id+'">'+svg('check')+'확인</button>':'<span class="chip c-ok">확인함</span>')+'</div><details class="ordres"><summary>결과 남기기</summary><div class="row" style="gap:8px;flex-wrap:nowrap;margin-top:6px"><button class="mbtn" data-resmic="'+o.id+'" title="결과 말하기">'+svg('mic')+'</button><input data-res="'+o.id+'" placeholder="해 본 결과를 말하거나 적어 주세요" style="flex:1;min-width:0"><button class="btn" data-done="'+o.id+'">'+svg('send')+'보내기</button></div></details></div>').join('')+'</div>':'';
+ const ordHtml=orders.length?'<div class="card ordcard"><div class="row" style="margin-bottom:4px"><b style="font-size:16px">'+(isSolo()?'내 할 일':'원장님 지시')+'</b><span class="chip c-new">'+orders.length+'건</span><span style="flex:1"></span>'+(pend>1?'<button class="btn sm" id="allOk">'+svg('check')+'모두 확인했어요</button>':'')+'</div>'+orders.map(o=>'<div class="ordrow '+(o.status==='확인'?'ok':'')+'"><div class="row" style="gap:8px;flex-wrap:nowrap;align-items:flex-start"><b class="on">'+esc(stu(o.studentId)?.name||'전체')+'</b><span class="otext">'+esc(o.text)+'</span>'+(o.status==='대기'?'<button class="btn sm" data-ok="'+o.id+'">'+svg('check')+'확인</button>':'<span class="chip c-ok">확인함</span>')+'</div><details class="ordres"><summary>결과 남기기</summary><div class="row" style="gap:8px;flex-wrap:nowrap;margin-top:6px"><button class="mbtn" data-resmic="'+o.id+'" title="결과 말하기">'+svg('mic')+'</button><input data-res="'+o.id+'" placeholder="해 본 결과를 말하거나 적어 주세요" style="flex:1;min-width:0"><button class="btn" data-done="'+o.id+'">'+svg('send')+'보내기</button></div></details></div>').join('')+'</div>':'';
  const memoHtml=memos.length?'<div class="card row" style="background:linear-gradient(180deg,#faf8ff,#f2eefd);border-color:#dcd4f6;gap:12px;padding:12px 16px"><span class="ico" style="background:#fff;color:var(--purple)">'+svg('pen')+'</span><div style="flex:1"><b>수업 중 메모 '+memos.length+'건 ('+memoKids.length+'명)</b><div class="sub">더 남길 게 없으면 최종 전송을 눌러 주세요 메모는 이미 저장돼 있어요</div></div><button class="btn purple" id="finalAll">'+svg('send')+'최종 전송</button></div>':'';
  const slots=[...new Set(kids.map(k=>(k.start||'').slice(0,2)+'시'))];
  const listHtml='<div class="card" id="list"><div class="row" style="margin-bottom:2px"><b style="font-size:16px">'+(isOwner()?'학원 전체 수강생':'오늘 수업 수강생')+'</b><span class="sub">'+kids.length+'명</span>'+(isOwner()?'<span class="chip c-ok">반을 가리지 않고 이름을 말하면 그 아이에게 바로 저장돼요</span>':'')+'<span style="flex:1"></span><span class="sub" style="font-size:12px">연필 메모 / 마이크 바로 보고</span></div>'+
   (slots.length?slotBar(slots,kids)+slots.map(sl=>slotBlock(sl,kids,doneSet,memos,slots)).join(''):'<div class="empty">수강생이 없어요 원장님께 배정을 부탁해 주세요</div>')+'</div>';
  const multiHtml='<details class="card multi" id="multi"'+((V.rawText||V.draft)?' open':'')+'><summary><b>여러 명 한 번에 말하기</b><span class="sub">이름부터 말하면 수강생별로 나눠요</span><span class="mopen"><span class="mt">펼치기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="row" style="gap:10px;margin:10px 0 6px"><button class="bigmic" id="mic">'+svg('mic')+'<span>말하기</span></button><span class="sub" id="micMsg">누르고 말한 뒤 한 번 더 누르면 멈춰요</span></div><textarea id="raw" rows="4" placeholder="여기에 말한 글이 적혀요 직접 고쳐도 돼요">'+esc(V.rawText)+'</textarea><div class="row" style="margin-top:8px"><button class="btn" id="parse">수강생별로 나누기</button><button class="btn gray" id="ex">예시 말 넣기</button><button class="btn gray" id="clr">지우기</button><button class="btn" id="sendAll">'+svg('send')+'전송</button></div><div id="draft"></div></details>';
- let h=head+memoHtml+'<div class="tgrid"><div class="tleft">'+quickHtml(memos,loose,kids)+(isSolo()?briefingHtml('',true):'')+evTeacherHtml()+ordHtml+listHtml+'</div><div class="tright">'+dayNoteCard()+multiHtml+'</div></div>';
+ let h=head+memoHtml+'<div class="tgrid"><div class="tleft">'+quickHtml(memos,loose,kids)+(isSolo()?sdBanner()+briefingHtml('',true):'')+evTeacherHtml()+ordHtml+listHtml+'</div><div class="tright">'+dayNoteCard()+multiHtml+'</div></div>';
  app().innerHTML=h;bindDayNote();bindBrief();
  const ao=document.getElementById('allOk');if(ao)ao.onclick=async()=>{ao.disabled=true;for(const o of orders.filter(x=>x.status==='대기'))await updateDoc(dref('orders',o.id),{status:'확인',ackAt:serverTimestamp()});toast('모두 확인했다고 원장님께 알렸어요')};
  app().querySelectorAll('[data-ok]').forEach(b=>b.onclick=async()=>{await updateDoc(dref('orders',b.dataset.ok),{status:'확인',ackAt:serverTimestamp()});toast('원장님께 확인했다고 알렸어요')});
- app().querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const v=clean(app().querySelector('[data-res="'+b.dataset.done+'"]').value);if(!v){toast('결과를 한 줄 적어 주세요');return}await updateDoc(dref('orders',b.dataset.done),{status:'완료',result:v,resultDate:today()});toast('원장님께 결과를 보냈어요')});
+ app().querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const v=clean(app().querySelector('[data-res="'+b.dataset.done+'"]').value);if(!v){toast('결과를 한 줄 적어 주세요');return}await updateDoc(dref('orders',b.dataset.done),{status:'완료',result:v,resultDate:today()});toast(isSolo()?'결과를 남겼어요':'원장님께 결과를 보냈어요')});
  app().querySelectorAll('[data-resmic]').forEach(b=>b.onclick=()=>micInto(app().querySelector('[data-res="'+b.dataset.resmic+'"]'),b));
  const ro=document.getElementById('rmOpen');if(ro)ro.onclick=openRemote;
  const fa=document.getElementById('finalAll');if(fa)fa.onclick=()=>{if(loose.length){toast('누구 이야기인지 먼저 눌러 주세요');return}openFinal(memoKids)};
@@ -2272,7 +2277,7 @@ function rSetupBase(){
  h+='<div class="grid g2"><div class="card"><h2>학원</h2><div class="field"><label>학원 이름</label><div class="row"><input id="aName2" value="'+esc(S.acad.name)+'" style="flex:1"><button class="btn" id="saveA">저장</button></div></div><div class="box plan"><b>학원 코드 <span style="font-size:22px;letter-spacing:.15em">'+esc(S.acad.code)+'</span></b><div class="sub">선생님은 이 코드와 자기 비밀번호로 들어와요<br>주소 '+esc(location.origin)+'/?code='+esc(S.acad.code)+'</div></div><h3>이용 상태</h3><div class="box '+(left>7?'good':'weak')+'"><b>'+(S.acad.plan||'이용 중')+' / '+(left>0?left+'일 남음 ('+md(ymd(exp))+'까지)':'기간 끝남')+'</b><div class="sub">사용 기간은 지사에서 정해요 기간이 끝나도 기록은 지워지지 않아요</div></div></div>';
  h+='<div class="card"><h2>AI 연결 <span class="sub" style="font-weight:500">원장님만 설정 / 선생님은 따로 할 일 없어요</span></h2><div class="field"><label>쓰는 AI</label><select id="aiP">'+Object.entries(AI_DEF).map(([k,v])=>'<option value="'+k+'" '+(S.ai?.provider===k?'selected':'')+'>'+v.label+'</option>').join('')+'</select></div><div class="field"><label>모델 이름</label><input id="aiM" value="'+esc(S.ai?.model||AI_DEF[S.ai?.provider||'openai'].model)+'"></div><div class="field"><label>API 키 <a id="aiKeyLink" href="'+AI_DEF[S.ai?.provider||'openai'].keyUrl+'" target="_blank">키 받는 곳</a></label><input id="aiK" type="password" placeholder="'+(S.ai?.key?'저장됨 바꾸려면 새 키를 넣어요':'키를 붙여 넣어요')+'"></div><div class="row"><button class="btn purple sm" id="aiSave">'+svg('spark')+'저장하고 시험</button>'+(S.ai?'<span class="chip c-done">연결됨 '+esc(AI_DEF[S.ai.provider].label)+'</span>':'<span class="chip c-note">아직 연결 안 됨</span>')+'</div><p class="sub">키는 원장님 학원 저장소의 잠긴 칸에만 보관되고 선생님 화면으로는 가지 않아요 ChatGPT나 Claude 구독과 API 키는 따로 결제돼요</p><div id="aiTest"></div></div></div>';
  const tl=S.teachers;
- h+='<div class="card"><h2>선생님 '+activeTeachers().length+'명</h2><div class="row" style="margin-bottom:10px"><input id="newT" placeholder="새 교사 이름" style="width:200px"><button class="btn" id="addT">교사 추가</button></div><table><tr><th>이름</th><th>수강생</th><th>로그인</th><th></th></tr>'+tl.map(t=>{const mem=S.members.find(m=>m.teacherId===t.id&&m.status==='approved');const pd=S.members.find(m=>m.teacherId===t.id&&m.status==='pending');return '<tr style="'+(t.archived?'opacity:.5':'')+'"><td><div class="row" style="flex-wrap:nowrap">'+av(t.name,'sm')+'<input data-tn="'+t.id+'" value="'+esc(t.name)+'" style="width:150px" '+(t.id==='owner'?'disabled':'')+'></div></td><td>'+kidsOf(t.id).length+'명</td><td>'+(t.id==='owner'?'<span class="chip c-done">원장 계정</span>':t.archived?'<span class="chip c-note">보관됨</span>':mem?'<span class="chip c-done">사용 중</span>':pd?'<span class="chip c-wait">승인 대기</span>':'<span class="chip c-note">비밀번호 아직</span>')+'</td><td>'+(t.id==='owner'?'':'<div class="row">'+(t.archived?'<button class="btn gray sm" data-res="'+t.id+'">되살리기</button>':'<button class="btn gray sm" data-reset="'+t.id+'">비밀번호 초기화</button><button class="btn gray sm" data-arc="'+t.id+'">보관</button>')+'</div>')+'</td></tr>'}).join('')+'</table><div class="row" style="margin-top:10px"><button class="btn" id="saveTN">이름 저장</button><span class="sub">보관해도 그 선생님이 남긴 기록은 그대로 남아요 지우는 기능은 일부러 없어요</span></div></div>';
+ h+='<div class="card"><h2>'+(isSolo()?'혼자 운영 중이에요':'선생님 '+activeTeachers().length+'명')+'</h2>'+(isSolo()?'<p class="sub" style="margin:-4px 0 10px">선생님을 추가하면 선생님과 함께 쓰는 화면으로 바뀌어요 쌓은 기록은 그대로 이어져요</p>':'')+'<div class="row" style="margin-bottom:10px"><input id="newT" placeholder="새 교사 이름" style="width:200px"><button class="btn" id="addT">교사 추가</button></div><table><tr><th>이름</th><th>수강생</th><th>로그인</th><th></th></tr>'+tl.map(t=>{const mem=S.members.find(m=>m.teacherId===t.id&&m.status==='approved');const pd=S.members.find(m=>m.teacherId===t.id&&m.status==='pending');return '<tr style="'+(t.archived?'opacity:.5':'')+'"><td><div class="row" style="flex-wrap:nowrap">'+av(t.name,'sm')+'<input data-tn="'+t.id+'" value="'+esc(t.name)+'" style="width:150px" '+(t.id==='owner'?'disabled':'')+'></div></td><td>'+kidsOf(t.id).length+'명</td><td>'+(t.id==='owner'?'<span class="chip c-done">원장 계정</span>':t.archived?'<span class="chip c-note">보관됨</span>':mem?'<span class="chip c-done">사용 중</span>':pd?'<span class="chip c-wait">승인 대기</span>':'<span class="chip c-note">비밀번호 아직</span>')+'</td><td>'+(t.id==='owner'?'':'<div class="row">'+(t.archived?'<button class="btn gray sm" data-res="'+t.id+'">되살리기</button>':'<button class="btn gray sm" data-reset="'+t.id+'">비밀번호 초기화</button><button class="btn gray sm" data-arc="'+t.id+'">보관</button>')+'</div>')+'</td></tr>'}).join('')+'</table><div class="row" style="margin-top:10px"><button class="btn" id="saveTN">이름 저장</button><span class="sub">보관해도 그 선생님이 남긴 기록은 그대로 남아요 지우는 기능은 일부러 없어요</span></div></div>';
  h+='<div class="card"><h2>수강생 명단 '+S.students.filter(s=>s.active!==false).length+'명</h2><details><summary>LMS 시간표나 엑셀 명단 붙여 넣기</summary><p class="sub">한 줄에 한 명씩 이름 학년 시작시각 선생님 이름 순서로 넣어요 (예: 김하늘 초4 15:00 박서연)</p><textarea id="paste"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="doPaste">명단에 넣기</button></div></details><div class="row" style="margin:12px 0"><input id="ns" placeholder="이름" style="width:110px"><input id="ng" placeholder="학년 예 초4" style="width:110px"><input id="nt" placeholder="시작 15:00" style="width:110px"><select id="nl" style="width:110px"><option value="">수준 고르기</option>'+LEVELS.map(x=>'<option>'+x+'</option>').join('')+'</select><input id="np" placeholder="진도 예 분수의 덧셈" style="width:150px"><label class="sub" style="display:flex;align-items:center;gap:6px">등록일<input id="ne" type="date" value="'+today()+'"></label><select id="ntc">'+activeTeachers().map(t=>'<option value="'+t.id+'">'+esc(t.name)+'</option>').join('')+'</select><button class="btn" id="addS">수강생 추가</button></div><div style="max-height:460px;overflow:auto"><table><tr><th>이름</th><th>학년</th><th>시간대</th><th>등록일</th><th>수준</th><th>진도</th><th>담당</th><th></th></tr>'+[...S.students].sort((a,b)=>{const gi=g=>{const i=GRADES.indexOf(g);return i<0?99:i};return gi(a.grade)-gi(b.grade)||a.name.localeCompare(b.name,'ko')}).map(s=>'<tr style="'+(s.active===false?'opacity:.5':'')+'"><td>'+esc(s.name)+'</td><td><span class="chip c-grade">'+esc(s.grade||'')+'</span></td><td>'+esc(s.start||'')+'</td><td><input type="date" data-sen="'+s.id+'" value="'+esc(s.enrolledAt||'')+'" style="width:140px"><div class="sub" style="font-size:11.5px">'+tenureText(s)+'</div></td><td><select data-slv="'+s.id+'"><option value="">-</option>'+LEVELS.map(x=>'<option '+(s.level===x?'selected':'')+'>'+x+'</option>').join('')+'</select></td><td><input data-spg="'+s.id+'" value="'+esc(s.progress||'')+'" placeholder="예 분수의 덧셈" style="width:140px"></td><td><select data-mv="'+s.id+'">'+activeTeachers().map(t=>'<option value="'+t.id+'" '+(t.id===s.teacherId?'selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select></td><td><button class="btn gray sm" data-sact="'+s.id+'">'+(s.active===false?'되살리기':'퇴원 보관')+'</button></td></tr>').join('')+'</table></div></div>';
  
  if(!EXTERNAL){const sid=S.acad.sheetId;const stt=S.acad.sheetStatus;h+='<div class="card"><h2>내 구글 시트에 복사본 받기 <span class="chip c-learn">무료</span></h2><p class="sub" style="margin-top:-6px">매일 새벽 우리 학원 기록이 원장님 구글 드라이브의 시트에 저절로 복사돼요 프로그램을 그만 써도 기록이 원장님 드라이브에 남아요</p>'+(sid?'<div class="box '+(stt==='ok'?'good':'weak')+'"><b>'+(stt==='ok'?'연결됨 / 마지막 복사 '+esc(S.acad.sheetSyncedAt||'')+' / 보고 '+esc(S.acad.sheetRows||0)+'줄':stt==='share'?'시트를 열지 못했어요 공유 설정을 확인해 주세요':'연결했어요 곧 첫 복사를 해요')+'</b>'+(stt==='share'?'<div class="sub">시트 오른쪽 위 공유 버튼에서 ysjnhy@gmail.com 을 편집자로 추가해 주세요</div>':'')+'</div><div class="row"><a class="btn gray" href="'+esc(S.acad.sheetUrl||'#')+'" target="_blank">시트 열기</a><button class="btn" id="shNow">'+svg('send')+'지금 복사하기</button><button class="btn gray" id="shOff">연결 끊기</button></div>':'<div class="box plan" style="font-size:13.5px">연결하는 순서 (처음 한 번 3분)<br>1 구글 시트(sheets.new)를 열어 새 시트를 하나 만들어요 이름은 마음대로예요<br>2 시트 오른쪽 위 공유 버튼을 눌러 <b>ysjnhy@gmail.com</b> 을 편집자로 추가해요<br>3 시트 주소를 아래 칸에 붙여 넣고 연결을 눌러요</div><div class="row"><input id="shUrl" placeholder="구글 시트 주소를 붙여 넣어요" style="flex:1;min-width:220px"><button class="btn" id="shGo">연결하고 복사하기</button></div>')+'</div>'}
@@ -2285,7 +2290,7 @@ function rSetupBase(){
  document.getElementById('saveA').onclick=async()=>{const n=clean(document.getElementById('aName2').value);if(!n)return;await updateDoc(doc(db,'consultAcademies',S.aid),{name:n,updatedAt:serverTimestamp()});S.acad.name=n;await syncCodes();toast('저장했어요');shell()};
  document.getElementById('aiP').onchange=e=>{document.getElementById('aiM').value=AI_DEF[e.target.value].model;document.getElementById('aiKeyLink').href=AI_DEF[e.target.value].keyUrl};
  document.getElementById('aiSave').onclick=async()=>{const p=document.getElementById('aiP').value,m=document.getElementById('aiM').value.trim(),k=document.getElementById('aiK').value.trim()||S.ai?.key;if(!k){toast('API 키를 넣어 주세요');return}const prev=S.ai;S.ai={provider:p,model:m,key:k};const o=document.getElementById('aiTest');o.innerHTML='<div class="box ai">시험 중이에요</div>';try{const r=jparse(await aiCall('{"ok":"연결됨"} 그대로 JSON으로 답하세요','JSON으로만 답한다'));await setDoc(dref('private','ai'),{...S.ai,at:serverTimestamp()});o.innerHTML='<div class="box good">연결됐어요 이제 리포트와 반 분석에서 AI 버튼을 쓸 수 있어요</div>';setTimeout(render,1200)}catch(e){S.ai=prev;o.innerHTML='<div class="box weak">연결 실패 '+esc(e.message)+'</div>'}};
- document.getElementById('addT').onclick=async()=>{const n=clean(document.getElementById('newT').value);if(!n){toast('이름을 넣어 주세요');return}const id='t'+rid();const t={name:n.includes('선생님')?n:n+' 선생님',archived:false,gen:0,order:S.teachers.length,createdAt:serverTimestamp()};await setDoc(dref('teachers',id),t);S.teachers.push({id,...t});await syncCodes();toast(t.name+' 카드를 만들었어요');render()};
+ document.getElementById('addT').onclick=async()=>{const n=clean(document.getElementById('newT').value);if(!n){toast('이름을 넣어 주세요');return}if(isSolo()&&!SOLO_FORCE&&!confirm('선생님을 추가하면 선생님과 함께 쓰는 화면으로 바뀌어요 쌓은 기록은 그대로예요 계속할까요'))return;const id='t'+rid();const t={name:n.includes('선생님')?n:n+' 선생님',archived:false,gen:0,order:S.teachers.length,createdAt:serverTimestamp()};await setDoc(dref('teachers',id),t);S.teachers.push({id,...t});if(S.acad.mode==='solo'){await updateDoc(doc(db,'consultAcademies',S.aid),{mode:'team'});S.acad.mode='team'}await syncCodes();toast(t.name+' 카드를 만들었어요');render()};
  document.getElementById('saveTN').onclick=async()=>{for(const i of A.querySelectorAll('[data-tn]')){const t=tch(i.dataset.tn);const v=clean(i.value);if(t.id!=='owner'&&v&&v!==t.name){t.name=v;await updateDoc(dref('teachers',t.id),{name:v})}}await syncCodes();toast('이름을 저장했어요');render()};
  A.querySelectorAll('[data-arc]').forEach(b=>b.onclick=async()=>{const t=tch(b.dataset.arc);if(kidsOf(t.id).length&&!confirm(t.name+' 반 수강생 '+kidsOf(t.id).length+'명은 먼저 다른 선생님께 옮기는 게 좋아요 그래도 보관할까요'))return;await updateDoc(dref('teachers',t.id),{archived:true});t.archived=true;for(const m of S.members.filter(m=>m.teacherId===t.id)){await updateDoc(dref('members',m.uid),{status:'archived'});m.status='archived'}await syncCodes();toast('보관했어요 기록은 그대로 있어요');render()});
  A.querySelectorAll('[data-res]').forEach(b=>b.onclick=async()=>{const t=tch(b.dataset.res);await updateDoc(dref('teachers',t.id),{archived:false,gen:(t.gen||0)+1});t.archived=false;t.gen=(t.gen||0)+1;await syncCodes();toast('되살렸어요 선생님이 비밀번호를 새로 만들면 돼요');render()});
@@ -2384,31 +2389,32 @@ async function seedDemo(){
  const OPT=window.SEED_OPT||{};const TN=OPT.TN||['박서연','이지훈','최민지','정하늘'];
  let b=writeBatch(db);let ops=0;const flush=async()=>{if(ops){await b.commit();b=writeBatch(db);ops=0}};const put=async(ref,data)=>{b.set(ref,data);ops++;if(ops>=400)await flush()};
  const tids=['owner'];for(let i=0;i<TN.length;i++){const id='t'+rid()+i;tids.push(id);const t={name:TN[i]+' 선생님',archived:false,gen:0,order:i+1,createdAt:serverTimestamp()};await put(dref('teachers',id),t);S.teachers.push({id,...t})}
+ const T1=tids[1]||'owner',T2=tids[2]||'owner';
  const sur=(OPT.sur||'김이박최정강조윤장임한오서신권황안송류홍').split('');const f=(OPT.f||'서지하민수예채유도시윤은다주아연현우준재소태').split('');const s2=(OPT.s2||'연은윤아준호민원린율진빈희').split('');
  let pool=[];f.forEach(a=>s2.forEach(c=>{if(a!==c)pool.push(a+c)}));let r=OPT.seed||11;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};pool.sort(()=>rnd()-.5);pool=pool.filter(g=>g!=='채연'&&g!=='채은');
- const studs=SHAPE.map((x,i)=>({id:'s'+rid()+i,name:sur[Math.floor(rnd()*sur.length)]+pool[i],grade:x[0],start:x[1],teacherId:tids[i%5],active:true,enrolledAt:addDays(today(),-Math.floor(10+rnd()*900))}));
- const A1=studs.find(s=>s.grade==='초3'&&s.start.startsWith('15'));A1.name=OPT.A1||'김채연';A1.teacherId=tids[1];
- const B1=studs.find(s=>s.grade==='초4'&&s.start.startsWith('16'));B1.name=OPT.B1||'이채은';B1.teacherId=tids[1];
+ const studs=SHAPE.map((x,i)=>({id:'s'+rid()+i,name:sur[Math.floor(rnd()*sur.length)]+pool[i],grade:x[0],start:x[1],teacherId:tids[i%tids.length],active:true,enrolledAt:addDays(today(),-Math.floor(10+rnd()*900))}));
+ const A1=studs.find(s=>s.grade==='초3'&&s.start.startsWith('15'));A1.name=OPT.A1||'김채연';A1.teacherId=T1;
+ const B1=studs.find(s=>s.grade==='초4'&&s.start.startsWith('16'));B1.name=OPT.B1||'이채은';B1.teacherId=T1;
  for(const s of studs){const {id,...d}=s;await put(dref('students',id),d);S.students.push(s)}
  const rn=t=>{let o=t;if(OPT.A1)o=o.split('채연이').join(callName(A1.name));if(OPT.B1)o=o.split('채은이').join(callName(B1.name));return o};
  const add=async(date,s,tid,raw)=>{raw=rn(raw);const p=parseReport(raw,[s],s.id)[0];if(!p)return;const id=rid();await put(dref('records',id),{date,studentId:s.id,teacherId:tid,items:p.items,raw,createdAt:serverTimestamp(),demo:true})};
  const back=n=>{let d=lastSchoolDay(),c=0;while(c<n){d=addDays(d,-1);if(isWk(d))c++}return d};
- await add(back(55),B1,tids[1],'채은이는 도형 뒤집기 문제에서 방향을 자꾸 반대로 그려요 거울에 비춰 보게 하니 조금 나아졌어요');
- await add(back(20),B1,tids[1],'채은이는 사각형 단원 들어갔어요 수직의 뜻은 잘 알고 있어요');
- await add(back(15),B1,tids[1],'채은이는 평행의 뜻은 끝까지 가도 안 만나는 선이라고 잘 말해요 그런데 도형에서 평행인 변을 찾으라고 하면 전혀 다른 변을 찾아요 같은 문제를 반복해서 틀려요');
- await add(back(10),B1,tids[1],'채은이 오늘도 평행사변형에서 평행한 변 찾기를 자꾸 틀려요 어머님이 꺾은선 진도는 언제 나가냐고 물으셨다고 해요');
- await add(back(5),B1,tids[1],'채은이는 색연필로 변을 늘여 그리니까 평행사변형은 이제 맞혀요 그래도 직사각형 안에서 평행선 찾기는 아직 헷갈려해요 숙제는 다 해 왔어요');
- await add(back(18),A1,tids[1],'채연이는 두 자리 곱하기 두 자리 곱셈 배웠어요 받아올림을 자꾸 안 해서 틀려요');
- await add(back(13),A1,tids[1],'채연이 곱셈에서 받아올림을 또 빼먹었어요 올린 수를 작게 쓰라고 했는데 안 써요 집중은 잘해요');
- await add(back(8),A1,tids[1],'채연이는 받아올림 쓰는 습관이 생겼어요 세 문제 중 두 문제 맞혔어요 계산을 서둘러서 하는 버릇이 있어요');
- await add(back(3),A1,tids[1],'채연이는 나눗셈 단원 들어갔어요 곱셈구구는 빨라요 숙제를 절반만 해 왔어요');
- await put(doc(col('orders')),{date:back(9),studentId:B1.id,teacherId:tids[1],text:rn('채은이 평행 찾기는 색연필로 변을 늘여 그려 보게 해 주세요 꺾은선은 학교 진도에 맡기고 사각형을 한 주 더 다지기로 해요'),status:'완료',result:'색연필로 늘여 그리니 평행사변형은 찾아요 직사각형 안 평행선은 한 번 더 할게요',resultDate:back(5),createdAt:serverTimestamp()});
- await put(doc(col('orders')),{date:back(2),studentId:A1.id,teacherId:tids[1],text:rn('채연이 나눗셈 들어가기 전에 곱셈 받아올림 세 문제씩 매일 확인해 주세요'),status:'대기',result:'',resultDate:'',createdAt:serverTimestamp()});
+ await add(back(55),B1,T1,'채은이는 도형 뒤집기 문제에서 방향을 자꾸 반대로 그려요 거울에 비춰 보게 하니 조금 나아졌어요');
+ await add(back(20),B1,T1,'채은이는 사각형 단원 들어갔어요 수직의 뜻은 잘 알고 있어요');
+ await add(back(15),B1,T1,'채은이는 평행의 뜻은 끝까지 가도 안 만나는 선이라고 잘 말해요 그런데 도형에서 평행인 변을 찾으라고 하면 전혀 다른 변을 찾아요 같은 문제를 반복해서 틀려요');
+ await add(back(10),B1,T1,'채은이 오늘도 평행사변형에서 평행한 변 찾기를 자꾸 틀려요 어머님이 꺾은선 진도는 언제 나가냐고 물으셨다고 해요');
+ await add(back(5),B1,T1,'채은이는 색연필로 변을 늘여 그리니까 평행사변형은 이제 맞혀요 그래도 직사각형 안에서 평행선 찾기는 아직 헷갈려해요 숙제는 다 해 왔어요');
+ await add(back(18),A1,T1,'채연이는 두 자리 곱하기 두 자리 곱셈 배웠어요 받아올림을 자꾸 안 해서 틀려요');
+ await add(back(13),A1,T1,'채연이 곱셈에서 받아올림을 또 빼먹었어요 올린 수를 작게 쓰라고 했는데 안 써요 집중은 잘해요');
+ await add(back(8),A1,T1,'채연이는 받아올림 쓰는 습관이 생겼어요 세 문제 중 두 문제 맞혔어요 계산을 서둘러서 하는 버릇이 있어요');
+ await add(back(3),A1,T1,'채연이는 나눗셈 단원 들어갔어요 곱셈구구는 빨라요 숙제를 절반만 해 왔어요');
+ await put(doc(col('orders')),{date:back(9),studentId:B1.id,teacherId:T1,text:rn('채은이 평행 찾기는 색연필로 변을 늘여 그려 보게 해 주세요 꺾은선은 학교 진도에 맡기고 사각형을 한 주 더 다지기로 해요'),status:'완료',result:'색연필로 늘여 그리니 평행사변형은 찾아요 직사각형 안 평행선은 한 번 더 할게요',resultDate:back(5),createdAt:serverTimestamp()});
+ await put(doc(col('orders')),{date:back(2),studentId:A1.id,teacherId:T1,text:rn('채연이 나눗셈 들어가기 전에 곱셈 받아올림 세 문제씩 매일 확인해 주세요'),status:'대기',result:'',resultDate:'',createdAt:serverTimestamp()});
  const E={low:['{n} 받아올림 있는 덧셈 했어요 이제 혼자 잘 풀어요','{n} 시각 읽기 단원 시작했어요 몇 분 전 표현을 헷갈려해요','{n} 받아내림 있는 뺄셈을 자꾸 틀려요 손가락으로 세는 버릇이 있어요','{n} 곱셈구구 7단이 빨라졌어요 칭찬 많이 했어요'],mid:['{n} 분수의 덧셈 했어요 통분은 잘해요','{n} 소수의 곱셈에서 소수점 위치를 자주 실수해요','{n} 각도 재기에서 각도기 눈금을 반대로 읽어요','{n} 서술형 문제를 끝까지 안 읽고 숫자만 보고 풀어요','{n} 약수와 배수 단원 들어갔어요 집중을 잘해요','{n} 직육면체 전개도에서 마주 보는 면을 못 찾아요','{n} 넓이 단원 했어요 둘레와 넓이를 헷갈려해요','{n} 숙제를 안 해 왔어요 오늘 남아서 했어요','{n} 비율 단원 시작했어요 백분율 바꾸기를 헷갈려해요','{n} 분수의 나눗셈에서 대분수를 가분수로 바꾸지 않고 계산해서 틀려요'],high:['{n} 일차방정식 활용에서 식 세우기를 어려워해요','{n} 정수와 유리수 계산은 정확해요','{n} 좌표 평면 단원 했어요 질문을 많이 해서 좋았어요','{n} 문자와 식에서 부호 실수가 반복돼요']};
  const lvl=g=>/초[123]/.test(g)?'low':g.startsWith('초')?'mid':'high';const rate=[.6,.85,.45,.25,.7];
  for(let di=0;di<10;di++){const day=di===0?lastSchoolDay():back(di);for(let si=0;si<studs.length;si++){const s=studs[si];if(s===A1||s===B1)continue;const ti=tids.indexOf(s.teacherId);if(rnd()<rate[ti]*.55){const L=E[lvl(s.grade)];await add(day,s,s.teacherId,L[Math.floor(rnd()*L.length)].replace('{n}',js(callName(s.name),'은','는')))}}}
- const c3=studs.find(s=>s.teacherId===tids[2]);await add(lastSchoolDay(),c3,tids[2],js(callName(c3.name),'은','는')+' 이번 주 숙제를 세 번 안 해 왔어요 어머님께 원장님이 한번 전화해 주시면 좋겠어요');
- await flush();await syncCodes();toast('시연 자료를 넣었어요');location.reload();
+ const c3=studs.find(s=>s.teacherId===T2);if(!OPT.solo)await add(lastSchoolDay(),c3,T2,js(callName(c3.name),'은','는')+' 이번 주 숙제를 세 번 안 해 왔어요 어머님께 원장님이 한번 전화해 주시면 좋겠어요');
+ if(OPT.solo){await updateDoc(doc(db,'consultAcademies',S.aid),{mode:'solo'});S.acad.mode='solo'}await flush();await syncCodes();toast('시연 자료를 넣었어요');location.reload();
 }
 
 // ===== 지사 관리 화면 =====
@@ -4233,7 +4239,7 @@ const MP={raf:0,nodes:[],links:[],ins:[],sel:null,hover:null,drag:null,t:0,alpha
 const mpOff=()=>localStorage.getItem('cs_map_off')==='1';
 function mpBuild(){
  const from=addDays(today(),-28);const rd=vcRadar(today());const rmap={};rd.forEach(x=>rmap[x.s.id]=x);
- const tl=S.teachers.filter(t=>!t.archived);const kids=S.students.filter(s=>s.active!==false);
+ const tl=isSolo()?[{id:'owner',name:'나'}]:S.teachers.filter(t=>!t.archived);const kids=S.students.filter(s=>s.active!==false);
  const recs=S.records.filter(r=>r.date>=from);const nodes=[],links=[],idx={};
  const add=n=>{idx[n.id]=nodes.length;nodes.push(Object.assign({x:0,y:0,vx:0,vy:0,ph:Math.random()*6.28},n));return n};
  const cc={};const kw={};
@@ -4248,11 +4254,11 @@ function mpBuild(){
  // 읽은 내용 (규칙 기반 추정)
  const ins=[];
  const hub=tops.map(c=>({c,tids:[...new Set(Object.keys(c.kids).map(id=>(stu(id)||{}).teacherId))].filter(Boolean)})).sort((a,b)=>b.tids.length-a.tids.length||Object.keys(b.c.kids).length-Object.keys(a.c.kids).length)[0];
- if(hub&&Object.keys(hub.c.kids).length>=2)ins.push({t:hub.c.c+' 개념에 아이 '+Object.keys(hub.c.kids).length+'명이 걸려 있어요',w:hub.tids.length>1?hub.tids.length+'개 반에 걸쳐 있어서 아이 문제가 아니라 설명 방식이나 진도 문제일 수 있어요 (추정)':'한 반에 몰려 있어요 그 반의 설명 방식을 먼저 살펴보세요 (추정)',a:'공통 보충 지시를 부원장 결재함에서 보내세요',id:'c:'+hub.c.c});
+ if(hub&&Object.keys(hub.c.kids).length>=2)ins.push({t:hub.c.c+' 개념에 아이 '+Object.keys(hub.c.kids).length+'명이 걸려 있어요',w:hub.tids.length>1?hub.tids.length+'개 반에 걸쳐 있어서 아이 문제가 아니라 설명 방식이나 진도 문제일 수 있어요 (추정)':(isSolo()?'같은 곳에서 여러 아이가 막혀요 설명 방식을 바꿔 보면 도움이 될 수 있어요 (추정)':'한 반에 몰려 있어요 그 반의 설명 방식을 먼저 살펴보세요 (추정)'),a:isSolo()?'하루 정리에서 내일 할 일로 정하세요':'공통 보충 지시를 부원장 결재함에서 보내세요',id:'c:'+hub.c.c});
  const multi=kids.map(s=>({s,n:tops.filter(c=>c.kids[s.id]).length})).filter(o=>o.n>=2).sort((a,b)=>b.n-a.n)[0];
- if(multi)ins.push({t:multi.s.name+' 아이가 개념 '+multi.n+'개에 걸려 있어요',w:'한 개념이 아니라 여러 곳에서 막히는 아이예요 기초부터 점검이 필요할 수 있어요 (추정)',a:'담당 선생님과 학부모 상담을 먼저 잡으세요',id:'s:'+multi.s.id});
+ if(multi)ins.push({t:multi.s.name+' 아이가 개념 '+multi.n+'개에 걸려 있어요',w:'한 개념이 아니라 여러 곳에서 막히는 아이예요 기초부터 점검이 필요할 수 있어요 (추정)',a:isSolo()?'학부모 상담을 먼저 잡으세요':'담당 선생님과 학부모 상담을 먼저 잡으세요',id:'s:'+multi.s.id});
  const tc=tl.map(t=>({t,n:rd.filter(x=>x.s.teacherId===t.id&&STGI[x.lv]>=2).length,tot:kidsOf(t.id).length})).filter(o=>o.tot>0).sort((a,b)=>b.n/b.tot-a.n/a.tot)[0];
- if(tc&&tc.n>=2)ins.push({t:vcNm(tc.t)+' 반에 점검 단계 이상 '+tc.n+'명이에요',w:'반 아이 '+tc.tot+'명 중 '+Math.round(tc.n/tc.tot*100)+'%라 다른 반보다 높아요 (추정)',a:'선생님 코칭 리포트를 열어 보세요',id:'t:'+tc.t.id});
+ if(tc&&tc.n>=2&&!isSolo())ins.push({t:vcNm(tc.t)+' 반에 점검 단계 이상 '+tc.n+'명이에요',w:'반 아이 '+tc.tot+'명 중 '+Math.round(tc.n/tc.tot*100)+'%라 다른 반보다 높아요 (추정)',a:'선생님 코칭 리포트를 열어 보세요',id:'t:'+tc.t.id});
  const lonely=tl.filter(t=>t.id!=='owner'&&!recs.some(r=>r.teacherId===t.id)).map(vcNm)[0];
  if(lonely)ins.push({t:lonely+' 선생님 쪽은 연결이 비어 있어요',w:'최근 4주 보고가 없어서 이 반 아이들은 지도에 점으로만 있어요',a:'보고가 멈춘 이유를 확인하세요',id:'t:'+(tl.find(t=>vcNm(t)===lonely)||{}).id});
  return {nodes,links,ins};
@@ -4308,9 +4314,9 @@ function mpSize(){const w=document.getElementById('mpWrap');const cv=document.ge
 function rMap(){
  document.getElementById('topRight').innerHTML='';
  const d=mpBuild();MP.nodes=d.nodes;MP.links=d.links;MP.ins=d.ins;MP.sel=null;MP.hover=null;MP.alpha=1;MP.t=0;
- const tl=S.teachers.filter(t=>!t.archived&&kidsOf(t.id).length);
+ const tl=isSolo()?[]:S.teachers.filter(t=>!t.archived&&kidsOf(t.id).length);
  app().innerHTML='<div class="mp"><div class="mp-main"><div class="mp-cv" id="mpWrap"><canvas id="mpCv"></canvas><div class="mp-tip" id="mpTip"></div>'+
-  '<div class="mp-lg"><span><i style="background:#4aa5e0"></i>선생님</span><span><i style="background:#a78bfa"></i>막힌 개념</span><span><i style="background:#2e9e5b"></i>안정</span><span><i style="background:#2f7fd6"></i>관심</span><span><i style="background:#e8b00f"></i>점검</span><span><i style="background:#f07a1a"></i>집중</span><span><i style="background:#d4202a"></i>위험</span></div>'+
+  '<div class="mp-lg"><span><i style="background:#4aa5e0"></i>'+(isSolo()?'나':'선생님')+'</span><span><i style="background:#a78bfa"></i>막힌 개념</span><span><i style="background:#2e9e5b"></i>안정</span><span><i style="background:#2f7fd6"></i>관심</span><span><i style="background:#e8b00f"></i>점검</span><span><i style="background:#f07a1a"></i>집중</span><span><i style="background:#d4202a"></i>위험</span></div>'+
   '<div class="mp-ctl"><select id="mpT"><option value="">모든 반</option>'+tl.map(t=>'<option value="'+t.id+'" '+(MP.teacher===t.id?'selected':'')+'>'+esc(vcNm(t))+' 반만 보기</option>').join('')+'</select><button id="mpPause">'+(MP.pause?'다시 움직이기':'움직임 멈추기')+'</button></div></div>'+
   '<p class="mp-note">최근 4주 기록으로 그린 지도예요 점이 클수록 막힘 기록이 많고 선은 기록으로 이어진 관계예요 읽은 내용은 규칙으로 만든 추정이에요</p></div>'+
   '<aside class="mp-side"><div class="mp-box"><h3>연결에서 읽은 것</h3>'+(d.ins.length?d.ins.map((x,i)=>'<div class="mp-in" data-mi="'+esc(x.id)+'"><span class="ix">'+(i+1)+'</span><div><b>'+esc(x.t)+'</b><p>'+esc(x.w)+'</p><em>'+esc(x.a)+'</em></div></div>').join(''):'<div class="mp-hint">아직 읽을 만큼 기록이 쌓이지 않았어요</div>')+'</div><div class="mp-box" id="mpSel"></div><button class="btn gray sm" id="mpHide">이 메뉴 숨기기</button></aside></div>';
@@ -4324,7 +4330,7 @@ function rMap(){
  app().querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>mpSelect(b.dataset.mi));
  document.getElementById('mpT').onchange=e=>{MP.teacher=e.target.value;MP.alpha=Math.max(MP.alpha,.6)};
  document.getElementById('mpPause').onclick=e=>{MP.pause=!MP.pause;e.target.textContent=MP.pause?'다시 움직이기':'움직임 멈추기'};
- document.getElementById('mpHide').onclick=()=>{if(!confirm('연결 지도 메뉴를 숨길까요\n부원장 화면 위쪽의 연결 지도 다시 보이기 버튼으로 언제든 되돌릴 수 있어요'))return;localStorage.setItem('cs_map_off','1');V.view='today';render();toast('연결 지도를 숨겼어요 부원장 화면에서 다시 켤 수 있어요')};
+ document.getElementById('mpHide').onclick=()=>{if(!confirm('연결 지도 메뉴를 숨길까요\n부원장 화면 위쪽의 연결 지도 다시 보이기 버튼으로 언제든 되돌릴 수 있어요'))return;localStorage.setItem('cs_map_off','1');V.view='today';render();toast(isSolo()?'연결 지도를 숨겼어요 하루 정리 화면에서 다시 켤 수 있어요':'연결 지도를 숨겼어요 부원장 화면에서 다시 켤 수 있어요')};
  window.onresize=()=>{mpSize()};
  if(!MP.raf)MP.raf=requestAnimationFrame(mpLoop);
 }
@@ -4478,6 +4484,75 @@ function haFrame(cv,t){
    ctx.restore()}});ctx.globalAlpha=1}
 
 }
+// ===== 1인 원장 하루 정리 (혼자 운영하는 원장님이 쓰고 바로 보는 화면) =====
+// 선생님이 없어서 보고 받기 지시 보내기 결재가 필요 없다 대신 오늘을 돌아보고 내일 할 일을 스스로 정한다
+const sdNm=s=>callName(s.name);
+const sdPct=v=>Math.round(v*100);
+function sdBuild(day){
+ const kids=S.students.filter(s=>s.active!==false);
+ const idx={};S.records.forEach(r=>{(idx[r.studentId]=idx[r.studentId]||[]).push(r)});
+ const recs=S.records.filter(r=>r.date===day);const rs=new Set(recs.map(r=>r.studentId));
+ const items=recs.flatMap(r=>(r.items||[]).map(i=>({...i,sid:r.studentId})));
+ const weak=items.filter(i=>i.cat==='weak'),good=items.filter(i=>i.cat==='good');
+ const rd=vcRadar(day);const care=rd.filter(x=>STGI[x.lv]>=2).sort((a,b)=>b.sc-a.sc);
+ const last5=schoolDaysBack(5,day);
+ const silent=kids.map(s=>{const rr=(idx[s.id]||[]).filter(r=>r.date<=day);const seen=rr.some(r=>last5.includes(r.date));const last=rr.map(r=>r.date).sort().pop()||'';return {s,seen,last}}).filter(o=>!o.seen).sort((a,b)=>(a.last||'').localeCompare(b.last||''));
+ const cc={};weak.forEach(i=>(i.tags||[]).forEach(g=>{const c=cc[g.concept]=cc[g.concept]||{c:g.concept,kids:new Set};c.kids.add(i.sid)}));
+ const common=Object.values(cc).filter(c=>c.kids.size>=2).sort((a,b)=>b.kids.size-a.kids.size);
+ const top=care.slice(0,3);const topIds=new Set(top.map(x=>x.s.id));const silent2=silent.filter(o=>!topIds.has(o.s.id));
+ const dec=[];
+ top.forEach(x=>{const cn=sdNm(x.s);const why=(x.why[0]||[0,'최근 상태 변화'])[1];const parent=x.acts.includes('어머님 상담');
+  dec.push({id:'sd_k_'+x.s.id,sid:x.s.id,label:parent?'학부모 연락':'수업 점검',title:x.s.name+(parent?' 학부모 연락':' 내일 먼저 확인'),why,text:parent?cn+' 어머님께 연락드리기 ('+why+')':cn+' 내일 수업 시작에 먼저 상태 확인하기 ('+why+')',script:parent?['어머님 요즘 '+cn+' 일로 연락드렸어요','기록에서 확인한 내용은 이래요 '+why,'내일부터 이렇게 도와줄 계획이에요 집에서는 숙제 시간만 같이 봐 주세요']:null})});
+ if(common[0])dec.push({id:'sd_c_'+common[0].c,sid:'',label:'공통 보충',title:common[0].c+' 같이 막힌 부분',why:common[0].kids.size+'명이 같은 곳에서 막혔어요',text:'내일 수업 시작 5분에 '+common[0].c+' 부분을 한 문제씩 풀게 하기 ('+common[0].kids.size+'명이 같이 막혔어요)',script:null});
+ if(silent2.length)dec.push({id:'sd_s_'+day,sid:'',label:'기록 채우기',title:'기록이 비어 있는 아이 '+silent2.length+'명',why:'최근 5일 수업일 동안 기록이 없어요',text:'기록이 비어 있는 아이 '+Math.min(4,silent2.length)+'명 내일은 한마디씩 남기기 ('+silent2.slice(0,4).map(o=>sdNm(o.s)).join(' ')+')',script:null});
+ return {day,kids,recs,rs,items,weak,good,care,top,silent:silent2,common,dec:dec.slice(0,5),pct:kids.length?rs.size/kids.length:0};
+}
+function sdCards(B){
+ const st=vcDec(B.day);
+ return B.dec.map((x,ix)=>{const s=st[x.id];return '<div class="vp-dc '+(s||'')+'"><div class="top"><span class="vtg">'+esc(x.label)+'</span><b>'+(ix+1)+'번 '+esc(x.title)+'</b>'+(s==='ok'?'<span class="vst ok">정했어요</span>':s==='hold'?'<span class="vst hold">미룸</span>':'')+'</div><p class="vwhy">'+esc(x.why)+'</p><textarea data-sdtx="'+esc(x.id)+'" rows="2"'+(s?' disabled':'')+'>'+esc(x.text)+'</textarea>'+(s?'':'<div class="vbt"><button class="btn sm" data-sdok="'+esc(x.id)+'">내일 할 일로 정하기</button><button class="btn gray sm" data-sdhold="'+esc(x.id)+'">미루기</button></div>')+(x.script&&s!=='hold'?'<div class="vp-par" style="margin-top:8px"><b>전화할 때 이렇게 말해요</b><div class="vsc">'+x.script.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>':'')+'</div>'}).join('')||'<div class="vp-none">내일 정할 일이 없어요 지금처럼 이어 가세요</div>';
+}
+function rSoloDay(){
+ const day=vcDay0();const B=sdBuild(day);const isT=day===today();const dl=isT?'오늘':md(day);
+ const pend=B.dec.filter(x=>!vcDec(day)[x.id]).length;
+ const lv=B.pct>=.6?'좋음':B.pct>=.3?'보통':'주의';
+ const head=B.rs.size?(B.pct>=.5?dl+'은 아이를 고르게 지켜봤어요':dl+' 지켜본 아이는 '+B.rs.size+'명이에요'):dl+'은 남긴 기록이 아직 없어요';
+ const sub=(B.top.length?'내일 먼저 볼 아이는 '+B.top.map(x=>sdNm(x.s)).join(' ')+'예요':'내일 급히 챙길 아이는 없어요')+(B.silent.length?' 그리고 최근 5일 기록이 없는 아이가 '+B.silent.length+'명 있어요':'');
+ const k=[[dl+' 남긴 기록',B.recs.length+'건','수업 중 메모와 보고를 합친 수예요'],['아이를 지켜본 비율',sdPct(B.pct)+'%','전체 '+B.kids.length+'명 중 '+B.rs.size+'명이에요'],['먼저 살필 아이',B.care.length+'명','점검 단계 이상이에요'],['기록이 비어 있는 아이',B.silent.length+'명','최근 5일 수업일 동안 한 번도 없어요']];
+ const topHtml=B.top.length?B.top.map((x,i)=>'<div class="vp-sig risk"><span class="ix">'+(i+1)+'</span><div><b>'+esc(x.s.name)+' <small style="font-weight:600;color:#6f6a5b">'+esc(x.s.grade||'')+' '+x.lv+'</small></b><p>'+esc((x.why[0]||[0,''])[1])+'</p>'+(x.pred[0]?'<p class="c">'+esc(x.pred[0])+'</p>':'')+'<div class="row" style="gap:6px;margin-top:6px"><button class="btn gray sm" data-sdnote="'+x.s.id+'">상담 노트</button><button class="btn sm" data-sdopen="'+x.s.id+'">기록 보기</button></div></div></div>').join(''):'<div class="vp-none">내일 급히 챙길 아이는 없어요</div>';
+ const silHtml=B.silent.length?'<div class="vp-tm" style="border-top:0"><div>'+B.silent.slice(0,14).map(o=>'<button class="btn gray sm" data-sdopen="'+o.s.id+'" title="'+(o.last?'마지막 기록 '+md(o.last):'기록 없음')+'">'+esc(o.s.name)+' <small style="color:#8a8576">'+(o.last?md(o.last):'없음')+'</small></button>').join('')+'</div></div>'+(B.silent.length>14?'<p class="vp-note">'+(B.silent.length-14)+'명 더 있어요 수강생 메뉴에서 볼 수 있어요</p>':''):'<div class="vp-none">모든 아이에게 최근 기록이 있어요</div>';
+ app().innerHTML='<section class="vp-page"><div class="vp-ph"><span class="vp-pn">1</span><div><b>'+dl+' 돌아보기</b><small>'+md(day)+' ('+vcDow(day)+') 혼자 운영하는 원장님용 하루 정리</small></div>'+(mpOff()?'<button class="btn gray sm" id="sdMap" style="margin-left:auto">연결 지도 다시 보이기</button>':'')+'</div>'+
+ '<div class="vp-hero '+(lv==='좋음'?'g':lv==='보통'?'m':'b')+'">'+vcRing(sdPct(B.pct),lv).replace('<small>'+lv+'</small>','<small>% 지켜봄</small>')+'<div class="vp-ht"><small>오늘의 한 줄</small><h2>'+esc(head)+'</h2><p>'+esc(sub)+'</p></div></div>'+
+ '<div class="vp-kpis">'+k.map(x=>'<div class="vp-k"><small>'+x[0]+'</small><b>'+x[1]+'</b><em>'+x[2]+'</em></div>').join('')+'</div>'+
+ '<div class="vp-two"><div><div class="vp-bh r">내일 먼저 볼 아이 <small>쌓인 기록으로 골랐어요</small></div>'+topHtml+'</div><div><div class="vp-bh">기록이 비어 있는 아이 <small>마지막 기록 날짜</small></div>'+silHtml+'</div></div>'+
+ '<div class="vp-bh" style="margin-top:18px">내일 할 일 정하기 <small>정하면 오늘 화면의 내 할 일로 올라가요</small></div>'+
+ (pend>1?'<div class="row" style="margin-bottom:10px"><button class="btn" id="sdAll">남은 '+pend+'건 한 번에 정하기</button></div>':'')+
+ '<div class="vp-cards">'+sdCards(B)+'</div>'+
+ '<p class="vp-note">여기 나온 판단은 쌓인 기록을 숫자 규칙으로 읽은 추정이에요 원인을 단정하지 않아요 기록이 많을수록 더 정확해져요</p></section>';
+ const A=app();
+ A.querySelectorAll('[data-sdopen]').forEach(b=>b.onclick=()=>{V.kid=b.dataset.sdopen;V.ktab='rec';V.kpick=true;V.view='kids';render();window.scrollTo(0,0)});
+ A.querySelectorAll('[data-sdnote]').forEach(b=>b.onclick=()=>{V.kid=b.dataset.sdnote;V.ktab='rep';V.rtab='note';V.kpick=true;V.to=today();V.from=addDays(today(),-29);V.view='kids';render();window.scrollTo(0,0)});
+ A.querySelectorAll('[data-sdok]').forEach(b=>b.onclick=()=>sdApprove(B,b.dataset.sdok));
+ A.querySelectorAll('[data-sdhold]').forEach(b=>b.onclick=()=>{vcSetDec(day,b.dataset.sdhold,'hold');render()});
+ const all=document.getElementById('sdAll');if(all)all.onclick=async()=>{all.disabled=true;const st=vcDec(day);for(const x of B.dec.filter(d=>!st[d.id]))await sdApprove(B,x.id,true);toast('남은 할 일을 모두 정했어요');render()};
+ const mb=document.getElementById('sdMap');if(mb)mb.onclick=()=>{localStorage.removeItem('cs_map_off');render();toast('연결 지도를 다시 보이게 했어요')};
+}
+async function sdApprove(B,id,quiet){
+ const x=B.dec.find(d=>d.id===id);if(!x)return;const ta=app().querySelector('[data-sdtx="'+id+'"]');const text=clean(ta?ta.value:x.text);if(!text){toast('내용을 적어 주세요');return}
+ if(expired()){toast('이용 기간이 끝나 저장할 수 없어요');return}
+ try{await addDoc(col('orders'),{date:today(),studentId:x.sid||'',teacherId:'owner',text,status:'대기',result:'',resultDate:'',createdAt:serverTimestamp(),from:'solo'});vcSetDec(B.day,id,'ok');if(!quiet){toast('내 할 일에 올렸어요');render()}}
+ catch(e){toast('저장하지 못했어요 '+String(e&&e.code||''))}
+}
+// 오늘 화면 위쪽 안내 카드
+function sdBanner(){
+ if(!isSolo())return '';let B;try{B=sdBuild(vcDay0())}catch(e){return ''}
+ const pend=B.dec.filter(x=>!vcDec(B.day)[x.id]).length;
+ return '<div class="card row" style="gap:12px;border-left:6px solid #0089db"><span class="ico" style="background:#0089db;color:#fff">'+svg('spark')+'</span><div style="flex:1"><b style="font-size:15.5px">하루 정리가 준비됐어요</b><div class="sub">'+(pend?'내일 할 일 '+pend+'개를 정할 수 있어요':'내일 할 일을 모두 정했어요')+(B.silent.length?' / 기록이 비어 있는 아이 '+B.silent.length+'명':'')+'</div></div><button class="btn" id="sdGo">하루 정리 보기</button></div>';
+}
+document.addEventListener('click',e=>{
+ const t=e.target;if(!t||!t.closest)return;
+ const go=t.closest('#sdGo');if(go){V.view='solo';render();window.scrollTo(0,0);return}
+ const sm=t.closest('[data-sm]');if(sm){GATE.sm=sm.dataset.sm;document.querySelectorAll('[data-sm]').forEach(b=>b.classList.toggle('on',b===sm))}
+});
 // ===== 본사 시연판 브랜드: 스마트해법수학 BI 와 마스코트 글로리 (본사 글로리 2.0 그림) =====
 const GL_POSES=['wave','wink','curious','wow','happy','heart','cheer','pencil','book','walk','tablet','paw'];
 const GL_COMMON=[{t:'스마트해법수학과 함께해요',p:'paw'},{t:'아이를 먼저 아는 하루 만들어요',p:'wink'},{t:'기록은 제가 같이 챙길게요',p:'pencil'}];
