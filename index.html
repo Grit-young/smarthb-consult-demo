@@ -371,7 +371,7 @@ details.multi summary::-webkit-details-marker,.dqd summary::-webkit-details-mark
 @media(max-width:700px){.qrow{flex-wrap:wrap}.qrow input{flex:1 1 100%;order:3}}
 
 /* ===== 1.9.0 수업 중 계속 듣기 ===== */
-.live{position:fixed;inset:0;z-index:80;background:#f3f0ea;overflow:auto;padding:16px max(16px,calc(50% - 380px)) 28px;display:flex;flex-direction:column;gap:14px}
+div.live{position:fixed;inset:0;z-index:80;background:#f3f0ea;overflow:auto;padding:16px max(16px,calc(50% - 380px)) 28px;display:flex;flex-direction:column;gap:14px}
 .lvTop{display:flex;align-items:center;justify-content:space-between;gap:10px}.lvTop b{font-size:18px}
 .lvMid{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0}
 .lvBig{width:132px;height:132px;border-radius:50%;border:0;background:linear-gradient(180deg,#f6a574,#f0935a);color:#fff;font:inherit;font-weight:800;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:0 10px 26px rgba(240,147,90,.35)}
@@ -1021,7 +1021,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.22.2';
+const APP_VER='1.22.3';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
