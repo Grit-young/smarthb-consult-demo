@@ -1005,6 +1005,9 @@ aside.side{width:296px}
 /* 1.23.1 왼쪽 메뉴 아래 버튼이 잘리지 않게 */
 @media(max-height:1180px){aside.side .gl2{display:none!important}}
 .who{position:sticky;bottom:0;z-index:2;background:#f6f3ec;box-shadow:0 -14px 12px -6px #fbf8f2}
+
+/* 1.24.0 버전 표시 */
+.vb{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:99px;background:#e6f1fa;color:#2b5d84;vertical-align:1px}.vb.s{background:#e3f5ec;color:#1f7a4d}
 </style>
 </head>
 <body>
@@ -1025,7 +1028,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.23.1';
+const APP_VER='1.24.0';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1585,7 +1588,7 @@ function render(){
  if(isSolo()&&['today','team','orders','radar','byT','ana'].includes(V.view)){V.view=V.view==='radar'?'kids':'teach'}
  if(isOwner()&&ALIAS[V.view]){const a=ALIAS[V.view];V.view=a[0];Object.assign(V,a[1])}
  navSnap();
- document.getElementById('acName').textContent=S.acad.name;
+ document.getElementById('acName').innerHTML=esc(S.acad.name)+(isOwner()?(isSolo()?' <em class="vb s">1인 원장</em>':' <em class="vb">원장과 선생님</em>'):'');
  document.getElementById('pgTitle').textContent=(isSolo()&&V.view==='teach')?'오늘':isOwner()?PT[V.view][0]:({kids:'내 수강생 기록',orders:'원장님 지시'})[V.view]||PT[V.view][0];
  document.getElementById('pgSub').textContent=S.acad.name+' / '+((isSolo()&&V.view==='teach')?'수업하고 말로 남기면 먼저 챙길 아이를 알려 드려요':isOwner()||V.view==='teach'?PT[V.view][1]:({kids:'선생님 보고가 수강생별로 날마다 쌓여요',orders:'원장님이 보낸 지시와 내 답'})[V.view]||PT[V.view][1]);
  if(isSolo()&&V.view==='map')document.getElementById('pgSub').textContent=S.acad.name+' / 나와 아이와 막힌 개념이 실제 기록으로 어떻게 이어져 있는지 보여 줘요';
@@ -4673,8 +4676,11 @@ document.addEventListener('click',e=>{
  const t=e.target;if(!t||!t.closest)return;
  const sm=t.closest('[data-sm]');if(sm){GATE.sm=sm.dataset.sm;document.querySelectorAll('[data-sm]').forEach(b=>b.classList.toggle('on',b===sm))}
 });
-// 시연 링크 (?demo=solo) 혼자 운영 시연 계정 로그인 칸을 채워 둔다
-(function(){try{if(new URLSearchParams(location.search).get('demo')!=='solo')return;let n=0,clicked=false;const t=setInterval(()=>{n++;const em=document.getElementById('oEm');if(em){if(!em.value){em.value='solo';const pw=document.getElementById('oPw');if(pw)pw.value='solo'}clearInterval(t);return}const go=document.getElementById('gO');if(go&&!clicked){clicked=true;go.click()}if(n>60)clearInterval(t)},300)}catch(e){}})();
+// 시연 링크 두 가지 (?demo=team 원장과 선생님 버전 / ?demo=solo 1인 원장 버전) 다른 계정으로 열려 있으면 로그아웃하고 시연 계정으로 자동 로그인한다
+(function(){try{const dm=new URLSearchParams(location.search).get('demo');if(dm!=='solo'&&dm!=='team')return;
+ const want=dm==='solo'?'solo-demo@consult-app.kr':'seohee-demo@consult-app.kr',id=dm==='solo'?'solo':'test';
+ const un=onAuthStateChanged(auth,u=>{un();if(u&&String(u.email||'').toLowerCase()!==want){signOut(auth)}});
+ let n=0,clicked=false,sent=false;const t=setInterval(()=>{n++;const em=document.getElementById('oEm');if(em){if(!em.value){em.value=id;const pw=document.getElementById('oPw');if(pw)pw.value=id}if(!sent){sent=true;setTimeout(()=>{const go=document.getElementById('oGo');if(go)go.click()},400)}clearInterval(t);return}const go=document.getElementById('gO');if(go&&!clicked){clicked=true;go.click()}if(n>80)clearInterval(t)},300)}catch(e){}})();
 // ===== 학습 로드맵 (아이를 고르면 본사 단원 유형 4201개 중 학습한 유형과 성취를 보여 준다) =====
 // 근거는 본사 세부 유형 자료(signal.json 초1~중3 단원 111개 유형 4201개)와 아이별 보고의 단원과 유형 표시
 const RD={unit:'',sid:''};
