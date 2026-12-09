@@ -942,7 +942,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.17.0';
+const APP_VER='1.17.1';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -4487,6 +4487,9 @@ function haFrame(cv,t){
 // ===== 1인 원장 하루 정리 (혼자 운영하는 원장님이 쓰고 바로 보는 화면) =====
 // 선생님이 없어서 보고 받기 지시 보내기 결재가 필요 없다 대신 오늘을 돌아보고 내일 할 일을 스스로 정한다
 const sdNm=s=>callName(s.name);
+const sdS=t=>String(t==null?'':t).replace('담당 선생님께 관찰을 부탁해 보세요','내일 수업에서 한 번 더 지켜보세요').replace('선생님이 빨강 신호를 남긴 날','내가 빨강 신호를 남긴 날').replace('선생님이 원장님께 전할 말을 남겼어요','내가 따로 적어 둔 말이 있어요').replace('결과가 없는 지도 요청','끝내지 못한 내 할 일');
+// 오늘 기록이 없으면 기록이 있는 가장 가까운 수업일을 정리한다
+function sdDay(){if(V.vday)return V.vday;const t=today();if(S.records.some(r=>r.date===t))return t;const d=schoolDaysBack(7,t).find(x=>S.records.some(r=>r.date===x));return d||t}
 const sdPct=v=>Math.round(v*100);
 function sdBuild(day){
  const kids=S.students.filter(s=>s.active!==false);
@@ -4501,7 +4504,7 @@ function sdBuild(day){
  const common=Object.values(cc).filter(c=>c.kids.size>=2).sort((a,b)=>b.kids.size-a.kids.size);
  const top=care.slice(0,3);const topIds=new Set(top.map(x=>x.s.id));const silent2=silent.filter(o=>!topIds.has(o.s.id));
  const dec=[];
- top.forEach(x=>{const cn=sdNm(x.s);const why=(x.why[0]||[0,'최근 상태 변화'])[1];const parent=x.acts.includes('어머님 상담');
+ top.forEach(x=>{const cn=sdNm(x.s);const why=sdS((x.why[0]||[0,'최근 상태 변화'])[1]);const parent=x.acts.includes('어머님 상담');
   dec.push({id:'sd_k_'+x.s.id,sid:x.s.id,label:parent?'학부모 연락':'수업 점검',title:x.s.name+(parent?' 학부모 연락':' 내일 먼저 확인'),why,text:parent?cn+' 어머님께 연락드리기 ('+why+')':cn+' 내일 수업 시작에 먼저 상태 확인하기 ('+why+')',script:parent?['어머님 요즘 '+cn+' 일로 연락드렸어요','기록에서 확인한 내용은 이래요 '+why,'내일부터 이렇게 도와줄 계획이에요 집에서는 숙제 시간만 같이 봐 주세요']:null})});
  if(common[0])dec.push({id:'sd_c_'+common[0].c,sid:'',label:'공통 보충',title:common[0].c+' 같이 막힌 부분',why:common[0].kids.size+'명이 같은 곳에서 막혔어요',text:'내일 수업 시작 5분에 '+common[0].c+' 부분을 한 문제씩 풀게 하기 ('+common[0].kids.size+'명이 같이 막혔어요)',script:null});
  if(silent2.length)dec.push({id:'sd_s_'+day,sid:'',label:'기록 채우기',title:'기록이 비어 있는 아이 '+silent2.length+'명',why:'최근 5일 수업일 동안 기록이 없어요',text:'기록이 비어 있는 아이 '+Math.min(4,silent2.length)+'명 내일은 한마디씩 남기기 ('+silent2.slice(0,4).map(o=>sdNm(o.s)).join(' ')+')',script:null});
@@ -4512,16 +4515,16 @@ function sdCards(B){
  return B.dec.map((x,ix)=>{const s=st[x.id];return '<div class="vp-dc '+(s||'')+'"><div class="top"><span class="vtg">'+esc(x.label)+'</span><b>'+(ix+1)+'번 '+esc(x.title)+'</b>'+(s==='ok'?'<span class="vst ok">정했어요</span>':s==='hold'?'<span class="vst hold">미룸</span>':'')+'</div><p class="vwhy">'+esc(x.why)+'</p><textarea data-sdtx="'+esc(x.id)+'" rows="2"'+(s?' disabled':'')+'>'+esc(x.text)+'</textarea>'+(s?'':'<div class="vbt"><button class="btn sm" data-sdok="'+esc(x.id)+'">내일 할 일로 정하기</button><button class="btn gray sm" data-sdhold="'+esc(x.id)+'">미루기</button></div>')+(x.script&&s!=='hold'?'<div class="vp-par" style="margin-top:8px"><b>전화할 때 이렇게 말해요</b><div class="vsc">'+x.script.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>':'')+'</div>'}).join('')||'<div class="vp-none">내일 정할 일이 없어요 지금처럼 이어 가세요</div>';
 }
 function rSoloDay(){
- const day=vcDay0();const B=sdBuild(day);const isT=day===today();const dl=isT?'오늘':md(day);
+ const day=sdDay();const B=sdBuild(day);const isT=day===today();const dl=isT?'오늘':md(day);
  const pend=B.dec.filter(x=>!vcDec(day)[x.id]).length;
- const lv=B.pct>=.6?'좋음':B.pct>=.3?'보통':'주의';
+ const lv=B.pct>=.6?'좋음':B.pct>=.3?'보통':'주의';const hc=B.rs.size?(lv==='좋음'?'g':lv==='보통'?'m':'b'):'';
  const head=B.rs.size?(B.pct>=.5?dl+'은 아이를 고르게 지켜봤어요':dl+' 지켜본 아이는 '+B.rs.size+'명이에요'):dl+'은 남긴 기록이 아직 없어요';
  const sub=(B.top.length?'내일 먼저 볼 아이는 '+B.top.map(x=>sdNm(x.s)).join(' ')+'예요':'내일 급히 챙길 아이는 없어요')+(B.silent.length?' 그리고 최근 5일 기록이 없는 아이가 '+B.silent.length+'명 있어요':'');
  const k=[[dl+' 남긴 기록',B.recs.length+'건','수업 중 메모와 보고를 합친 수예요'],['아이를 지켜본 비율',sdPct(B.pct)+'%','전체 '+B.kids.length+'명 중 '+B.rs.size+'명이에요'],['먼저 살필 아이',B.care.length+'명','점검 단계 이상이에요'],['기록이 비어 있는 아이',B.silent.length+'명','최근 5일 수업일 동안 한 번도 없어요']];
- const topHtml=B.top.length?B.top.map((x,i)=>'<div class="vp-sig risk"><span class="ix">'+(i+1)+'</span><div><b>'+esc(x.s.name)+' <small style="font-weight:600;color:#6f6a5b">'+esc(x.s.grade||'')+' '+x.lv+'</small></b><p>'+esc((x.why[0]||[0,''])[1])+'</p>'+(x.pred[0]?'<p class="c">'+esc(x.pred[0])+'</p>':'')+'<div class="row" style="gap:6px;margin-top:6px"><button class="btn gray sm" data-sdnote="'+x.s.id+'">상담 노트</button><button class="btn sm" data-sdopen="'+x.s.id+'">기록 보기</button></div></div></div>').join(''):'<div class="vp-none">내일 급히 챙길 아이는 없어요</div>';
+ const topHtml=B.top.length?B.top.map((x,i)=>'<div class="vp-sig risk"><span class="ix">'+(i+1)+'</span><div><b>'+esc(x.s.name)+' <small style="font-weight:600;color:#6f6a5b">'+esc(x.s.grade||'')+' '+x.lv+'</small></b><p>'+esc(sdS((x.why[0]||[0,''])[1]))+'</p>'+(x.pred[0]?'<p class="c">'+esc(sdS(x.pred[0]))+'</p>':'')+'<div class="row" style="gap:6px;margin-top:6px"><button class="btn gray sm" data-sdnote="'+x.s.id+'">상담 노트</button><button class="btn sm" data-sdopen="'+x.s.id+'">기록 보기</button></div></div></div>').join(''):'<div class="vp-none">내일 급히 챙길 아이는 없어요</div>';
  const silHtml=B.silent.length?'<div class="vp-tm" style="border-top:0"><div>'+B.silent.slice(0,14).map(o=>'<button class="btn gray sm" data-sdopen="'+o.s.id+'" title="'+(o.last?'마지막 기록 '+md(o.last):'기록 없음')+'">'+esc(o.s.name)+' <small style="color:#8a8576">'+(o.last?md(o.last):'없음')+'</small></button>').join('')+'</div></div>'+(B.silent.length>14?'<p class="vp-note">'+(B.silent.length-14)+'명 더 있어요 수강생 메뉴에서 볼 수 있어요</p>':''):'<div class="vp-none">모든 아이에게 최근 기록이 있어요</div>';
  app().innerHTML='<section class="vp-page"><div class="vp-ph"><span class="vp-pn">1</span><div><b>'+dl+' 돌아보기</b><small>'+md(day)+' ('+vcDow(day)+') 혼자 운영하는 원장님용 하루 정리</small></div>'+(mpOff()?'<button class="btn gray sm" id="sdMap" style="margin-left:auto">연결 지도 다시 보이기</button>':'')+'</div>'+
- '<div class="vp-hero '+(lv==='좋음'?'g':lv==='보통'?'m':'b')+'">'+vcRing(sdPct(B.pct),lv).replace('<small>'+lv+'</small>','<small>% 지켜봄</small>')+'<div class="vp-ht"><small>오늘의 한 줄</small><h2>'+esc(head)+'</h2><p>'+esc(sub)+'</p></div></div>'+
+ '<div class="vp-hero '+hc+'">'+vcRing(sdPct(B.pct),lv).replace('<small>'+lv+'</small>','<small>% 지켜봄</small>')+'<div class="vp-ht"><small>오늘의 한 줄</small><h2>'+esc(head)+'</h2><p>'+esc(sub)+'</p></div></div>'+
  '<div class="vp-kpis">'+k.map(x=>'<div class="vp-k"><small>'+x[0]+'</small><b>'+x[1]+'</b><em>'+x[2]+'</em></div>').join('')+'</div>'+
  '<div class="vp-two"><div><div class="vp-bh r">내일 먼저 볼 아이 <small>쌓인 기록으로 골랐어요</small></div>'+topHtml+'</div><div><div class="vp-bh">기록이 비어 있는 아이 <small>마지막 기록 날짜</small></div>'+silHtml+'</div></div>'+
  '<div class="vp-bh" style="margin-top:18px">내일 할 일 정하기 <small>정하면 오늘 화면의 내 할 일로 올라가요</small></div>'+
@@ -4544,7 +4547,7 @@ async function sdApprove(B,id,quiet){
 }
 // 오늘 화면 위쪽 안내 카드
 function sdBanner(){
- if(!isSolo())return '';let B;try{B=sdBuild(vcDay0())}catch(e){return ''}
+ if(!isSolo())return '';let B;try{B=sdBuild(sdDay())}catch(e){return ''}
  const pend=B.dec.filter(x=>!vcDec(B.day)[x.id]).length;
  return '<div class="card row" style="gap:12px;border-left:6px solid #0089db"><span class="ico" style="background:#0089db;color:#fff">'+svg('spark')+'</span><div style="flex:1"><b style="font-size:15.5px">하루 정리가 준비됐어요</b><div class="sub">'+(pend?'내일 할 일 '+pend+'개를 정할 수 있어요':'내일 할 일을 모두 정했어요')+(B.silent.length?' / 기록이 비어 있는 아이 '+B.silent.length+'명':'')+'</div></div><button class="btn" id="sdGo">하루 정리 보기</button></div>';
 }
