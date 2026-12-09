@@ -939,7 +939,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.16.9';
+const APP_VER='1.16.10';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -4460,12 +4460,12 @@ function haFrame(cv,t){
  // 마우스 가까운 점 이름
  if(HA.hov&&!small){const n=HA.hov;const txt=({teacher:'선생님',kid:'아이',doc:'기록',dot:'개념'})[n.t]||'';ctx.save();ctx.font='700 12.5px system-ui,sans-serif';const w=ctx.measureText(txt).width+18;ctx.fillStyle='rgba(8,24,52,.85)';ctx.strokeStyle='rgba(255,190,110,.8)';ctx.lineWidth=1;const x0=n.px-w/2,y0=n.py-n.r*n.s-30;ctx.beginPath();ctx.roundRect?ctx.roundRect(x0,y0,w,22,8):ctx.rect(x0,y0,w,22);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,n.px,y0+11.5);ctx.restore()}
  // 글자 하나씩 가운데 빛에서 튀어나와 작은 원을 돌며 달팽이관처럼 큰 원으로 퍼져 나가요 (SMART 쉬고 HB 쉬고 MATH)
- {const OFF=[0,.34,.68,1.02,1.36,2.6,2.94,4.18,4.52,4.86,5.2],CH='SMARTHBMATH',TT=7.6;
-  if(t>(HA.nextCyc||0)){HA.nextCyc=t+6.9;HA.cyc=HA.cyc||[];HA.cyc.push({t0:t,th0:HA.cyc.length?HA.cyc[HA.cyc.length-1].th0+2.3:Math.random()*6.283})}
-  HA.cyc=(HA.cyc||[]).filter(c=>t-c.t0<5.3+TT+.2);
+ {const OFF=[0,.16,.32,.48,.64,1.0,1.16,1.55,1.71,1.87,2.03],CH='SMARTHBMATH',TT=7.6;
+  if(t>(HA.nextCyc||0)){HA.nextCyc=t+4.6;HA.cyc=HA.cyc||[];HA.cyc.push({t0:t,th0:HA.cyc.length?HA.cyc[HA.cyc.length-1].th0+2.3:Math.random()*6.283})}
+  HA.cyc=(HA.cyc||[]).filter(c=>t-c.t0<2.1+TT+.2);
   const hubn=HA.nodes[0];const Rmax=Math.max(120,Math.min(HA.R*1.5,HA.gx-HA.lx-18));const gl=HA.glyphs;
   HA.cyc.forEach(c=>{for(let q=0;q<CH.length;q++){const s=(t-c.t0-OFF[q])/TT;if(s<0||s>1)continue;
-   const sm=Math.min(1,s/.3);const e=sm*sm*(3-2*sm);const th=c.th0+s*6.283*3.4;const rr=5+(Rmax-5)*Math.pow(s,1.12);
+   const sm=Math.min(1,s/.3);const e=sm*sm*(3-2*sm);const th=c.th0+(t-c.t0-OFF[q])*2.05;const rr=5+(Rmax-5)*Math.pow(s,1.12);
    const x=hubn.px+Math.cos(th)*rr,y=hubn.py+Math.sin(th)*rr*.72+HA.my*rr*.12;const hgt=(7+21*e)*(k*.5+.5)+s*9;const al=Math.min(1,s/.05)*Math.min(1,(1-s)/.12);
    ctx.save();ctx.translate(x,y);ctx.rotate(Math.cos(th)*.12);ctx.globalAlpha=Math.max(0,al);ctx.shadowColor='rgba(110,195,255,.95)';ctx.shadowBlur=14;
    if(gl&&gl[q]){const g=gl[q];const w=hgt*g.sw/HA.gh;ctx.drawImage(HA.gc,g.sx,0,g.sw,HA.gh,-w/2,-hgt/2,w,hgt)}else{ctx.fillStyle='#fff';ctx.font='800 '+Math.round(hgt*1.05)+'px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(CH[q],0,0)}
