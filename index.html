@@ -1003,7 +1003,7 @@ aside.side{width:296px}
 @media(max-width:1000px){.rdh{grid-template-columns:1fr}.gcols{grid-template-columns:1fr}.gcols.one{grid-template-columns:repeat(2,1fr)}}
 
 /* 1.23.1 왼쪽 메뉴 아래 버튼이 잘리지 않게 */
-@media(max-height:1180px){aside.side .gl2{display:none!important}}
+.gl2{height:150px!important;margin-top:14px!important}
 .who{position:sticky;bottom:0;z-index:2;background:#f6f3ec;box-shadow:0 -14px 12px -6px #fbf8f2}
 
 /* 1.24.0 버전 표시 */
@@ -1028,7 +1028,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.25.2';
+const APP_VER='1.25.3';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
