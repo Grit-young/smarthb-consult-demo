@@ -1001,6 +1001,10 @@ aside.side{width:296px}
 .rd-all{margin:10px 0;border:1px solid #d6e9f6;border-radius:14px;background:#fff;padding:0 14px}.rd-all>summary{cursor:pointer;padding:12px 0;font-weight:800;font-size:13.5px;color:#34424e;list-style:none}.rd-all>summary::-webkit-details-marker{display:none}.rd-all>summary::before{content:'▸ ';color:#0089db}.rd-all[open]>summary::before{content:'▾ '}.rd-all[open]{padding-bottom:12px}
 .dlf>summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none}.dlf>summary::-webkit-details-marker{display:none}.dlf>summary::before{content:'▸';font-size:16px;color:#c0352f;transition:transform .15s}.dlf[open]>summary::before{transform:rotate(90deg)}.dlt{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#fff;border:1px solid #f3c9c5;color:#a8342e}.dlhint{margin-left:auto;font-size:12px;color:#8a8576}.dlf[open] .dlhint{display:none}
 @media(max-width:1000px){.rdh{grid-template-columns:1fr}.gcols{grid-template-columns:1fr}.gcols.one{grid-template-columns:repeat(2,1fr)}}
+
+/* 1.23.1 왼쪽 메뉴 아래 버튼이 잘리지 않게 */
+@media(max-height:1180px){aside.side .gl2{display:none!important}}
+.who{position:sticky;bottom:0;z-index:2;background:#f6f3ec;box-shadow:0 -14px 12px -6px #fbf8f2}
 </style>
 </head>
 <body>
@@ -1021,7 +1025,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.23.0';
+const APP_VER='1.23.1';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1332,7 +1336,7 @@ function rGate(){
  if(GATE.mode==='owner'||GATE.mode==='signup'){
   const su=GATE.mode==='signup';
   h+='<div class="card lg-card"><h2>'+(ADMINP?'지사 관리자 로그인':su?'원장님 회원가입':'원장님 로그인')+'</h2>'+(su?'<p class="sub lg-sub">신청하면 지사에서 확인한 뒤 사용 기간을 열어 드려요</p>':'')+
-   (su?'<div class="field"><label>학원 이름</label><input id="aName" placeholder="예 서희마라톤수학학원"></div><div class="field"><label>원장님 이름</label><input id="oNm"></div><div class="field"><label>연락처</label><input id="oPh" inputmode="tel" placeholder="010"></div><div class="field"><label>지역 (선택)</label><input id="oRg" placeholder="예 광주 북구"></div><div class="field"><label>운영 방식</label><div class="sgm"><button type="button" data-sm="solo" class="'+(GATE.sm==='solo'?'on':'')+'"><b>혼자 운영해요</b><small>원장님이 직접 가르쳐요</small></button><button type="button" data-sm="team" class="'+(GATE.sm==='team'?'on':'')+'"><b>선생님과 함께해요</b><small>선생님 계정을 따로 써요</small></button></div></div>':'')+
+   (su?'<div class="field"><label>학원 이름</label><input id="aName" placeholder="예 우리수학학원"></div><div class="field"><label>원장님 이름</label><input id="oNm"></div><div class="field"><label>연락처</label><input id="oPh" inputmode="tel" placeholder="010"></div><div class="field"><label>지역 (선택)</label><input id="oRg" placeholder="예 광주 북구"></div><div class="field"><label>운영 방식</label><div class="sgm"><button type="button" data-sm="solo" class="'+(GATE.sm==='solo'?'on':'')+'"><b>혼자 운영해요</b><small>원장님이 직접 가르쳐요</small></button><button type="button" data-sm="team" class="'+(GATE.sm==='team'?'on':'')+'"><b>선생님과 함께해요</b><small>선생님 계정을 따로 써요</small></button></div></div>':'')+
    '<div class="field"><label>'+(su||ADMINP?'이메일':'이메일 또는 아이디')+'</label><input id="oEm" type="text" autocomplete="username"></div><div class="field"><label>비밀번호'+(su?' (6자 이상)':'')+'</label><input id="oPw" type="password" autocomplete="'+(su?'new-password':'current-password')+'"></div>'+
    (su?'<label class="row" style="gap:8px;margin-top:10px;font-size:13.5px;color:#5d5a54;cursor:pointer"><input type="checkbox" id="oAgree" style="width:18px;height:18px;box-shadow:none"><span><a href="/terms" target="_blank">이용약관</a>과 <a href="/privacy" target="_blank">개인정보처리방침</a>에 동의해요</span></label>':'')+'<button class="btn full" id="oGo">'+(su?'가입 신청':'로그인')+'</button>'+
    '<div class="links">'+(ADMINP?'<a href="#" id="oRe">비밀번호 찾기</a><span class="sep"></span><a href="/">처음으로</a>':su?'<a href="#" id="oSw">로그인</a><span class="sep"></span><a href="#" data-back>처음으로</a>':'<a href="#" id="oSw">회원가입</a><span class="sep"></span><a href="#" id="oRe">비밀번호 찾기</a><span class="sep"></span><a href="#" id="oCode">학원 코드로</a><span class="sep"></span><a href="#" data-back>처음으로</a>')+'</div><div class="links" style="margin-top:6px"><a href="#" data-help>로그인이 안 되나요 도움 요청</a></div><p class="sub lg-msg" id="gMsg">'+esc(GATE.msg)+'</p></div>';
