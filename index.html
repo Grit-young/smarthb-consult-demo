@@ -955,6 +955,25 @@ aside.side{width:296px}
 .rdx-chip{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap}.rdx-chip.n{background:#eef1f4;color:#8a96a0}.rdx-chip.g{background:#d8f1e4;color:#1f7a4d}.rdx-chip.w{background:#ffe3cc;color:#b85a12}
 @media(max-width:1000px){.rd-k{grid-template-columns:repeat(2,1fr)}.rd-tys{grid-template-columns:1fr}}
 .rd .vp-pn{display:none}
+
+/* 1.20.0 단원 선후 관계 진도 비교 */
+.rd-u.pre{outline:2px dashed #2f7fd6;outline-offset:1px}.rd-u.post{outline:2px dashed #e8a21b;outline-offset:1px}
+.rd-pace,.rd-gap{margin:6px 0 16px;padding:14px 16px;border-radius:16px;background:#f9fcff;border:1px solid #d6e9f6}
+.pace-h{margin:2px 0 10px;font-size:15px;font-weight:800;color:#0a5f9f}
+.pace{position:relative;padding-top:22px}.pace .tks{position:absolute;left:150px;right:190px;top:0;height:18px}.pace .tk{position:absolute;transform:translateX(-50%);font-size:11px;font-weight:800;color:#4d7a9c;background:#e6f1fa;padding:1px 7px;border-radius:99px}
+.pace .pr{display:grid;grid-template-columns:140px 1fr 180px;gap:10px;align-items:center;margin-bottom:8px}.pace .pl{font-size:12.5px;font-weight:700;color:#34424e}.pace .pv{font-size:12px;color:#4a5b68}
+.pace .pt{position:relative;height:10px;border-radius:99px;background:#e1ebf2}.pace .pt i{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}.pace .pt i.s{background:#8a96a0}.pace .pt i.a{background:#7c6cf0}.pace .pt i.m{background:#0089db}
+.pace-s{margin:6px 0 8px;font-size:13px;color:#34424e}
+.mss{display:flex;flex-wrap:wrap;gap:6px}.ms{font-size:12px;padding:4px 10px;border-radius:99px;background:#fff;border:1px solid #d6e9f6}.ms b{color:#0a5f9f;margin-right:6px}
+.rd-gr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px dashed #d6e9f6}.rd-gr:first-of-type{border-top:0}.rd-gb{padding:5px 12px;border-radius:99px;border:1px solid #f6d2b0;background:#fff5ec;font:inherit;font-size:12.5px;font-weight:800;color:#b85a12;cursor:pointer}.rd-gr span{font-size:12.5px;color:#4a5b68}
+.rl-box{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:8px;align-items:start;margin-bottom:10px}
+.rl-col small{display:block;font-size:11.5px;font-weight:800;color:#4d7a9c;margin-bottom:6px}
+.rl-mid{align-self:center;text-align:center;font-size:22px;color:#8dbfe6;font-weight:800}
+.rl{display:block;width:100%;text-align:left;margin-bottom:5px;padding:6px 10px;border-radius:10px;border:1px solid #e1e6ea;border-left:4px solid #cdd5db;background:#fff;font:inherit;font-size:12px;line-height:1.35;color:#34424e;cursor:pointer}
+.rl b{display:block;font-size:10.5px;color:#7a8a96;font-weight:800}.rl i{font-style:normal;float:right;font-size:10px;font-weight:800;color:#b85a12;background:#fff1e3;padding:0 6px;border-radius:99px}.rl i.o{color:#1f7a4d;background:#e0f4e9}
+.rl.ok{border-left-color:#2fa36b;background:#f1faf5}.rl.warn{border-left-color:#f07a1a;background:#fff5ec}.rl.seen{border-left-color:#8dbfe6}.rl.cur{cursor:default;outline:2px solid #0089db;font-weight:800}
+.rl-none{font-size:12px;color:#8a96a0}.rl-msg{margin:0 0 12px;padding:9px 12px;border-radius:10px;background:#eaf6ff;color:#0b4f8a;font-size:12.8px;line-height:1.5}
+@media(max-width:1000px){.rl-box{grid-template-columns:1fr}.rl-mid{transform:rotate(90deg)}.pace .pr{grid-template-columns:1fr}.pace .tks{display:none}}
 </style>
 </head>
 <body>
@@ -975,7 +994,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.19.1';
+const APP_VER='1.20.0';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -4638,7 +4657,7 @@ function rdHtml(sid){
    return tl+'<button class="rd-u '+t.st+(u.c===cur.c?' cur':'')+(u.c===RD.unit?' sel':'')+'" data-ru="'+u.c+'" style="--p:'+pct+'%" title="'+esc(nmz(u.n))+(t.learned?' / 학습한 유형 '+t.learned+'개 성취 '+t.good+' 연습 '+t.weak:'')+'"><span>'+esc(nmz(u.n))+'</span>'+(u.c===cur.c?'<i>지금</i>':'')+'</button>'}).join('');
   return '<div class="rd-c"><div class="rd-ch'+(s.grade===rdGr(g)?' me':'')+'">'+rdGr(g)+'</div>'+cells+'</div>'}).join('');
  const note=nL?'':'<div class="vp-note" style="margin:0 0 10px">아직 이 아이의 보고에 유형 표시가 없어요 선생님이 보고에서 신호등 유형을 고르면 이 지도에 채워져요</div>';
- return '<section class="vp-page rd">'+'<div class="vp-ph"><span class="vp-pn">로드맵</span><div><b>이 아이의 학습 로드맵</b><small>본사 교재 단원 순서 위에서 지나온 곳과 지금 위치를 봐요 (초1 부터 중3 까지)</small></div></div>'+head+kp+note+
+ return '<section class="vp-page rd">'+'<div class="vp-ph"><span class="vp-pn">로드맵</span><div><b>이 아이의 학습 로드맵</b><small>본사 교재 단원 순서 위에서 지나온 곳과 지금 위치를 봐요 (초1 부터 중3 까지)</small></div></div>'+head+kp+rdPaceHtml(sid,ev,ord,cur,cu)+rdGapHtml(stats,ord)+note+
   '<div class="rd-lg"><span><i class="none"></i>아직 안 함</span><span><i class="ok"></i>학습함 (성취 중심)</span><span><i class="warn"></i>연습 필요가 있음</span><span><i class="seen"></i>단원만 기록됨</span><span><i class="cur"></i>지금 위치</span></div>'+
   '<div class="rd-g">'+cols+'</div><div id="rdUnit"></div><p class="vp-note">칸 안의 파란 막대는 그 단원의 유형 중 학습한 비율이에요 지금 위치는 기록에서 읽고 기록이 없으면 보고 글에서 추정해요 (추정은 표시)</p></section>';
 }
@@ -4647,7 +4666,7 @@ function rdUnitHtml(sid){
  const ty=u.ty.map(g=>{let l=0;const rows=g.s.map(s=>{const c=ev.codes[s[0]];let chip='<span class="rdx-chip n">아직 안 함</span>',cl='';if(c){const gd=c.good.length,w=c.weak.length;if(gd>=w&&gd>0){chip='<span class="rdx-chip g">성취 '+gd+'번</span>';cl='g'}else{chip='<span class="rdx-chip w">연습 필요 '+w+'번'+(w>=3?' (드릴)':'')+'</span>';cl='w'}l++}
    return '<div class="rdx-row '+cl+'"><span class="nm">'+esc(nmz(s[1]))+'</span>'+(s[3]?'<em>'+esc(s[3])+'</em>':'')+chip+'</div>'}).join('');
   return '<div class="rd-ty"><div class="th"><b>'+esc(nmz(g.n))+'</b><small>'+l+' / '+g.s.length+'개 학습</small></div>'+rows+'</div>'}).join('');
- return '<div class="rd-ud"><div class="rd-udh"><b>'+rdGr(u.g)+' '+(rdTerm(u.t)?rdTerm(u.t)+' ':'')+esc(nmz(u.n))+'</b><span>유형 '+t.total+'개 중 학습 '+t.learned+'개 / 성취 '+t.good+'개 / 연습 필요 '+t.weak+'개</span></div><div class="rd-tys">'+ty+'</div></div>';
+ return '<div class="rd-ud">'+rdRelHtml(u,ev)+'<div class="rd-udh"><b>'+rdGr(u.g)+' '+(rdTerm(u.t)?rdTerm(u.t)+' ':'')+esc(nmz(u.n))+'</b><span>유형 '+t.total+'개 중 학습 '+t.learned+'개 / 성취 '+t.good+'개 / 연습 필요 '+t.weak+'개</span></div><div class="rd-tys">'+ty+'</div></div>';
 }
 async function mpRoad(sid){
  const box=document.getElementById('mpRoad');if(!box)return;
@@ -4661,7 +4680,9 @@ async function mpRoad(sid){
 function rdBind(sid){
  const box=document.getElementById('mpRoad');if(!box)return;
  const ud=document.getElementById('rdUnit');if(ud)ud.innerHTML=rdUnitHtml(sid);
- box.querySelectorAll('[data-ru]').forEach(b=>b.onclick=()=>{RD.unit=b.dataset.ru;box.querySelectorAll('.rd-u').forEach(x=>x.classList.toggle('sel',x===b));const d=document.getElementById('rdUnit');if(d){d.innerHTML=rdUnitHtml(sid);d.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+ box.querySelectorAll('.rd-u').forEach(x=>x.classList.toggle('sel',x.dataset.ru===RD.unit));
+ rdMark(RD.unit);
+ box.querySelectorAll('[data-ru]').forEach(b=>b.onclick=()=>{RD.unit=b.dataset.ru;rdBind(sid);const d=document.getElementById('rdUnit');if(d)d.scrollIntoView({block:'nearest',behavior:'smooth'})});
  const o=document.getElementById('rdOpen');if(o)o.onclick=()=>{V.view='kids';V.kid=sid;render();window.scrollTo(0,0)};
 }
 // 시연용 학습 이력 (주소에 ?seed=1 이 있을 때만 설정 화면에 버튼이 보인다 30일 이전 날짜로만 넣어 오늘 분석은 건드리지 않는다)
@@ -4690,6 +4711,105 @@ async function rdSeedHistory(){
   b.update(dref('students',s.id),{unit:ORD[curI].c});await bump();
  }
  await flush();toast('학습 이력을 넣었어요 ('+nr+'건)');setTimeout(()=>location.reload(),1200);
+}
+// ===== 단원 선후 관계 (먼저 알아야 하는 단원과 이어서 배우는 단원) =====
+// 본사 단원 111개 이름 기준으로 제가 만든 연결이다 (추정)
+// 공개 오픈소스 자료(한국 학습 온톨로지)에서 같은 영역이 학년군 순서로 이어진다고 공식 근거를 단 구간만 공식 근거로 표시한다
+const RDL_BAND={e1:'g1-2',e2:'g1-2',e3:'g3-4',e4:'g3-4',e5:'g5-6',e6:'g5-6'};
+const RDL_OFF={N:['g1-2>g3-4','g3-4>g5-6'],G:['g1-2>g3-4','g3-4>g5-6'],D:['g1-2>g3-4','g3-4>g5-6'],C:['g1-2>g3-4']};
+// 줄기마다 순서대로 이어진다 (N 수와 연산 / G 도형과 측정 / C 규칙과 함수 / D 자료와 확률)
+const RDL_CHAINS=[
+ ['N',['e1.1:9까지의 수','e1.1:50까지의 수','e1.2:100까지의 수','e2.1:세 자리 수','e2.2:네 자리 수','e4.1:큰 수']],
+ ['N',['e1.1:덧셈과 뺄셈','e1.2:덧셈과 뺄셈(1)','e1.2:덧셈과 뺄셈(2)','e1.2:덧셈과 뺄셈(3)','e2.1:덧셈과 뺄셈','e3.1:덧셈과 뺄셈','e5.1:자연수의 혼합 계산']],
+ ['N',['e2.1:곱셈','e2.2:곱셈구구','e3.1:곱셈','e3.2:곱셈','e4.1:곱셈과 나눗셈','e5.1:자연수의 혼합 계산']],
+ ['N',['e3.1:나눗셈','e3.2:나눗셈','e4.1:곱셈과 나눗셈','e5.1:약수와 배수','m1:소인수분해']],
+ ['N',['e3.1:분수와 소수','e3.2:분수','e4.2:분수의 덧셈과 뺄셈','e5.1:약분과 통분','e5.1:분수의 덧셈과 뺄셈','e5.2:분수의 곱셈','e6.1:분수의 나눗셈','e6.2:분수의 나눗셈','m1:정수와 유리수','m2:유리수와 순환소수','m3:제곱근과 실수','m3:근호를 포함한 식의 계산']],
+ ['N',['e5.1:약수와 배수','e5.1:약분과 통분']],
+ ['N',['e3.1:분수와 소수','e4.2:소수의 덧셈과 뺄셈','e5.2:소수의 곱셈','e6.1:소수의 나눗셈','e6.2:소수의 나눗셈','m1:정수와 유리수']],
+ ['C',['e1.2:규칙 찾기','e2.2:규칙 찾기','e4.1:규칙 찾기','e5.1:규칙과 대응','e6.1:비와 비율','e6.2:비례식과 비례배분','m1:좌표평면과 그래프','m2:일차함수와 그래프','m2:일차함수와 일차방정식']],
+ ['C',['m1:정수와 유리수','m1:문자와 식','m1:일차방정식','m2:일차부등식','m2:연립일차방정식','m2:연립일차방정식의 활용']],
+ ['C',['m1:문자와 식','m2:식의 계산','m3:다항식의 곱셈','m3:다항식의 인수분해','m3:이차방정식','m3:이차방정식의 활용']],
+ ['C',['e5.1:규칙과 대응','m1:문자와 식']],
+ ['C',['m1:좌표평면과 그래프','m1:일차방정식']],
+ ['C',['m2:일차함수와 그래프','m3:이차함수와 그래프(1)','m3:이차함수와 그래프(2)']],
+ ['G',['e1.1:여러 가지 모양','e2.1:여러 가지 도형','e3.1:평면도형','e3.2:원','e4.1:각도','e4.2:삼각형','e4.2:사각형','e4.2:다각형','e5.2:합동과 대칭','e6.1:각기둥과 각뿔','e6.2:공간과 입체','e6.2:원기둥 원뿔 구']],
+ ['G',['e3.1:평면도형','e4.1:평면도형의 이동','e5.2:합동과 대칭','m1:작도와 합동']],
+ ['G',['e4.2:다각형','m1:도형의 기초','m1:작도와 합동','m1:다각형','m1:원과 부채꼴']],
+ ['G',['e6.1:각기둥과 각뿔','m1:다면체와 회전체','m1:입체도형의 겉넓이와 부피']],
+ ['G',['e6.2:원기둥 원뿔 구','m1:다면체와 회전체']],
+ ['G',['m1:작도와 합동','m2:삼각형의 성질','m2:평행사변형','m2:여러 가지 사각형','m2:도형의 닮음','m2:닮음의 활용','m2:피타고라스 정리','m3:삼각비','m3:삼각비의 활용']],
+ ['G',['m2:삼각형의 성질','m3:원과 직선','m3:원주각']],
+ ['G',['m1:원과 부채꼴','m3:원과 직선']],
+ ['G',['e1.1:비교하기','e2.1:길이 재기','e2.2:길이 재기','e3.1:길이와 시간','e3.2:들이와 무게','e5.2:수의 범위와 어림하기']],
+ ['G',['e1.2:모양과 시각','e2.2:시각과 시간','e3.1:길이와 시간','e5.1:다각형의 둘레와 넓이','e5.2:직육면체','e6.1:직육면체의 겉넓이와 부피','m1:입체도형의 겉넓이와 부피']],
+ ['G',['e3.2:원','e6.2:원의 넓이']],
+ ['G',['e5.1:다각형의 둘레와 넓이','e6.2:원의 넓이']],
+ ['D',['e1.1:비교하기','e2.1:분류하기','e2.2:표와 그래프','e3.2:자료와 그림그래프','e4.1:자료와 막대그래프','e4.2:자료와 꺾은선그래프','e5.2:평균과 가능성','e6.1:자료와 여러 가지 그래프','m1:자료의 정리와 해석','m3:대푯값과 산포도']],
+ ['D',['e5.2:평균과 가능성','m2:경우의 수','m2:확률']]
+];
+let RDL=null;
+function rdKeyOf(u){return u.g+(u.t==='t1'?'.1':u.t==='t2'?'.2':'')+':'+nmz(u.n)}
+function rdGraph(){
+ if(RDL&&RDL.n===(SIG||[]).length)return RDL;
+ const idx={};(SIG||[]).forEach(u=>{idx[rdKeyOf(u)]=u});
+ const pre=new Map(),post=new Map(),seen=new Set();const miss=[];
+ RDL_CHAINS.forEach(([d,keys])=>{for(let i=0;i<keys.length-1;i++){const a=idx[keys[i]],b=idx[keys[i+1]];if(!a||!b){miss.push(keys[i]+'>'+keys[i+1]);continue}const k=a.c+'>'+b.c;if(seen.has(k))continue;seen.add(k);
+  const ba=RDL_BAND[a.g],bb=RDL_BAND[b.g];const o=!!(ba&&bb&&ba!==bb&&(RDL_OFF[d]||[]).includes(ba+'>'+bb));
+  if(!pre.has(b.c))pre.set(b.c,[]);pre.get(b.c).push({c:a.c,o});if(!post.has(a.c))post.set(a.c,[]);post.get(a.c).push({c:b.c,o})}});
+ RDL={n:(SIG||[]).length,pre,post,miss,edges:seen.size};return RDL;
+}
+function rdMark(code){
+ const box=document.getElementById('mpRoad');if(!box||!SIG)return;const G=rdGraph();
+ box.querySelectorAll('.rd-u').forEach(x=>x.classList.remove('pre','post'));
+ (G.pre.get(code)||[]).forEach(e=>{const el=box.querySelector('.rd-u[data-ru="'+e.c+'"]');if(el)el.classList.add('pre')});
+ (G.post.get(code)||[]).forEach(e=>{const el=box.querySelector('.rd-u[data-ru="'+e.c+'"]');if(el)el.classList.add('post')});
+}
+function rdRelHtml(u,ev){
+ const G=rdGraph();const un=c=>SIG.find(y=>y.c===c);const st=c=>{const x=un(c);return x?rdUnitStat(x,ev).st:'none'};
+ const chip=e=>{const x=un(e.c);if(!x)return '';return '<button class="rl '+st(e.c)+'" data-ru="'+e.c+'" title="'+(e.o?'공개 자료의 학년군 진행 근거':'제가 만든 연결 (추정)')+'"><b>'+rdGr(x.g)+(rdTerm(x.t)?' '+rdTerm(x.t):'')+'</b>'+esc(nmz(x.n))+(e.o?'<i class="o">공식 근거</i>':'<i>추정</i>')+'</button>'};
+ const pre=G.pre.get(u.c)||[],post=G.post.get(u.c)||[];const me=rdUnitStat(u,ev);
+ const nm=e=>nmz((un(e.c)||{n:''}).n);
+ const weakPre=pre.filter(e=>st(e.c)==='warn'),emptyPre=pre.filter(e=>st(e.c)==='none'||st(e.c)==='seen');
+ let msg='';
+ if(me.st==='warn'&&post.length)msg='이 단원에 연습 필요가 있어서 이어지는 '+post.map(nm).join(' ')+' 에서도 어려울 수 있어요 (추정)';
+ else if(weakPre.length)msg='앞 단원 '+weakPre.map(nm).join(' ')+' 에 연습 필요가 있어요 이 단원이 막히면 앞 단원부터 다시 보세요 (추정)';
+ else if(me.learned&&emptyPre.length)msg='앞 단원 '+emptyPre.map(nm).join(' ')+' 은 기록이 없어요 했는지 알 수 없으니 물어봐 주세요 (추정)';
+ else if(pre.length||post.length)msg='연결은 단원 이름 기준으로 만든 것이라 틀릴 수 있어요 공식 근거 표시가 있는 연결만 공개 자료의 학년군 진행과 맞아요';
+ return '<div class="rl-box"><div class="rl-col"><small>먼저 알아야 하는 단원</small>'+(pre.map(chip).join('')||'<span class="rl-none">이 계통에서 앞 단원이 없어요</span>')+'</div><div class="rl-mid">›</div><div class="rl-col me"><small>선택한 단원</small><div class="rl cur '+me.st+'"><b>'+rdGr(u.g)+(rdTerm(u.t)?' '+rdTerm(u.t):'')+'</b>'+esc(nmz(u.n))+'</div></div><div class="rl-mid">›</div><div class="rl-col"><small>이어서 배우는 단원</small>'+(post.map(chip).join('')||'<span class="rl-none">이 계통에서 뒷 단원이 없어요</span>')+'</div></div>'+(msg?'<p class="rl-msg">'+esc(msg)+'</p>':'');
+}
+// 먼저 볼 곳 (연습 필요가 있는 단원과 그 뒤로 이어지는 단원)
+function rdGapHtml(stats,ord){
+ const G=rdGraph();const un=c=>ord.find(y=>y.c===c);
+ const warn=ord.filter(u=>stats[u.c].st==='warn').sort((a,b)=>(stats[b.c].drill-stats[a.c].drill)||(stats[b.c].weak-stats[a.c].weak)).slice(0,3);
+ if(!warn.length)return '<div class="rd-gap"><div class="vp-bh">먼저 볼 곳 <small>연습 필요가 있는 단원</small></div><div class="vp-none">지금 연습 필요가 쌓인 단원은 없어요</div></div>';
+ return '<div class="rd-gap"><div class="vp-bh">먼저 볼 곳 <small>연습 필요가 있는 단원과 뒤로 이어지는 단원 (추정)</small></div>'+warn.map(u=>{const t=stats[u.c];const post=(G.post.get(u.c)||[]).map(e=>nmz((un(e.c)||{n:''}).n)).slice(0,3);return '<div class="rd-gr"><button class="rd-gb" data-ru="'+u.c+'">'+rdGr(u.g)+(rdTerm(u.t)?' '+rdTerm(u.t):'')+' '+esc(nmz(u.n))+'</button><span>연습 필요 '+t.weak+'개'+(t.drill?' (드릴 '+t.drill+'개)':'')+(post.length?' / 뒤로 이어지는 단원 '+esc(post.join(' '))+' 에도 영향이 갈 수 있어요':'')+'</span></div>'}).join('')+'</div>';
+}
+// 진도 위치와 속도 비교 (학교 표준 위치 우리 학원 같은 학년 평균 이 아이)
+function rdExpIdx(ord,g,date){
+ const gi=ord.findIndex(u=>u.g===g);if(gi<0)return -1;const gl=ord.filter(u=>u.g===g).length;const d=new Date(date+'T12:00:00');const m=d.getMonth()+1,dd=d.getDate();
+ let f;if(m>=3&&m<=7)f=((m-3)+dd/31)/5*.5;else if(m===8)f=.5;else if(m>=9)f=.5+(((m-9)+dd/31)/4)*.5;else f=1;
+ f=Math.min(.999,Math.max(0,f));return gi+Math.floor(f*gl);
+}
+function rdPaceHtml(sid,ev,ord,cur,cu){
+ const s=stu(sid)||{};const g=gcode(s.grade);const ei=g?rdExpIdx(ord,g,today()):-1;const ci=cu?ord.findIndex(u=>u.c===cu.c):-1;
+ const peers=S.students.filter(x=>x.active!==false&&x.id!==sid&&gcode(x.grade)===g&&x.unit).map(x=>ord.findIndex(u=>u.c===x.unit)).filter(i=>i>=0);
+ const ai=peers.length?Math.round(peers.reduce((a,b)=>a+b,0)/peers.length):-1;
+ const nm=i=>{const u=ord[i];return u?rdGr(u.g)+(rdTerm(u.t)?' '+rdTerm(u.t):'')+' '+nmz(u.n):''};
+ if(ei<0||ci<0)return '<div class="rd-pace"><div class="vp-bh">진도 위치와 속도 <small>비교</small></div><div class="vp-none">지금 위치와 학년 정보가 있어야 비교할 수 있어요</div></div>';
+ const all=[ei,ci].concat(ai>=0?[ai]:[]);const lo=Math.max(0,Math.min(...all)-3),hi=Math.min(ord.length-1,Math.max(...all)+3);const pos=i=>Math.round((i-lo)/Math.max(1,hi-lo)*100);
+ const ticks=ord.map((u,i)=>({u,i})).filter(x=>x.i>=lo&&x.i<=hi&&(x.i===0||ord[x.i-1].g!==x.u.g)).map(x=>'<span class="tk" style="left:'+pos(x.i)+'%">'+rdGr(x.u.g)+'</span>').join('');
+ const row=(lab,i,cl,sub)=>'<div class="pr"><span class="pl">'+lab+'</span><div class="pt"><i class="'+cl+'" style="left:'+pos(i)+'%"></i></div><span class="pv">'+esc(sub)+'</span></div>';
+ const d=ci-ei;const dtxt=d===0?'학교 표준 위치와 같아요':(d>0?'학교 표준보다 '+d+'단원 앞서 있어요':'학교 표준보다 '+(-d)+'단원 뒤에 있어요');
+ const atxt=ai>=0?(ci-ai===0?' / 같은 학년 평균과 같은 위치예요':(ci>ai?' / 같은 학년 평균보다 '+(ci-ai)+'단원 앞이에요':' / 같은 학년 평균보다 '+(ai-ci)+'단원 뒤예요')):'';
+ // 속도 (단원이 처음 기록된 날짜 사이 간격)
+ const us=Object.entries(ev.units).map(([c,v])=>({c,first:v.first})).sort((a,b)=>a.first.localeCompare(b.first));
+ const gaps=[];for(let i=1;i<us.length;i++)gaps.push(Math.round((new Date(us[i].first)-new Date(us[i-1].first))/864e5));
+ const rec=gaps.slice(-6);const avg=rec.length?Math.round(rec.reduce((a,b)=>a+b,0)/rec.length):0;
+ const sp=rec.length?'한 단원에 평균 '+avg+'일 (학교 표준은 약 30일) '+(avg>40?'표준보다 천천히 가고 있어요':avg<22?'표준보다 빠르게 가고 있어요':'표준과 비슷한 속도예요'):'단원 기록이 2개 이상 쌓이면 속도를 보여 드려요';
+ const ms=us.slice(-6).map(x=>{const u=ord.find(y=>y.c===x.c);return u?'<span class="ms"><b>'+md(x.first)+'</b>'+esc(nmz(u.n))+'</span>':''}).join('');
+ return '<div class="rd-pace"><div class="vp-bh">진도 위치와 속도 <small>학교 표준 위치는 오늘 날짜와 학기 진행으로 계산한 추정이에요</small></div><p class="pace-h">'+esc(dtxt+atxt)+'</p>'+
+  '<div class="pace"><div class="tks">'+ticks+'</div>'+row('학교 표준',ei,'s',nm(ei))+(ai>=0?row('같은 학년 평균 ('+peers.length+'명)',ai,'a',nm(ai)):'')+row('이 아이',ci,'m',nm(ci)+' ('+cur.how+')')+'</div>'+
+  '<p class="pace-s">'+esc(sp)+'</p>'+(ms?'<div class="mss">'+ms+'</div>':'')+'</div>';
 }
 // ===== 본사 시연판 브랜드: 스마트해법수학 BI 와 마스코트 글로리 (본사 글로리 2.0 그림) =====
 const GL_POSES=['wave','wink','curious','wow','happy','heart','cheer','pencil','book','walk','tablet','paw'];
