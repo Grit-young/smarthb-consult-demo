@@ -1023,6 +1023,11 @@ aside.side{width:296px}
 .mpf-r .av{width:34px;height:34px;flex:none}.mpf-r .nm{display:flex;flex-direction:column;min-width:0}.mpf-r .nm b{font-size:13.5px}.mpf-r .nm small{font-size:11.5px;color:#6f8396;font-weight:600}
 .mpf-st{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800}.mpf-st i{width:8px;height:8px;border-radius:50%}
 .mpf-none{padding:22px 8px;text-align:center;font-size:13px;color:#6f8396}
+
+/* 1.26.2 수강생 이름 검색칸을 연결 지도 찾기와 같은 모양으로 */
+.ksearch{height:38px;padding:0 12px 0 36px!important;border:1.5px solid #cfe3f2!important;border-radius:13px!important;background:#f2f8fd url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234d7a9c' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>") no-repeat 11px center/16px!important;color:#0b2f5b;font-weight:600;box-shadow:none!important}
+.ksearch:focus{border-color:#0089db!important;background-color:#fff!important;outline:0}
+.ksearch::placeholder{color:#7a99b0;font-weight:600}
 </style>
 </head>
 <body>
@@ -1043,7 +1048,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.26.1';
+const APP_VER='1.26.2';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
