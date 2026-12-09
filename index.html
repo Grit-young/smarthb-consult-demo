@@ -922,6 +922,38 @@ aside.side{width:296px}
 @media(prefers-reduced-motion:reduce){.stage #haCv{opacity:.95}}
 /* 1.17.0 1인 원장판 */
 .sgm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sgm button{text-align:left;padding:11px 12px;border:1.5px solid #ddd6c2;border-radius:12px;background:#fff;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:2px}.sgm button b{font-size:14px}.sgm button small{font-size:11.5px;color:#6f6a5b}.sgm button.on{border-color:#0089db;background:#eaf6ff}
+
+/* 1.19.0 연결 지도 밝은 색 과 학습 로드맵 */
+.mp{max-width:none;grid-template-columns:minmax(0,1fr) 360px}
+.mp-what{margin:0 0 12px;padding:12px 16px;border-radius:14px;background:#eaf6ff;border:1px solid #cfe6f7;color:#0b2f5b;font-size:13.5px;line-height:1.6}.mp-what b{margin-right:8px}
+.mp-cv{border:1px solid #bcd9ee;box-shadow:0 18px 40px -28px rgba(10,70,130,.55);background:#eaf6ff}
+.mp-tip{background:#fff;color:#0b2f5b;border:1px solid #9cc7e6;box-shadow:0 6px 16px -8px rgba(10,70,130,.5)}
+.mp-lg{background:#f4faff;color:#27506f;border-top:1px solid #d6e9f6}
+.mp-ctl select,.mp-ctl button,.mp-ctl input{height:34px;padding:0 12px;border-radius:10px;border:1px solid #b8d6ec;background:rgba(255,255,255,.94);color:#0b2f5b;font:inherit;font-size:12.5px;font-weight:700}
+.mp-ctl input{width:190px;cursor:text;font-weight:600}
+#mpRoad{margin-top:18px}
+.rd-hint{padding:16px 20px;border-radius:16px;background:#f4faff;border:1px dashed #b8d6ec;color:#27506f;font-size:13.5px;line-height:1.6}.rd-hint b{margin-right:6px}
+.rd-h{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.rd-h>div:first-child b{font-size:20px}
+.rd-pos{flex:1;min-width:240px;padding:10px 16px;border-radius:14px;background:#eaf6ff;border:1px solid #cfe6f7}.rd-pos small{display:block;font-size:12px;color:#4d7a9c;font-weight:700}.rd-pos b{font-size:17px;color:#0a5f9f}.rd-pos em{display:block;font-style:normal;font-size:12px;color:#6f6a5b}
+.rd-k{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.rd-k>div{padding:12px 14px;border-radius:14px;background:#f8f5ec;border:1px solid #ece6d4}.rd-k small{display:block;font-size:12px;color:#6f6a5b;font-weight:700}.rd-k b{font-size:24px}.rd-k em{display:block;font-style:normal;font-size:12px;color:#8a8576}.rd-k .g b{color:#1f7a4d}.rd-k .w b{color:#c8691c}
+.rd-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 10px;font-size:12px;color:#4a5b68}.rd-lg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;border:1px solid #d5dde3;background:#f1f4f7}.rd-lg i.ok{border-color:#2fa36b;background:#e3f5ec}.rd-lg i.warn{border-color:#f07a1a;background:#ffeedd}.rd-lg i.seen{background:#e1effa;border-color:#8dbfe6}.rd-lg i.cur{background:#fff;border:2px solid #0089db}
+.rd-g{display:grid;grid-template-columns:repeat(9,minmax(104px,1fr));gap:8px;overflow-x:auto;padding-top:10px}
+.rd-c{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rd-ch{text-align:center;font-weight:800;font-size:13px;padding:5px 0;border-radius:10px;background:#e6f1fa;color:#2b5d84}.rd-ch.me{background:#0089db;color:#fff}
+.rd-t{font-size:10.5px;font-weight:800;color:#7a99b0;margin:4px 2px 0}
+.rd-u{position:relative;text-align:left;padding:5px 7px 5px 9px;border-radius:9px;border:1px solid #e1e6ea;border-left:4px solid #cdd5db;background:linear-gradient(90deg,rgba(0,137,219,.20) var(--p),#f6f8fa var(--p));font:inherit;font-size:11.2px;line-height:1.3;color:#34424e;cursor:pointer;min-height:34px}
+.rd-u span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rd-u.ok{border-left-color:#2fa36b;border-color:#bfe3d0}.rd-u.warn{border-left-color:#f07a1a;border-color:#f6d2b0;background:linear-gradient(90deg,rgba(240,122,26,.22) var(--p),#fff8f1 var(--p))}.rd-u.seen{border-left-color:#8dbfe6}.rd-u.none{color:#8a96a0}
+.rd-u.cur{outline:2px solid #0089db;outline-offset:1px}.rd-u.sel{box-shadow:0 0 0 3px rgba(0,137,219,.3)}
+.rd-u i{position:absolute;right:-1px;top:-9px;font-style:normal;font-size:10px;font-weight:800;background:#0089db;color:#fff;padding:1px 6px;border-radius:99px}
+.rd-ud{margin-top:16px;padding:14px 16px;border-radius:16px;background:#f9fcff;border:1px solid #d6e9f6}
+.rd-udh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}.rd-udh b{font-size:16px}.rd-udh span{font-size:12.5px;color:#4d7a9c}
+.rd-tys{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-height:460px;overflow:auto}
+.rd-ty .th{display:flex;gap:8px;align-items:baseline;margin:2px 0 6px}.rd-ty .th b{font-size:13px;color:#0a5f9f}.rd-ty .th small{font-size:11.5px;color:#7a8a96}
+.rd-s{display:flex;gap:6px;align-items:center;padding:5px 8px;border-radius:8px;margin-bottom:3px;background:#fff;border:1px solid #e8eef2;font-size:12px}.rd-s .nm{flex:1;min-width:0}.rd-s em{font-style:normal;font-size:10.5px;color:#8a96a0}
+.rd-s.g{background:#f1faf5;border-color:#cfeadb}.rd-s.w{background:#fff5ec;border-color:#f6d9bf}
+.rc{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap}.rc.n{background:#eef1f4;color:#8a96a0}.rc.g{background:#d8f1e4;color:#1f7a4d}.rc.w{background:#ffe3cc;color:#b85a12}
+@media(max-width:1000px){.rd-k{grid-template-columns:repeat(2,1fr)}.rd-tys{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -942,7 +974,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.18.0';
+const APP_VER='1.19.0';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -2283,7 +2315,7 @@ function rSetupBase(){
  
  if(!EXTERNAL){const sid=S.acad.sheetId;const stt=S.acad.sheetStatus;h+='<div class="card"><h2>내 구글 시트에 복사본 받기 <span class="chip c-learn">무료</span></h2><p class="sub" style="margin-top:-6px">매일 새벽 우리 학원 기록이 원장님 구글 드라이브의 시트에 저절로 복사돼요 프로그램을 그만 써도 기록이 원장님 드라이브에 남아요</p>'+(sid?'<div class="box '+(stt==='ok'?'good':'weak')+'"><b>'+(stt==='ok'?'연결됨 / 마지막 복사 '+esc(S.acad.sheetSyncedAt||'')+' / 보고 '+esc(S.acad.sheetRows||0)+'줄':stt==='share'?'시트를 열지 못했어요 공유 설정을 확인해 주세요':'연결했어요 곧 첫 복사를 해요')+'</b>'+(stt==='share'?'<div class="sub">시트 오른쪽 위 공유 버튼에서 ysjnhy@gmail.com 을 편집자로 추가해 주세요</div>':'')+'</div><div class="row"><a class="btn gray" href="'+esc(S.acad.sheetUrl||'#')+'" target="_blank">시트 열기</a><button class="btn" id="shNow">'+svg('send')+'지금 복사하기</button><button class="btn gray" id="shOff">연결 끊기</button></div>':'<div class="box plan" style="font-size:13.5px">연결하는 순서 (처음 한 번 3분)<br>1 구글 시트(sheets.new)를 열어 새 시트를 하나 만들어요 이름은 마음대로예요<br>2 시트 오른쪽 위 공유 버튼을 눌러 <b>ysjnhy@gmail.com</b> 을 편집자로 추가해요<br>3 시트 주소를 아래 칸에 붙여 넣고 연결을 눌러요</div><div class="row"><input id="shUrl" placeholder="구글 시트 주소를 붙여 넣어요" style="flex:1;min-width:220px"><button class="btn" id="shGo">연결하고 복사하기</button></div>')+'</div>'}
  h+='<div class="card"><h2>내 학원 서버로 옮기기 <span class="chip c-note">필요할 때만</span></h2>'+(EXTERNAL?'<div class="box good"><b>지금 내 학원 서버를 쓰고 있어요</b><div class="sub">서버 이름 '+esc(BACKEND.projectId)+'</div></div>':'<p class="sub" style="margin-top:-6px">지금은 지사 서버 안의 우리 학원 서랍에 저장돼요 내 학원 서버로 옮기고 싶을 때만 써요</p><details><summary>옮기는 순서 보기</summary><div class="box plan" style="font-size:13.5px">1 지사와 같이 내 학원 서버(Firebase)를 만들어요<br>2 서버에 아래 보안 규칙을 붙여 넣어요<br>3 서버 연결 값을 아래 칸에 붙여 넣고 원장님 비밀번호를 넣은 뒤 옮기기를 눌러요<br>4 다 옮기면 선생님들은 비밀번호를 한 번 새로 만들고 원장님이 승인해요</div><div class="row"><button class="btn gray sm" id="cpRules">보안 규칙 복사</button></div><div class="field"><label>서버 연결 값 (apiKey projectId appId 가 들어 있는 글)</label><textarea id="mvCfg" style="min-height:90px" placeholder="const firebaseConfig = { ... } 를 그대로 붙여 넣어도 돼요"></textarea></div><div class="field"><label>원장님 비밀번호</label><input id="mvPw" type="password"></div><button class="btn orange" id="mvGo">'+svg('send')+'내 학원 서버로 옮기기</button><div id="mvLog" class="sub" style="margin-top:8px"></div></details>')+'</div>';
- h+='<div class="card"><h2>기록 지키기</h2><div class="box good"><b>기록은 지워지지 않아요</b><div class="sub">선생님과 원장님 모두 보고를 지울 수 없게 막아 두었어요 연결이 끊겨도 기기에 먼저 저장했다가 다시 연결되면 올라가요</div></div><div class="row"><button class="btn gray" id="bkCsv">전체 기록 엑셀용 내려받기</button><button class="btn gray" id="bkJson">전체 백업 파일 내려받기</button>'+(S.students.length?'':'<button class="btn orange" id="demo">시연 자료 넣기</button>')+'</div></div>';
+ h+='<div class="card"><h2>기록 지키기</h2><div class="box good"><b>기록은 지워지지 않아요</b><div class="sub">선생님과 원장님 모두 보고를 지울 수 없게 막아 두었어요 연결이 끊겨도 기기에 먼저 저장했다가 다시 연결되면 올라가요</div></div><div class="row"><button class="btn gray" id="bkCsv">전체 기록 엑셀용 내려받기</button><button class="btn gray" id="bkJson">전체 백업 파일 내려받기</button>'+(S.students.length?'':'<button class="btn orange" id="demo">시연 자료 넣기</button>')+(S.students.length&&/[?&]seed=1/.test(location.search)?'<button class="btn orange" id="rdSeed">시연 학습 이력 넣기</button>':'')+'</div></div>';
  app().innerHTML=h;
  const A=app();
  A.querySelectorAll('[data-appr]').forEach(b=>b.onclick=async()=>{await updateDoc(dref('members',b.dataset.appr),{status:'approved'});toast('승인했어요');S.members.find(m=>m.uid===b.dataset.appr).status='approved';render()});
@@ -2320,7 +2352,7 @@ function rSetupBase(){
  const mvg=document.getElementById('mvGo');if(mvg)mvg.onclick=()=>moveToOwnVault();
  document.getElementById('bkCsv').onclick=async()=>{const all=(await getDocs(col('records'))).docs.map(d=>({id:d.id,...d.data()}));const rows=[['날짜','수강생','학년','선생님','구분','내용','영역','개념']];all.sort((a,b)=>a.date.localeCompare(b.date)).forEach(r=>(r.items||[]).forEach(i=>{const s=stu(r.studentId)||{};rows.push([r.date,s.name,s.grade,tch(r.teacherId)?.name,CATS[i.cat],i.text,(i.tags||[]).map(g=>g.area).join('/'),(i.tags||[]).map(g=>g.concept).join('/')])}));dl('보고 기록 '+today()+'.csv','\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
  document.getElementById('bkJson').onclick=async()=>{const out={academy:S.acad.name,at:new Date().toISOString()};for(const n of ['teachers','students','records','orders','notes','dayNotes']){out[n]=(await getDocs(col(n))).docs.map(d=>({id:d.id,...d.data()}))}dl('먼저봄 백업 '+today()+'.json',JSON.stringify(out),'application/json')};
- const dm=document.getElementById('demo');if(dm)dm.onclick=seedDemo;
+ const dm=document.getElementById('demo');if(dm)dm.onclick=seedDemo;const rsd=document.getElementById('rdSeed');if(rsd)rsd.onclick=rdSeedHistory;
 }
 
 
@@ -4247,8 +4279,8 @@ function mpBuild(){
  const cc={};const kw={};
  recs.forEach(r=>(r.items||[]).forEach(i=>{if(i.cat!=='weak')return;kw[r.studentId]=(kw[r.studentId]||0)+1;(i.tags||[]).forEach(g=>{const c=cc[g.concept]=cc[g.concept]||{c:g.concept,area:g.area,kids:{},n:0};c.n++;c.kids[r.studentId]=(c.kids[r.studentId]||0)+1})}));
  const tops=Object.values(cc).filter(c=>Object.keys(c.kids).length>=2).sort((a,b)=>Object.keys(b.kids).length-Object.keys(a.kids).length).slice(0,8);
- tl.forEach((t,i)=>{const a=i/Math.max(1,tl.length)*6.283;add({id:'t:'+t.id,k:'t',ref:t.id,label:vcNm(t),r:17,c:'#4aa5e0',x:Math.cos(a)*120,y:Math.sin(a)*120})});
- tops.forEach((c,i)=>{const a=i/tops.length*6.283;add({id:'c:'+c.c,k:'c',ref:c.c,label:c.c,area:c.area,r:Math.min(15,6+Object.keys(c.kids).length*0.55),c:'#a78bfa',x:Math.cos(a)*240,y:Math.sin(a)*240,cc:c})});
+ tl.forEach((t,i)=>{const a=i/Math.max(1,tl.length)*6.283;add({id:'t:'+t.id,k:'t',ref:t.id,label:vcNm(t),r:17,c:'#0089db',x:Math.cos(a)*120,y:Math.sin(a)*120})});
+ tops.forEach((c,i)=>{const a=i/tops.length*6.283;add({id:'c:'+c.c,k:'c',ref:c.c,label:c.c,area:c.area,r:Math.min(15,6+Object.keys(c.kids).length*0.55),c:'#7c6cf0',x:Math.cos(a)*240,y:Math.sin(a)*240,cc:c})});
  kids.forEach(s=>{const x=rmap[s.id];const lv=x?x.lv:'안정';const w=kw[s.id]||0;const ti=tl.findIndex(t=>t.id===s.teacherId);const a=(ti<0?0:ti)/Math.max(1,tl.length)*6.283;
   add({id:'s:'+s.id,k:'s',ref:s.id,label:s.name,lv,w,r:3.6+Math.min(6,w)*0.7,c:vcStageCl(lv),x:Math.cos(a)*170+(Math.random()-.5)*90,y:Math.sin(a)*170+(Math.random()-.5)*90,s,why:x?x.why:[]});
   if(idx['t:'+s.teacherId]!=null)links.push({a:idx['s:'+s.id],b:idx['t:'+s.teacherId],len:88,w:1,t:'st'});
@@ -4279,15 +4311,15 @@ function mpStep(){
 }
 function mpDraw(){
  const cv=document.getElementById('mpCv');if(!cv)return;const ctx=cv.getContext('2d');const dpr=cv.width/MP.W;ctx.setTransform(dpr,0,0,dpr,0,0);
- const W=MP.W,H=MP.H;const g=ctx.createRadialGradient(W/2,H/2,20,W/2,H/2,Math.max(W,H)*.7);g.addColorStop(0,'#14305a');g.addColorStop(1,'#08121f');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const W=MP.W,H=MP.H;const g=ctx.createRadialGradient(W/2,H/2,20,W/2,H/2,Math.max(W,H)*.7);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#cfe6f7');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  ctx.save();ctx.translate(W/2,H/2);
  const focus=MP.sel||MP.hover;const hi=focus?mpNb(focus):null;const fs=mpFilterSet();
  const dim=n=>(fs&&!fs.has(n.id))||(hi&&!hi.has(n.id));
- MP.links.forEach(l=>{const a=MP.nodes[l.a],b=MP.nodes[l.b];const d=dim(a)||dim(b);const on=hi&&hi.has(a.id)&&hi.has(b.id);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=on?'rgba(170,220,255,.8)':d?'rgba(120,160,210,.05)':(l.t==='sc'?'rgba(167,139,250,.35)':'rgba(120,170,230,.2)');ctx.lineWidth=on?1.8:(l.t==='sc'?0.6+l.w*.4:0.7);ctx.stroke()});
+ MP.links.forEach(l=>{const a=MP.nodes[l.a],b=MP.nodes[l.b];const d=dim(a)||dim(b);const on=hi&&hi.has(a.id)&&hi.has(b.id);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=on?'rgba(0,120,200,.8)':d?'rgba(0,100,180,.05)':(l.t==='sc'?'rgba(124,108,240,.38)':'rgba(0,120,200,.2)');ctx.lineWidth=on?1.8:(l.t==='sc'?0.6+l.w*.4:0.7);ctx.stroke()});
  const order=[...MP.nodes].sort((a,b)=>({s:0,c:1,t:2})[a.k]-({s:0,c:1,t:2})[b.k]);
- order.forEach(n=>{const d=dim(n);ctx.globalAlpha=d?0.16:1;ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,6.283);ctx.shadowColor=n.c;ctx.shadowBlur=d?0:(n.k==='s'?8+n.w*2:18);ctx.fillStyle=n.c;ctx.fill();ctx.shadowBlur=0;if(n===MP.sel){ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.stroke()}
+ order.forEach(n=>{const d=dim(n);ctx.globalAlpha=d?0.16:1;ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,6.283);ctx.shadowColor='rgba(10,70,130,.35)';ctx.shadowBlur=d?0:(n.k==='s'?3:10);ctx.fillStyle=n.c;ctx.fill();ctx.shadowBlur=0;if(n===MP.sel){ctx.lineWidth=2.5;ctx.strokeStyle='#0b2f5b';ctx.stroke()}
   const showL=n.k!=='s'||n===MP.sel||n===MP.hover||(hi&&hi.has(n.id)&&focus&&focus.k!=='s')||(!focus&&(n.w>=4||STGI[n.lv]>=3));
-  if(showL&&!d){ctx.fillStyle='rgba(255,255,255,.95)';ctx.font=(n.k==='t'?'700 13px':n.k==='c'?'600 12px':'600 11px')+' system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(n.label,n.x,n.y+n.r+13)}
+  if(showL&&!d){ctx.font=(n.k==='t'?'700 13px':n.k==='c'?'600 12px':'600 11px')+' system-ui,sans-serif';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=3.5;ctx.strokeStyle='rgba(255,255,255,.92)';ctx.strokeText(n.label,n.x,n.y+n.r+13);ctx.fillStyle='#0b2f5b';ctx.fillText(n.label,n.x,n.y+n.r+13)}
   ctx.globalAlpha=1});
  ctx.restore();
 }
@@ -4296,10 +4328,10 @@ function mpPos(e){const cv=document.getElementById('mpCv');const r=cv.getBoundin
 function mpHit(p){let best=null,bd=1e9;MP.nodes.forEach(n=>{const d=Math.hypot(n.x-p.x,n.y-p.y);if(d<=n.r+5&&d<bd){best=n;bd=d}});return best}
 function mpPanel(){
  const box=document.getElementById('mpSel');if(!box)return;const n=MP.sel;
- if(!n){box.innerHTML='<div class="mp-hint">점을 누르면 이 점이 무엇과 이어져 있는지 읽어 드려요</div>';return}
+ if(!n){box.innerHTML='<div class="mp-hint">점을 누르면 이 점이 무엇과 이어져 있는지 읽어 드려요</div>';mpRoad('');return}
  let h='';
  if(n.k==='s'){const s=n.s;const cs=MP.links.filter(l=>MP.nodes[l.a]===n&&MP.nodes[l.b].k==='c').map(l=>MP.nodes[l.b].label);
-  h='<div class="mp-sh"><i style="background:'+n.c+'"></i><b>'+esc(s.name)+'</b><span>'+esc(s.grade||'')+' / '+n.lv+'</span></div><p>담당 '+esc(vcNm(tch(s.teacherId)||{name:''}))+' 선생님</p><p>'+(n.why[0]?esc(n.why[0][1]):'특별한 신호가 없어요')+'</p><p>걸려 있는 개념 '+(cs.length?esc(cs.join(' ')):'없어요')+'</p><div class="mp-bt"><button class="btn sm" id="mpOpenKid">아이 기록 열기</button><button class="btn gray sm" id="mpOrd">지시 보내기</button></div>'}
+  h='<div class="mp-sh"><i style="background:'+n.c+'"></i><b>'+esc(s.name)+'</b><span>'+esc(s.grade||'')+' / '+n.lv+'</span></div>'+(isSolo()?'':'<p>담당 '+esc(vcNm(tch(s.teacherId)||{name:''}))+' 선생님</p>')+'<p>'+(n.why[0]?esc(n.why[0][1]):'특별한 신호가 없어요')+'</p><p>걸려 있는 개념 '+(cs.length?esc(cs.join(' ')):'없어요')+'</p><div class="mp-bt"><button class="btn sm" id="mpOpenKid">아이 기록 열기</button>'+(isSolo()?'':'<button class="btn gray sm" id="mpOrd">지시 보내기</button>')+'</div>'}
  else if(n.k==='t'){const ks=n.ref?kidsOf(n.ref):[];const care=ks.filter(k=>{const x=MP.nodes.find(m=>m.id==='s:'+k.id);return x&&STGI[x.lv]>=2}).length;
   h='<div class="mp-sh"><i style="background:'+n.c+'"></i><b>'+esc(n.label)+(n.ref==='owner'?'':' 선생님')+'</b></div><p>담당 아이 '+ks.length+'명 / 점검 단계 이상 '+care+'명</p><div class="mp-bt"><button class="btn sm" id="mpTeam">선생님과 반에서 보기</button></div>'}
  else{const c=n.cc;const names=Object.keys(c.kids).map(id=>(stu(id)||{}).name).filter(Boolean);const tids=[...new Set(Object.keys(c.kids).map(id=>(stu(id)||{}).teacherId))];
@@ -4310,18 +4342,19 @@ function mpPanel(){
  if(g('mpOrd'))g('mpOrd').onclick=()=>openOrder(n.ref,'');
  if(g('mpTeam'))g('mpTeam').onclick=()=>{V.view='team';render();window.scrollTo(0,0)};
  if(g('mpVice'))g('mpVice').onclick=()=>{VC.tab='day';V.view='vice';render();window.scrollTo(0,0)};
+ mpRoad(n.k==='s'?n.ref:'');
 }
 function mpSelect(id){const n=MP.nodes.find(x=>x.id===id);MP.sel=n||null;mpPanel()}
-function mpSize(){const w=document.getElementById('mpWrap');const cv=document.getElementById('mpCv');if(!w||!cv)return;const W=Math.max(320,w.clientWidth),H=Math.max(420,Math.min(680,Math.round(W*.62)));const dpr=Math.min(2,window.devicePixelRatio||1);MP.W=W;MP.H=H;cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px'}
+function mpSize(){const w=document.getElementById('mpWrap');const cv=document.getElementById('mpCv');if(!w||!cv)return;const W=Math.max(320,w.clientWidth),H=Math.max(480,Math.min(820,Math.round(W*.66)));const dpr=Math.min(2,window.devicePixelRatio||1);MP.W=W;MP.H=H;cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px'}
 function rMap(){
  document.getElementById('topRight').innerHTML='';
  const d=mpBuild();MP.nodes=d.nodes;MP.links=d.links;MP.ins=d.ins;MP.sel=null;MP.hover=null;MP.alpha=1;MP.t=0;
  const tl=isSolo()?[]:S.teachers.filter(t=>!t.archived&&kidsOf(t.id).length);
- app().innerHTML='<div class="mp"><div class="mp-main"><div class="mp-cv" id="mpWrap"><canvas id="mpCv"></canvas><div class="mp-tip" id="mpTip"></div>'+
-  '<div class="mp-lg"><span><i style="background:#4aa5e0"></i>'+(isSolo()?'나':'선생님')+'</span><span><i style="background:#a78bfa"></i>막힌 개념</span><span><i style="background:#2e9e5b"></i>안정</span><span><i style="background:#2f7fd6"></i>관심</span><span><i style="background:#e8b00f"></i>점검</span><span><i style="background:#f07a1a"></i>집중</span><span><i style="background:#d4202a"></i>위험</span></div>'+
-  '<div class="mp-ctl"><select id="mpT"><option value="">모든 반</option>'+tl.map(t=>'<option value="'+t.id+'" '+(MP.teacher===t.id?'selected':'')+'>'+esc(vcNm(t))+' 반만 보기</option>').join('')+'</select><button id="mpPause">'+(MP.pause?'다시 움직이기':'움직임 멈추기')+'</button></div></div>'+
+ app().innerHTML='<div class="mp"><div class="mp-main"><div class="mp-what"><b>이 지도는 무엇인가요</b>'+(isSolo()?'나와':'선생님과')+' 아이와 막힌 개념이 최근 4주 기록으로 어떻게 이어졌는지 한눈에 보는 지도예요 아이를 누르거나 이름으로 찾으면 아래에 그 아이의 학습 로드맵이 열려요</div><div class="mp-cv" id="mpWrap"><canvas id="mpCv"></canvas><div class="mp-tip" id="mpTip"></div>'+
+  '<div class="mp-lg"><span><i style="background:#0089db"></i>'+(isSolo()?'나':'선생님')+'</span><span><i style="background:#7c6cf0"></i>막힌 개념</span><span><i style="background:#2e9e5b"></i>안정</span><span><i style="background:#2f7fd6"></i>관심</span><span><i style="background:#e8b00f"></i>점검</span><span><i style="background:#f07a1a"></i>집중</span><span><i style="background:#d4202a"></i>위험</span></div>'+
+  '<div class="mp-ctl"><input id="mpFind" list="mpDl" placeholder="아이 이름으로 찾기" autocomplete="off"><datalist id="mpDl">'+d.nodes.filter(n=>n.k==='s').map(n=>'<option value="'+esc(n.label)+'">').join('')+'</datalist><select id="mpT"><option value="">모든 반</option>'+tl.map(t=>'<option value="'+t.id+'" '+(MP.teacher===t.id?'selected':'')+'>'+esc(vcNm(t))+' 반만 보기</option>').join('')+'</select><button id="mpPause">'+(MP.pause?'다시 움직이기':'움직임 멈추기')+'</button></div></div>'+
   '<p class="mp-note">최근 4주 기록으로 그린 지도예요 점이 클수록 막힘 기록이 많고 선은 기록으로 이어진 관계예요 읽은 내용은 규칙으로 만든 추정이에요</p></div>'+
-  '<aside class="mp-side"><div class="mp-box"><h3>연결에서 읽은 것</h3>'+(d.ins.length?d.ins.map((x,i)=>'<div class="mp-in" data-mi="'+esc(x.id)+'"><span class="ix">'+(i+1)+'</span><div><b>'+esc(x.t)+'</b><p>'+esc(x.w)+'</p><em>'+esc(x.a)+'</em></div></div>').join(''):'<div class="mp-hint">아직 읽을 만큼 기록이 쌓이지 않았어요</div>')+'</div><div class="mp-box" id="mpSel"></div><button class="btn gray sm" id="mpHide">이 메뉴 숨기기</button></aside></div>';
+  '<aside class="mp-side"><div class="mp-box"><h3>연결에서 읽은 것</h3>'+(d.ins.length?d.ins.map((x,i)=>'<div class="mp-in" data-mi="'+esc(x.id)+'"><span class="ix">'+(i+1)+'</span><div><b>'+esc(x.t)+'</b><p>'+esc(x.w)+'</p><em>'+esc(x.a)+'</em></div></div>').join(''):'<div class="mp-hint">아직 읽을 만큼 기록이 쌓이지 않았어요</div>')+'</div><div class="mp-box" id="mpSel"></div><button class="btn gray sm" id="mpHide">이 메뉴 숨기기</button></aside></div><div id="mpRoad"></div>';
  mpSize();mpSeed();mpPanel();
  const cv=document.getElementById('mpCv'),tip=document.getElementById('mpTip');
  cv.onmousemove=e=>{const p=mpPos(e);if(MP.drag){MP.drag.x=p.x;MP.drag.y=p.y;MP.drag.vx=MP.drag.vy=0;MP.alpha=Math.max(MP.alpha,.5);return}const n=mpHit(p);MP.hover=n;cv.style.cursor=n?'pointer':'default';if(n){tip.style.display='block';tip.textContent=n.k==='s'?n.label+' '+n.lv:n.label;const r=cv.getBoundingClientRect();tip.style.left=(e.clientX-r.left+12)+'px';tip.style.top=(e.clientY-r.top+12)+'px'}else tip.style.display='none'};
@@ -4331,6 +4364,7 @@ function rMap(){
  cv.ontouchstart=e=>{const t=e.touches[0];const n=mpHit(mpPos(t));if(n){MP.sel=n;mpPanel();e.preventDefault()}};
  app().querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>mpSelect(b.dataset.mi));
  document.getElementById('mpT').onchange=e=>{MP.teacher=e.target.value;MP.alpha=Math.max(MP.alpha,.6)};
+ {const f=document.getElementById('mpFind');if(f)f.onchange=()=>{const v=f.value.trim();const n=MP.nodes.find(x=>x.k==='s'&&x.label===v);if(n){MP.sel=n;mpPanel()}else if(v)toast('그 이름의 아이를 찾지 못했어요')}}
  document.getElementById('mpPause').onclick=e=>{MP.pause=!MP.pause;e.target.textContent=MP.pause?'다시 움직이기':'움직임 멈추기'};
  document.getElementById('mpHide').onclick=()=>{if(!confirm('연결 지도 메뉴를 숨길까요\n부원장 화면 위쪽의 연결 지도 다시 보이기 버튼으로 언제든 되돌릴 수 있어요'))return;localStorage.setItem('cs_map_off','1');V.view='today';render();toast(isSolo()?'연결 지도를 숨겼어요 하루 정리 화면에서 다시 켤 수 있어요':'연결 지도를 숨겼어요 부원장 화면에서 다시 켤 수 있어요')};
  window.onresize=()=>{mpSize()};
@@ -4558,6 +4592,104 @@ document.addEventListener('click',e=>{
 });
 // 시연 링크 (?demo=solo) 혼자 운영 시연 계정 로그인 칸을 채워 둔다
 (function(){try{if(new URLSearchParams(location.search).get('demo')!=='solo')return;let n=0,clicked=false;const t=setInterval(()=>{n++;const em=document.getElementById('oEm');if(em){if(!em.value){em.value='solo';const pw=document.getElementById('oPw');if(pw)pw.value='solo'}clearInterval(t);return}const go=document.getElementById('gO');if(go&&!clicked){clicked=true;go.click()}if(n>60)clearInterval(t)},300)}catch(e){}})();
+// ===== 학습 로드맵 (아이를 고르면 본사 단원 유형 4201개 중 학습한 유형과 성취를 보여 준다) =====
+// 근거는 본사 신호등 유형 자료(signal.json 초1~중3 단원 111개 유형 4201개)와 아이별 보고의 단원과 유형 표시
+const RD={unit:'',sid:''};
+const rdTerm=t=>t==='t1'?'1학기':t==='t2'?'2학기':'';
+const rdGr=g=>(g[0]==='e'?'초':'중')+g[1];
+const rdOrder=()=>{const o={e1:0,e2:1,e3:2,e4:3,e5:4,e6:5,m1:6,m2:7,m3:8};return (SIG||[]).map((u,i)=>({u,i})).sort((a,b)=>(o[a.u.g]-o[b.u.g])||(a.i-b.i)).map(x=>x.u)};
+function rdTotals(){if(RD.tot||!SIG)return;RD.tot={};RD.nstd=0;SIG.forEach(u=>{let n=0;u.ty.forEach(t=>{n+=t.s.length});RD.tot[u.c]=n;RD.nstd+=n})}
+// 아이 한 명의 근거를 모은다
+function rdEvid(sid){
+ const codes={},units={};
+ S.records.filter(r=>r.studentId===sid).forEach(r=>{const m=r.meta||{};
+  (m.sig||[]).forEach(x=>{const c=codes[x.code]=codes[x.code]||{good:[],weak:[]};(x.k==='good'?c.good:c.weak).push(r.date)});
+  if(m.unit){const u=units[m.unit]=units[m.unit]||{n:0,first:r.date,last:r.date};u.n++;if(r.date<u.first)u.first=r.date;if(r.date>u.last)u.last=r.date}});
+ return {codes,units};
+}
+function rdUnitStat(u,ev){
+ let learned=0,good=0,weak=0,drill=0;
+ u.ty.forEach(t=>t.s.forEach(s=>{const c=ev.codes[s[0]];if(!c)return;learned++;const g=c.good.length,w=c.weak.length;if(g>=w&&g>0)good++;else{weak++;if(w>=3)drill++}}));
+ const recN=(ev.units[u.c]||{}).n||0;
+ const st=learned?(weak>=2||drill>0?'warn':'ok'):recN?'seen':'none';
+ return {learned,good,weak,drill,recN,st,total:RD.tot[u.c]||0};
+}
+function rdCur(sid,ev){
+ const r=S.records.filter(x=>x.studentId===sid&&x.meta&&x.meta.unit).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ const s=stu(sid)||{};
+ if(s.unit&&SIG.some(u=>u.c===s.unit))return {c:s.unit,how:'기록'};
+ if(r&&SIG.some(u=>u.c===r.meta.unit))return {c:r.meta.unit,how:'기록'};
+ const txt=S.records.filter(x=>x.studentId===sid).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6).map(x=>(x.items||[]).map(i=>i.text).join(' ')).join(' ');
+ const g=guessUnit(s.grade,txt);return g?{c:g,how:'추정'}:{c:'',how:''};
+}
+function rdMonthsSince(d){if(!d)return '';const n=Math.max(0,Math.round((new Date(today())-new Date(d))/864e5/30.4));return n<1?'한 달이 안 됐어요':n+'개월';}
+function rdHtml(sid){
+ if(!SIG)return '<div class="rd"><div class="vp-none">본사 단원 자료를 불러오는 중이에요</div></div>';
+ rdTotals();const s=stu(sid);if(!s)return '';const ev=rdEvid(sid);const ord=rdOrder();const cur=rdCur(sid,ev);
+ const stats={};ord.forEach(u=>{stats[u.c]=rdUnitStat(u,ev)});
+ let nL=0,nG=0,nW=0,nU=0;ord.forEach(u=>{const t=stats[u.c];nL+=t.learned;nG+=t.good;nW+=t.weak;if(t.learned||t.recN)nU++});
+ const cu=ord.find(u=>u.c===cur.c);
+ if(!RD.unit||RD.sid!==sid){RD.sid=sid;RD.unit=cu?cu.c:((ord.find(u=>stats[u.c].learned)||{}).c||'')}
+ const lv=(MP.nodes.find(n=>n.id==='s:'+sid)||{}).lv||'';
+ const head='<div class="rd-h"><div><b>'+esc(s.name)+'</b> <span class="sub">'+esc(s.grade||'')+(lv?' / 신호 '+lv:'')+'</span><div class="sub">'+(s.enrolledAt?'등록 '+md(s.enrolledAt)+' 부터 '+rdMonthsSince(s.enrolledAt)+' 지났어요':'등록일 정보가 없어요')+'</div></div><div class="rd-pos">'+(cu?'<small>지금 위치 ('+cur.how+')</small><b>'+rdGr(cu.g)+' '+(rdTerm(cu.t)?rdTerm(cu.t)+' ':'')+esc(nmz(cu.n))+'</b>':'<small>지금 위치</small><b>아직 알 수 없어요</b><em>보고에 단원이 쌓이면 표시돼요</em>')+'</div><div class="mp-bt"><button class="btn gray sm" id="rdOpen">아이 기록 열기</button></div></div>';
+ const kp='<div class="rd-k"><div><small>학습한 유형</small><b>'+nL+'개</b><em>전체 '+RD.nstd+'개 중 '+(RD.nstd?(nL/RD.nstd*100).toFixed(1):0)+'%</em></div><div class="g"><small>성취</small><b>'+nG+'개</b><em>잘 해낸 유형</em></div><div class="w"><small>연습 필요</small><b>'+nW+'개</b><em>다시 볼 유형</em></div><div><small>지나온 단원</small><b>'+nU+'개</b><em>전체 '+ord.length+'개 중</em></div></div>';
+ const cols=['e1','e2','e3','e4','e5','e6','m1','m2','m3'].map(g=>{const us=ord.filter(u=>u.g===g);let lastT='';const cells=us.map(u=>{const t=stats[u.c];const pct=t.learned&&t.total?Math.max(10,Math.round(t.learned/t.total*100)):(t.recN?8:0);const tl=(u.t!==lastT&&rdTerm(u.t))?'<div class="rd-t">'+rdTerm(u.t)+'</div>':'';lastT=u.t;
+   return tl+'<button class="rd-u '+t.st+(u.c===cur.c?' cur':'')+(u.c===RD.unit?' sel':'')+'" data-ru="'+u.c+'" style="--p:'+pct+'%" title="'+esc(nmz(u.n))+(t.learned?' / 학습한 유형 '+t.learned+'개 성취 '+t.good+' 연습 '+t.weak:'')+'"><span>'+esc(nmz(u.n))+'</span>'+(u.c===cur.c?'<i>지금</i>':'')+'</button>'}).join('');
+  return '<div class="rd-c"><div class="rd-ch'+(s.grade===rdGr(g)?' me':'')+'">'+rdGr(g)+'</div>'+cells+'</div>'}).join('');
+ const note=nL?'':'<div class="vp-note" style="margin:0 0 10px">아직 이 아이의 보고에 유형 표시가 없어요 선생님이 보고에서 신호등 유형을 고르면 이 지도에 채워져요</div>';
+ return '<section class="vp-page rd">'+'<div class="vp-ph"><span class="vp-pn">로드맵</span><div><b>이 아이의 학습 로드맵</b><small>본사 교재 단원 순서 위에서 지나온 곳과 지금 위치를 봐요 (초1 부터 중3 까지)</small></div></div>'+head+kp+note+
+  '<div class="rd-lg"><span><i class="none"></i>아직 안 함</span><span><i class="ok"></i>학습함 (성취 중심)</span><span><i class="warn"></i>연습 필요가 있음</span><span><i class="seen"></i>단원만 기록됨</span><span><i class="cur"></i>지금 위치</span></div>'+
+  '<div class="rd-g">'+cols+'</div><div id="rdUnit"></div><p class="vp-note">칸 안의 파란 막대는 그 단원의 유형 중 학습한 비율이에요 지금 위치는 기록에서 읽고 기록이 없으면 보고 글에서 추정해요 (추정은 표시)</p></section>';
+}
+function rdUnitHtml(sid){
+ const u=SIG.find(x=>x.c===RD.unit);if(!u)return '';const ev=rdEvid(sid);const t=rdUnitStat(u,ev);
+ const ty=u.ty.map(g=>{let l=0;const rows=g.s.map(s=>{const c=ev.codes[s[0]];let chip='<span class="rc n">아직 안 함</span>',cl='';if(c){const gd=c.good.length,w=c.weak.length;if(gd>=w&&gd>0){chip='<span class="rc g">성취 '+gd+'번</span>';cl='g'}else{chip='<span class="rc w">연습 필요 '+w+'번'+(w>=3?' (드릴)':'')+'</span>';cl='w'}l++}
+   return '<div class="rd-s '+cl+'"><span class="nm">'+esc(nmz(s[1]))+'</span>'+(s[3]?'<em>'+esc(s[3])+'</em>':'')+chip+'</div>'}).join('');
+  return '<div class="rd-ty"><div class="th"><b>'+esc(nmz(g.n))+'</b><small>'+l+' / '+g.s.length+'개 학습</small></div>'+rows+'</div>'}).join('');
+ return '<div class="rd-ud"><div class="rd-udh"><b>'+rdGr(u.g)+' '+(rdTerm(u.t)?rdTerm(u.t)+' ':'')+esc(nmz(u.n))+'</b><span>유형 '+t.total+'개 중 학습 '+t.learned+'개 / 성취 '+t.good+'개 / 연습 필요 '+t.weak+'개</span></div><div class="rd-tys">'+ty+'</div></div>';
+}
+async function mpRoad(sid){
+ const box=document.getElementById('mpRoad');if(!box)return;
+ if(!sid){box.innerHTML='<div class="rd-hint"><b>아이 한 명을 고르면</b> 초1부터 중3까지 단원 로드맵에서 그 아이가 지나온 곳과 지금 위치 그리고 학습한 유형의 성취가 아래에 열려요</div>';return}
+ box.innerHTML='<div class="rd-hint">'+esc((stu(sid)||{}).name||'')+' 학습 기록을 모으는 중이에요</div>';
+ try{await loadKid(sid)}catch(e){}
+ if(!MP.sel||MP.sel.ref!==sid)return;
+ if(!SIG){await loadSig()}
+ box.innerHTML=rdHtml(sid);rdBind(sid);
+}
+function rdBind(sid){
+ const box=document.getElementById('mpRoad');if(!box)return;
+ const ud=document.getElementById('rdUnit');if(ud)ud.innerHTML=rdUnitHtml(sid);
+ box.querySelectorAll('[data-ru]').forEach(b=>b.onclick=()=>{RD.unit=b.dataset.ru;box.querySelectorAll('.rd-u').forEach(x=>x.classList.toggle('sel',x===b));const d=document.getElementById('rdUnit');if(d){d.innerHTML=rdUnitHtml(sid);d.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+ const o=document.getElementById('rdOpen');if(o)o.onclick=()=>{V.view='kids';V.kid=sid;render();window.scrollTo(0,0)};
+}
+// 시연용 학습 이력 (주소에 ?seed=1 이 있을 때만 설정 화면에 버튼이 보인다 30일 이전 날짜로만 넣어 오늘 분석은 건드리지 않는다)
+async function rdSeedHistory(){
+ if(!SIG)await loadSig();if(!SIG){toast('본사 단원 자료를 못 불러왔어요');return}
+ if(!confirm('시연용 학습 이력을 아이들에게 넣을까요 (30일 이전 날짜로 들어가요)'))return;
+ toast('학습 이력을 넣는 중이에요 잠시만요');
+ const ORD=rdOrder();let r=77;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
+ let b=writeBatch(db),ops=0;const flush=async()=>{if(ops){await b.commit();b=writeBatch(db);ops=0}};const bump=async()=>{ops++;if(ops>=400)await flush()};
+ const fix=d=>{let x=d;while(!isWk(x))x=addDays(x,-1);return x};
+ let nr=0;
+ for(const s of S.students.filter(s=>s.active!==false)){
+  const gc=gcode(s.grade);if(!gc)continue;const gi=ORD.findIndex(u=>u.g===gc);const gl=ORD.filter(u=>u.g===gc).length;if(gi<0)continue;
+  const curI=gi+Math.min(gl-1,Math.floor(gl*(.45+rnd()*.4)));
+  const enr=s.enrolledAt?Math.max(60,Math.round((new Date(today())-new Date(s.enrolledAt))/864e5)):200;
+  const pace=22+rnd()*24;const nU=Math.min(curI+1,Math.max(2,Math.floor(enr/pace)+1),14);const skill=.4+rnd()*.5;
+  for(let j=0;j<nU;j++){const u=ORD[curI-j];const base=Math.round(32+j*pace);
+   const sig=[];const used=new Set();const want=2+Math.floor(rnd()*4);let guard=0;
+   while(sig.length<want&&guard++<30){const g=u.ty[Math.floor(rnd()*u.ty.length)];if(!g.s.length)continue;const st=g.s[Math.floor(rnd()*g.s.length)];if(used.has(st[0]))continue;used.add(st[0]);sig.push({code:st[0],name:nmz(st[1]),type:nmz(g.n),unit:nmz(u.n),k:rnd()<skill?'good':'weak'})}
+   const parts=[sig.slice(0,Math.ceil(sig.length/2)),sig.slice(Math.ceil(sig.length/2))].filter(p=>p.length);
+   parts.forEach((p,pi)=>{const date=fix(addDays(today(),-(base+pi*6+Math.floor(rnd()*3))));
+    const items=[{cat:'learn',text:nmz(u.n)+' 수업'}].concat(p.map(x=>({cat:x.k==='good'?'good':'weak',text:x.name})));
+    const raw=items.map(i=>i.text).join(' ');const meta={...autoMeta(items,raw),unit:u.c,sig:p};
+    b.set(dref('records',rid()),{date,studentId:s.id,teacherId:s.teacherId||'owner',items,raw,meta,createdAt:serverTimestamp(),demo:true});nr++;ops++});
+   if(ops>=400)await flush()}
+  b.update(dref('students',s.id),{unit:ORD[curI].c});await bump();
+ }
+ await flush();toast('학습 이력을 넣었어요 ('+nr+'건)');setTimeout(()=>location.reload(),1200);
+}
 // ===== 본사 시연판 브랜드: 스마트해법수학 BI 와 마스코트 글로리 (본사 글로리 2.0 그림) =====
 const GL_POSES=['wave','wink','curious','wow','happy','heart','cheer','pencil','book','walk','tablet','paw'];
 const GL_COMMON=[{t:'스마트해법수학과 함께해요',p:'paw'},{t:'아이를 먼저 아는 하루 만들어요',p:'wink'},{t:'기록은 제가 같이 챙길게요',p:'pencil'}];
