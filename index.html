@@ -950,10 +950,11 @@ aside.side{width:296px}
 .rd-udh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}.rd-udh b{font-size:16px}.rd-udh span{font-size:12.5px;color:#4d7a9c}
 .rd-tys{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-height:460px;overflow:auto}
 .rd-ty .th{display:flex;gap:8px;align-items:baseline;margin:2px 0 6px}.rd-ty .th b{font-size:13px;color:#0a5f9f}.rd-ty .th small{font-size:11.5px;color:#7a8a96}
-.rd-s{display:flex;gap:6px;align-items:center;padding:5px 8px;border-radius:8px;margin-bottom:3px;background:#fff;border:1px solid #e8eef2;font-size:12px}.rd-s .nm{flex:1;min-width:0}.rd-s em{font-style:normal;font-size:10.5px;color:#8a96a0}
-.rd-s.g{background:#f1faf5;border-color:#cfeadb}.rd-s.w{background:#fff5ec;border-color:#f6d9bf}
-.rc{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap}.rc.n{background:#eef1f4;color:#8a96a0}.rc.g{background:#d8f1e4;color:#1f7a4d}.rc.w{background:#ffe3cc;color:#b85a12}
+.rdx-row{display:flex;gap:6px;align-items:center;padding:5px 8px;border-radius:8px;margin-bottom:3px;background:#fff;border:1px solid #e8eef2;font-size:12px}.rdx-row .nm{flex:1;min-width:0}.rdx-row em{font-style:normal;font-size:10.5px;color:#8a96a0}
+.rdx-row.g{background:#f1faf5;border-color:#cfeadb}.rdx-row.w{background:#fff5ec;border-color:#f6d9bf}
+.rdx-chip{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap}.rdx-chip.n{background:#eef1f4;color:#8a96a0}.rdx-chip.g{background:#d8f1e4;color:#1f7a4d}.rdx-chip.w{background:#ffe3cc;color:#b85a12}
 @media(max-width:1000px){.rd-k{grid-template-columns:repeat(2,1fr)}.rd-tys{grid-template-columns:1fr}}
+.rd .vp-pn{display:none}
 </style>
 </head>
 <body>
@@ -974,7 +975,7 @@ import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,
 // ===== 연결 설정 =====
 const FB={"apiKey":"AIzaSyCj9fotmzcNkDGNWCfh_GGnLbTIXcmztpQ","authDomain":"consult-assistant-55058.firebaseapp.com","projectId":"consult-assistant-55058","storageBucket":"consult-assistant-55058.firebasestorage.app","messagingSenderId":"112426263467","appId":"1:112426263467:web:8e100761f22300194d28ee"};
 const ADMIN_EMAIL='ysjnhy@gmail.com';
-const APP_VER='1.19.0';
+const APP_VER='1.19.1';
 const LEVELS=['기초','보통','심화'];
 let INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -4643,8 +4644,8 @@ function rdHtml(sid){
 }
 function rdUnitHtml(sid){
  const u=SIG.find(x=>x.c===RD.unit);if(!u)return '';const ev=rdEvid(sid);const t=rdUnitStat(u,ev);
- const ty=u.ty.map(g=>{let l=0;const rows=g.s.map(s=>{const c=ev.codes[s[0]];let chip='<span class="rc n">아직 안 함</span>',cl='';if(c){const gd=c.good.length,w=c.weak.length;if(gd>=w&&gd>0){chip='<span class="rc g">성취 '+gd+'번</span>';cl='g'}else{chip='<span class="rc w">연습 필요 '+w+'번'+(w>=3?' (드릴)':'')+'</span>';cl='w'}l++}
-   return '<div class="rd-s '+cl+'"><span class="nm">'+esc(nmz(s[1]))+'</span>'+(s[3]?'<em>'+esc(s[3])+'</em>':'')+chip+'</div>'}).join('');
+ const ty=u.ty.map(g=>{let l=0;const rows=g.s.map(s=>{const c=ev.codes[s[0]];let chip='<span class="rdx-chip n">아직 안 함</span>',cl='';if(c){const gd=c.good.length,w=c.weak.length;if(gd>=w&&gd>0){chip='<span class="rdx-chip g">성취 '+gd+'번</span>';cl='g'}else{chip='<span class="rdx-chip w">연습 필요 '+w+'번'+(w>=3?' (드릴)':'')+'</span>';cl='w'}l++}
+   return '<div class="rdx-row '+cl+'"><span class="nm">'+esc(nmz(s[1]))+'</span>'+(s[3]?'<em>'+esc(s[3])+'</em>':'')+chip+'</div>'}).join('');
   return '<div class="rd-ty"><div class="th"><b>'+esc(nmz(g.n))+'</b><small>'+l+' / '+g.s.length+'개 학습</small></div>'+rows+'</div>'}).join('');
  return '<div class="rd-ud"><div class="rd-udh"><b>'+rdGr(u.g)+' '+(rdTerm(u.t)?rdTerm(u.t)+' ':'')+esc(nmz(u.n))+'</b><span>유형 '+t.total+'개 중 학습 '+t.learned+'개 / 성취 '+t.good+'개 / 연습 필요 '+t.weak+'개</span></div><div class="rd-tys">'+ty+'</div></div>';
 }
