@@ -4234,13 +4234,13 @@ function mpBuild(){
  const add=n=>{idx[n.id]=nodes.length;nodes.push(Object.assign({x:0,y:0,vx:0,vy:0,ph:Math.random()*6.28},n));return n};
  const cc={};const kw={};
  recs.forEach(r=>(r.items||[]).forEach(i=>{if(i.cat!=='weak')return;kw[r.studentId]=(kw[r.studentId]||0)+1;(i.tags||[]).forEach(g=>{const c=cc[g.concept]=cc[g.concept]||{c:g.concept,area:g.area,kids:{},n:0};c.n++;c.kids[r.studentId]=(c.kids[r.studentId]||0)+1})}));
- const tops=Object.values(cc).filter(c=>Object.keys(c.kids).length>=2).sort((a,b)=>Object.keys(b.kids).length-Object.keys(a.kids).length).slice(0,14);
+ const tops=Object.values(cc).filter(c=>Object.keys(c.kids).length>=2).sort((a,b)=>Object.keys(b.kids).length-Object.keys(a.kids).length).slice(0,8);
  tl.forEach((t,i)=>{const a=i/Math.max(1,tl.length)*6.283;add({id:'t:'+t.id,k:'t',ref:t.id,label:vcNm(t),r:17,c:'#4aa5e0',x:Math.cos(a)*120,y:Math.sin(a)*120})});
- tops.forEach((c,i)=>{const a=i/tops.length*6.283;add({id:'c:'+c.c,k:'c',ref:c.c,label:c.c,area:c.area,r:Math.min(17,7+Object.keys(c.kids).length*1.5),c:'#a78bfa',x:Math.cos(a)*240,y:Math.sin(a)*240,cc:c})});
+ tops.forEach((c,i)=>{const a=i/tops.length*6.283;add({id:'c:'+c.c,k:'c',ref:c.c,label:c.c,area:c.area,r:Math.min(15,6+Object.keys(c.kids).length*0.55),c:'#a78bfa',x:Math.cos(a)*240,y:Math.sin(a)*240,cc:c})});
  kids.forEach(s=>{const x=rmap[s.id];const lv=x?x.lv:'안정';const w=kw[s.id]||0;const ti=tl.findIndex(t=>t.id===s.teacherId);const a=(ti<0?0:ti)/Math.max(1,tl.length)*6.283;
   add({id:'s:'+s.id,k:'s',ref:s.id,label:s.name,lv,w,r:3.6+Math.min(6,w)*0.7,c:vcStageCl(lv),x:Math.cos(a)*170+(Math.random()-.5)*90,y:Math.sin(a)*170+(Math.random()-.5)*90,s,why:x?x.why:[]});
-  if(idx['t:'+s.teacherId]!=null)links.push({a:idx['s:'+s.id],b:idx['t:'+s.teacherId],len:68,w:1,t:'st'});
-  tops.forEach(c=>{if(c.kids[s.id])links.push({a:idx['s:'+s.id],b:idx['c:'+c.c],len:96,w:Math.min(3,c.kids[s.id]),t:'sc'})})});
+  if(idx['t:'+s.teacherId]!=null)links.push({a:idx['s:'+s.id],b:idx['t:'+s.teacherId],len:88,w:1,t:'st'});
+  tops.forEach(c=>{if(c.kids[s.id])links.push({a:idx['s:'+s.id],b:idx['c:'+c.c],len:150,w:0.35,t:'sc'})})});
  // 읽은 내용 (규칙 기반 추정)
  const ins=[];
  const hub=tops.map(c=>({c,tids:[...new Set(Object.keys(c.kids).map(id=>(stu(id)||{}).teacherId))].filter(Boolean)})).sort((a,b)=>b.tids.length-a.tids.length||Object.keys(b.c.kids).length-Object.keys(a.c.kids).length)[0];
@@ -4253,13 +4253,17 @@ function mpBuild(){
  if(lonely)ins.push({t:lonely+' 선생님 쪽은 연결이 비어 있어요',w:'최근 4주 보고가 없어서 이 반 아이들은 지도에 점으로만 있어요',a:'보고가 멈춘 이유를 확인하세요',id:'t:'+(tl.find(t=>vcNm(t)===lonely)||{}).id});
  return {nodes,links,ins};
 }
+function mpSeed(){const m=Math.min(MP.W,MP.H);const tn=MP.nodes.filter(n=>n.k==='t');const cn=MP.nodes.filter(n=>n.k==='c');
+ tn.forEach((n,i)=>{const a=i/Math.max(1,tn.length)*6.283-1.57;n.x=Math.cos(a)*m*.34*1.35;n.y=Math.sin(a)*m*.34;n.ang=a});
+ cn.forEach((n,i)=>{const a=i/Math.max(1,cn.length)*6.283;n.x=Math.cos(a)*m*.2*1.3;n.y=Math.sin(a)*m*.2});
+ MP.nodes.forEach(n=>{if(n.k!=='s')return;const t=tn.find(x=>x.ref===n.s.teacherId);const bx=t?t.x:0,by=t?t.y:0;n.x=bx*.8+(Math.random()-.5)*m*.2;n.y=by*.8+(Math.random()-.5)*m*.2})}
 function mpNb(n){const s=new Set([n.id]);MP.links.forEach(l=>{const a=MP.nodes[l.a],b=MP.nodes[l.b];if(a===n)s.add(b.id);if(b===n)s.add(a.id)});return s}
 function mpFilterSet(){if(!MP.teacher)return null;const s=new Set(['t:'+MP.teacher]);MP.nodes.forEach(n=>{if(n.k==='s'&&n.s.teacherId===MP.teacher)s.add(n.id)});MP.links.forEach(l=>{const a=MP.nodes[l.a],b=MP.nodes[l.b];if(s.has(a.id)&&b.k==='c')s.add(b.id);if(s.has(b.id)&&a.k==='c')s.add(a.id)});return s}
 function mpStep(){
- const N=MP.nodes,L=MP.links,W=MP.W,H=MP.H;MP.t+=0.016;MP.alpha=Math.max(0.18,MP.alpha*0.996);const A=MP.alpha;
- for(let i=0;i<N.length;i++){const a=N[i];for(let j=i+1;j<N.length;j++){const b=N[j];let dx=a.x-b.x,dy=a.y-b.y;let d2=dx*dx+dy*dy+0.01;if(d2>52000)continue;const d=Math.sqrt(d2);const rep=((a.k==='t'||b.k==='t')?1500:(a.k==='c'||b.k==='c')?900:360)*A/d2;const fx=dx/d*rep,fy=dy/d*rep;a.vx+=fx;a.vy+=fy;b.vx-=fx;b.vy-=fy}}
- L.forEach(l=>{const a=N[l.a],b=N[l.b];const dx=b.x-a.x,dy=b.y-a.y;const d=Math.sqrt(dx*dx+dy*dy)+0.01;const f=(d-l.len)*0.012*l.w*A;const fx=dx/d*f,fy=dy/d*f;a.vx+=fx;a.vy+=fy;b.vx-=fx;b.vy-=fy});
- N.forEach(n=>{if(MP.drag===n)return;n.vx+=-n.x*0.0016+Math.sin(MP.t*.9+n.ph)*0.035;n.vy+=-n.y*0.0016+Math.cos(MP.t*.8+n.ph)*0.035;n.vx*=0.84;n.vy*=0.84;n.x+=n.vx;n.y+=n.vy;const mx=W/2-n.r-8,my=H/2-n.r-8;n.x=Math.max(-mx,Math.min(mx,n.x));n.y=Math.max(-my,Math.min(my,n.y))});
+ const N=MP.nodes,L=MP.links,W=MP.W,H=MP.H;const K=Math.min(W,H)/600;MP.t+=0.016;MP.alpha=Math.max(0.18,MP.alpha*0.996);const A=MP.alpha;
+ for(let i=0;i<N.length;i++){const a=N[i];for(let j=i+1;j<N.length;j++){const b=N[j];let dx=a.x-b.x,dy=a.y-b.y;let d2=dx*dx+dy*dy+0.01;if(d2>90000*K*K)continue;const d=Math.sqrt(d2);const rep=((a.k==='t'||b.k==='t')?5200:(a.k==='c'||b.k==='c')?3400:900)*K*K*A/d2;const fx=dx/d*rep,fy=dy/d*rep;a.vx+=fx;a.vy+=fy;b.vx-=fx;b.vy-=fy}}
+ L.forEach(l=>{const a=N[l.a],b=N[l.b];const dx=b.x-a.x,dy=b.y-a.y;const d=Math.sqrt(dx*dx+dy*dy)+0.01;const f=(d-l.len*K)*0.012*l.w*A;const fx=dx/d*f,fy=dy/d*f;a.vx+=fx;a.vy+=fy;b.vx-=fx;b.vy-=fy});
+ N.forEach(n=>{if(MP.drag===n)return;n.vx+=-n.x*0.0008+Math.sin(MP.t*.9+n.ph)*0.03;n.vy+=-n.y*0.0008+Math.cos(MP.t*.8+n.ph)*0.03;n.vx*=0.84;n.vy*=0.84;n.x+=n.vx;n.y+=n.vy;const mx=W/2-n.r-8,my=H/2-n.r-8;n.x=Math.max(-mx,Math.min(mx,n.x));n.y=Math.max(-my,Math.min(my,n.y))});
 }
 function mpDraw(){
  const cv=document.getElementById('mpCv');if(!cv)return;const ctx=cv.getContext('2d');const dpr=cv.width/MP.W;ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -4306,7 +4310,7 @@ function rMap(){
   '<div class="mp-ctl"><select id="mpT"><option value="">모든 반</option>'+tl.map(t=>'<option value="'+t.id+'" '+(MP.teacher===t.id?'selected':'')+'>'+esc(vcNm(t))+' 반만 보기</option>').join('')+'</select><button id="mpPause">'+(MP.pause?'다시 움직이기':'움직임 멈추기')+'</button></div></div>'+
   '<p class="mp-note">최근 4주 기록으로 그린 지도예요 점이 클수록 막힘 기록이 많고 선은 기록으로 이어진 관계예요 읽은 내용은 규칙으로 만든 추정이에요</p></div>'+
   '<aside class="mp-side"><div class="mp-box"><h3>연결에서 읽은 것</h3>'+(d.ins.length?d.ins.map((x,i)=>'<div class="mp-in" data-mi="'+esc(x.id)+'"><span class="ix">'+(i+1)+'</span><div><b>'+esc(x.t)+'</b><p>'+esc(x.w)+'</p><em>'+esc(x.a)+'</em></div></div>').join(''):'<div class="mp-hint">아직 읽을 만큼 기록이 쌓이지 않았어요</div>')+'</div><div class="mp-box" id="mpSel"></div><button class="btn gray sm" id="mpHide">이 메뉴 숨기기</button></aside></div>';
- mpSize();mpPanel();
+ mpSize();mpSeed();mpPanel();
  const cv=document.getElementById('mpCv'),tip=document.getElementById('mpTip');
  cv.onmousemove=e=>{const p=mpPos(e);if(MP.drag){MP.drag.x=p.x;MP.drag.y=p.y;MP.drag.vx=MP.drag.vy=0;MP.alpha=Math.max(MP.alpha,.5);return}const n=mpHit(p);MP.hover=n;cv.style.cursor=n?'pointer':'default';if(n){tip.style.display='block';tip.textContent=n.k==='s'?n.label+' '+n.lv:n.label;const r=cv.getBoundingClientRect();tip.style.left=(e.clientX-r.left+12)+'px';tip.style.top=(e.clientY-r.top+12)+'px'}else tip.style.display='none'};
  cv.onmouseleave=()=>{MP.hover=null;tip.style.display='none'};
